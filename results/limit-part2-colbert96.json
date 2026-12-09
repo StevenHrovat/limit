@@ -1,0 +1,30 @@
+{
+ "dataset": "limit",
+ "n_docs": 50000,
+ "n_queries": 1000,
+ "python": "3.13.5",
+ "argv": [
+  "code/run_dmp_eval.py",
+  "--dataset",
+  "limit",
+  "--out",
+  "results/limit-part2-colbert96.json",
+  "--threads",
+  "3",
+  "--skip",
+  "bm25,dense,phase,item,idcheck,dmp"
+ ],
+ "methods": [
+  {
+   "method": "ColBERT MaxSim (answerai-colbert-small-v1, dim=96)",
+   "recall@2": 0.7495,
+   "recall@10": 0.901,
+   "recall@100": 0.95,
+   "floats_per_doc": 11224.40256,
+   "ints_per_doc": 0,
+   "query_mult_adds": 17959044096.0,
+   "vectors_per_doc": 116.92086,
+   "query_seconds_per_query": 0.4511436605453491
+  }
+ ]
+}

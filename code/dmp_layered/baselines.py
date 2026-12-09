@@ -106,37 +106,40 @@ class ColBERTMaxSim:
         self.full_dim = flat.shape[1]
         return self
 
-    def search(self, r: int = 0, top: int = 100, seed: int = 0):
+    def search(self, r: int = 0, top: int = 100, seed: int = 0, doc_chunk: int = 2000, q_batch: int = 8):
+        """Exhaustive MaxSim, streamed over document chunks so that no padded copy of the whole corpus is held.
+        Returns (rankings, dim, lmax, seconds_scoring); PCA fitting is excluded from the timing."""
+        import time
         import torch
         torch.set_num_threads(self.threads)
-        flat = self.flat.astype(np.float32)
         qv = self.qv
+        mean = basis = None
         if r and r < self.full_dim:
             rng = np.random.default_rng(seed)
-            sample = flat[rng.choice(flat.shape[0], size=min(200_000, flat.shape[0]), replace=False)]
-            mean, basis = pca_basis(sample, r)
-            flat = project(flat, mean, basis)
+            pick = np.sort(rng.choice(self.flat.shape[0], size=min(200_000, self.flat.shape[0]), replace=False))
+            mean, basis = pca_basis(self.flat[pick].astype(np.float32), r)
             qv = project(qv.reshape(-1, qv.shape[-1]), mean, basis).reshape(qv.shape[0], qv.shape[1], r)
+        dim = qv.shape[-1]
         n = len(self.offs) - 1
         lens = np.diff(self.offs)
         lmax = int(lens.max())
-        dim = flat.shape[1]
-        pad = np.zeros((n, lmax, dim), dtype=np.float32)
-        mask = np.zeros((n, lmax), dtype=bool)
-        for d in range(n):
-            pad[d, :lens[d]] = flat[self.offs[d]:self.offs[d + 1]]
-            mask[d, :lens[d]] = True
-        P = torch.from_numpy(pad); M = torch.from_numpy(mask)
-        Q = torch.from_numpy(np.ascontiguousarray(qv))
-        out = []
-        qb, db = 16, 4096
-        for qs in range(0, Q.shape[0], qb):
-            qq = Q[qs:qs + qb]                     # (b, lq, dim)
-            scores = torch.empty((qq.shape[0], n))
-            for ds in range(0, n, db):
-                sim = torch.einsum("nld,bqd->bnlq", P[ds:ds + db], qq)
-                sim.masked_fill_(~M[ds:ds + db][None, :, :, None], float("-inf"))
-                scores[:, ds:ds + db] = sim.max(dim=2).values.sum(dim=-1)
-            for row in scores.numpy():
-                out.append(topk_strict(row, top))
-        return out, dim, lmax
+        Q = torch.from_numpy(np.ascontiguousarray(qv, dtype=np.float32))
+        scores = torch.empty((Q.shape[0], n))
+        t0 = time.time()
+        for ds in range(0, n, doc_chunk):
+            de = min(n, ds + doc_chunk)
+            block = self.flat[self.offs[ds]:self.offs[de]].astype(np.float32)
+            if basis is not None:
+                block = project(block, mean, basis)
+            cl = lens[ds:de]
+            cm = int(cl.max())
+            pad = np.zeros((de - ds, cm, dim), dtype=np.float32)
+            mask = np.arange(cm)[None, :] < cl[:, None]
+            pad[mask] = block
+            P = torch.from_numpy(pad); M = torch.from_numpy(mask)
+            for qs in range(0, Q.shape[0], q_batch):
+                sim = torch.einsum("nld,bqd->bnlq", P, Q[qs:qs + q_batch])
+                sim.masked_fill_(~M[None, :, :, None], float("-inf"))
+                scores[qs:qs + q_batch, ds:de] = sim.max(dim=2).values.sum(dim=-1)
+        out = [topk_strict(row, top) for row in scores.numpy()]
+        return out, dim, lmax, time.time() - t0

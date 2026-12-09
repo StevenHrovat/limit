@@ -1,4 +1,4 @@
-"""Print the results and budget tables (markdown) from results/<dataset>.json."""
+"""Print merged results and budget tables (markdown) from one or more results/*.json files."""
 import json
 import sys
 
@@ -14,8 +14,13 @@ def human(x):
     return f"{x:.0f}"
 
 
+merged = {}
 for path in sys.argv[1:]:
-    res = json.load(open(path))
+    r = json.load(open(path))
+    if r["dataset"] not in merged:
+        merged[r["dataset"]] = dict(r, methods=[])
+    merged[r["dataset"]]["methods"].extend(r["methods"])
+for res in merged.values():
     print(f"\n#### {res['dataset']} ({res['n_docs']} documents, {res['n_queries']} queries)\n")
     print("| Method | R@2 | R@10 | R@100 |")
     print("|---|---|---|---|")

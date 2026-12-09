@@ -25,7 +25,7 @@ from dmp_layered.text import tokens  # noqa: E402
 
 MINILM = "sentence-transformers/all-MiniLM-L6-v2"
 PHASE_DIMS = [64, 256, 1024, 4096]         # complex dims; stored reals = 2x
-COLBERT_R = [16, 32, 0]                     # 0 = full model dimension (96)
+COLBERT_R = [int(x) for x in os.environ.get("COLBERT_R", "16,32,0").split(",")]  # 0 = full model dimension (96)
 ITEM_R = [16, 32, 64]
 DMP = dict(d_a=256, k_a=1000)
 
@@ -100,7 +100,7 @@ def main():
     if "colbert" not in skip:
         cb = ColBERTMaxSim(cache_dir=args.cache, threads=args.threads).encode(docs, qtexts, tag)
         for rr in COLBERT_R:
-            t = time.time(); r, dim, lmax = cb.search(r=rr); dt = time.time() - t
+            r, dim, lmax, dt = cb.search(r=rr)
             lq = cb.qv.shape[1]
             record(f"ColBERT MaxSim (answerai-colbert-small-v1, dim={dim})", r,
                    {"floats_per_doc": cb.mean_tokens * dim, "ints_per_doc": 0,
