@@ -379,3 +379,87 @@ The aliases are made by the same rules as the perturbations, so this tests the a
 **Open steps for this section.** (V1) Steven to check my readings: vII as a type, the frames, CM, the grammar. (V2) A paraphrase / synonym set, to see what OPEN costs when meaning matters; a fallback from OPEN queries to the numeric spokes would then be a design to pre-register. (V3) A second corpus whose sentences are not rigid, to test the grammar and judge outside LIMIT. (V4) The Wikidata cross-check arm. (V5) The MTEB cross-check (O1) is still open. (V6) A re-check that does not share the grammar's definition of an item.
 
 Reproduce: `python code/tests/test_vetm.py && python code/tests/test_gg.py`; `python code/run_vetm_eval.py --dataset limit-small --out results/vetm-limit-small.json`; the same with `--dataset limit --out results/vetm-limit.json` (needs the CPU environment of section 7 plus `pyyaml`); `python code/make_vetm_tables.py results/vetm-limit.json results/vetm-limit-small.json`.
+
+## 9. Run 3: explicit vII codecs, one door per layer, and a test on reworded questions (Quora)
+
+### Plain-English summary
+1. Each layer now has its own clear way of packing and unpacking its facts, and unpacking always gives back exactly the original.
+2. This packing uses an XOR with the previous fact and then drops the zeros at the front; it shrinks each fact from 40 bytes to about 15.
+3. It is not fast: packing and unpacking together are about 100 times slower than simply writing the plain numbers.
+4. Each layer now talks to the central store through exactly one checked door, and the older LIMIT results did not change.
+5. On real questions worded differently (Quora), the full setup scores 0.838 against 0.728 for the keyword baseline and 0.875 for a plain text-meaning model.
+6. So it beats keywords but loses to the text-meaning model; the pre-registered pass/fail test is not passed.
+7. The central store only "knew" the answer for 16.75% of questions, and on those it actually made results worse.
+8. My honest answer: the design works as plumbing, but it has not yet shown an advantage on natural, reworded text.
+
+### 9.1 What was done, and whose idea it is
+* Pre-registration: `docs/run3-preregistration.md` (commit `8f25463`), with amendment 1 written after only the limit-small check had run.
+* [S] Steven (pt1211u): "vIIs are the defined encoding/decoding pattern for each hyper layer"; XOR and dropping the leading 0; "The GG-Channel is the one door per layer to the root E0 ETM".
+* The toy: `StevenHrovat/im` @ `6b37eb2`, `arsenal/core/ArsenalCore/Toy.lean` (rotl / rotr, `rotl_eq_double_iff`, `moin_byte`, `rotl_never_smelly`, `vx_rotl`) and `arsenal/Arsenal/Decode.lean` (`Smelly`). **There is no XOR in the toy**; the XOR step is from Steven's sentence.
+* [I] Ours: the concrete codec (XOR with the previous value in the column, 7-bit length per word, the kept bits), the numeric "nearest code" decoder, the door code, the E0 grammar for natural text (E0-TEXT-1) and the fallback rule.
+
+### 9.2 Codec and doors (full LIMIT grammar units, 2,250,000; `results/run3-codec-bench.json`)
+| Codec | Bytes per unit | Round trip, units/s, per message | Round trip, units/s, bulk | Wrong round trips |
+|---|---|---|---|---|
+| XOR + leading zero (prev, main) | 14.89 | 91,319 | 115,944 | 0 |
+| XOR + leading zero (key) | 43.97 | 75,697 | 104,363 | 0 |
+| Plain int64 | 40.00 | 10,481,847 | 100,802,734 | 0 |
+| JSON | 85.88 | 538,023 | 561,529 | 0 |
+
+* Size: the main codec uses 0.37x the bytes of plain int64 and 0.17x of JSON. Every kept word starts with a 1 (checked), i.e. nothing more to drop.
+* **Speed: the pre-registered criterion (faster than plain) fails.** Round trip, the codec is about 115x slower than plain per message and about 870x slower in bulk; it is also slower than JSON (5.9x per message). Timings are wall-clock medians of 5 on a shared box; even allowing for noise, no reading makes the codec faster.
+* The toy's facts are re-checked in Python over all 256 bytes and every word of 1..16 bits (`code/tests/test_vii.py`, all pass).
+* Refactor check (`results/run3-limit-compare.json`): full LIMIT and limit-small with codecs and one door per layer: all 24 recall rows, the E0 hashes, the stress block and the registry hash equal run 2; judge attack 0 PASS.
+* Numeric "nearest code" vII: LIMIT attributes 0 of 1,067 wrong; Quora query entries 1 of 10,000 wrong (both numeric spokes).
+
+### 9.3 Paraphrase test: BEIR Quora test split (522,931 documents, 10,000 queries; `results/run3-quora.json`)
+Evaluation as BEIR (query-id equal to a corpus id is removed; here no query id is a corpus id). nDCG@10 unless noted.
+
+| Arm | nDCG@10 | Recall@2 | Recall@10 | Recall@100 |
+|---|---|---|---|---|
+| BM25 (ours) | 0.728 | 0.667 | 0.831 | 0.942 |
+| Dense (MiniLM, one vector) | **0.875** | 0.814 | 0.950 | 0.994 |
+| Q1 E0 alone | 0.095 | 0.091 | 0.098 | 0.100 |
+| **Q2 vETM (E0 + fallback)** | **0.838** | 0.773 | 0.937 | 0.994 |
+| Q3 numeric hub (no E0) | 0.851 | 0.787 | 0.940 | 0.994 |
+| Q2 drop phase | 0.849 | 0.785 | 0.937 | 0.992 |
+| Q2 drop vii_scorer | 0.707 | 0.641 | 0.818 | 0.941 |
+
+Split by what E0 did (nDCG@10):
+
+| Arm | Resolved (1,675 queries) | Fallback (8,325 queries) |
+|---|---|---|
+| BM25 (ours) | 0.734 | 0.726 |
+| Dense | 0.883 | 0.874 |
+| Q1 E0 alone | 0.567 | 0.000 |
+| Q2 vETM | **0.778** | 0.850 |
+| Q3 numeric hub | 0.852 | 0.850 |
+
+* **Resolved versus fallback:** E0 resolved 1,675 of 10,000 queries (16.75%) and 8,325 fell back. Reasons for OPEN: empty match set 8,199 (no document mentions every content term), unresolved term 126.
+* GG on versus off: the largest metric difference is 0.0007 (the parity criterion, within 0.005, holds). 0% of the Q2 rankings are identical with GG on, so GG slightly reorders ties or near-ties without changing scores much (interpretation).
+* Integrity: 5,745,575 units proposed and all PASS; E0 identical with GG on and off; independent re-check 0 violations; judge attack 0 PASS (deprecated terms give OPEN).
+* Storage (numbers per document): E0 units x3 = 33.0; door code 15.77 bytes per unit; phase 512; vii_scorer 478.0; Dense 384.
+
+### 9.4 Pre-registered verdict
+* **P1 (Q2 >= both BM25 and Dense on nDCG@10 and Recall@100): FAILS.** Q2 beats BM25 (0.838 vs 0.728) but is below Dense (0.875). Recall@100: Q2 0.9943, BM25 0.9417, Dense 0.9944. At most "partial" by the pre-registered wording only if it beat one baseline on both metrics; it does (BM25), so **partial**.
+* **P2 (does E0 help on paraphrases): hurts.** Q2 minus Q3 = 0.838 - 0.851 = -0.012, below -0.005. On the resolved subset Q2 is 0.778 and Q3 is 0.852.
+* **Is the DMP-native approach viable?** As plumbing, yes: one codec per layer, one door per layer, lossless packing, the judge stays sound, and the LIMIT results are unchanged. As a way to beat strong text-meaning retrieval on natural, reworded text, **not on this evidence**: the symbolic core helps little because exact word matches rarely capture rewording, and where it does fire it pushes the ranking down. The useful part of the hub here is the clause-vector spoke (dropping it costs 0.131 nDCG@10). This is an interpretation from one dataset and one pre-registered test.
+
+### 9.5 Caveats and flags
+* **Our BM25 is 0.728, the BEIR paper reports 0.789** (arXiv 2104.08663 v4, Table 2). The gap is open. Our tokeniser (`[a-z0-9]+`, no stemming or stopword list) and parameters (k1 0.9, b 0.4) likely differ from BEIR's; this is a guess, not checked.
+* **300 round-trip violations in the query compile check.** In all 300 the term list contains the token "and". The question grammar uses " and " as its list separator, so a sentence such as "... hardware, and and networking?" cannot be read back (the parser returns None). The terms used for retrieval are unaffected by this check, but the grammar is not fit for natural text with the word "and" as content; this is a real flaw to fix (e.g. quote term labels). Of the 300, 64 are resolved queries and 236 are OPEN.
+* **Predictions versus outcome (pre-registration section 3.4):** "under 30% resolved" held (16.75%); "Q2 close to Q3, possibly slightly worse" held (slightly worse); "Dense beats BM25" held; "codec smaller and slower than fixed-width int64" held.
+* Other: Quora's licence is "subject to Quora's Terms of Service, allowing for non-commercial use"; the data are not in the repository. The match set M of resolved queries has a median size of 1. No second proposer for Quora was built.
+
+### 9.6 Open steps
+Fix the "and" grammar flaw; find the BM25 gap; Wikidata arm; CMOS/CM; an independent re-check of these runs.
+
+### 9.7 Reproduce
+```
+python code/tests/test_vii.py; python code/tests/test_e0_text.py
+python code/compare_runs.py results/vetm-limit.json results/run3-limit.json
+python code/bench_vii.py --out results/run3-codec-bench.json
+python code/prep_quora_embeddings.py 4
+python code/run_quora_eval.py --out results/run3-quora.json
+python code/probe_quora_roundtrip.py
+```
