@@ -54,3 +54,24 @@ round-trip violations over the term lists of all 10,000 test and 5,000 dev queri
 
 ## Resumability
 Long steps write their outputs to `cache/run4/` (scores, rankings, embeddings) and skip a step whose output exists; logs in `logs/`.
+
+## Amendment 1 (2026-12-09, before any run 4 measurement): Steven's chain-like autoencoder (t1215u / t1216u, relayed)
+Steer: a "chain-like autoencoder" that shrinks each code to the shortest chain possible: residual stages, each encoding what the
+previous ones missed, adaptive length, trained contrastively on Quora duplicate pairs from a train split, and a chain stops growing once
+one more stage no longer changes which E0 entry it resolves to.
+
+**Arm Q5, modest version run now [I]:**
+* Residual quantisation chain over the MiniLM vectors of the E0 documents: up to S = 6 stages, 256 centroids each, each stage k-means
+  (seed 0, 10 iterations, fitted on a fixed random sample of 100,000 corpus document vectors, corpus only) on the residual the previous
+  stages left. Code of a vector = its chain of centroid numbers.
+* Adaptive length (the stop rule): for a query, the chain stops at the first length k where the nearest E0 document to the
+  reconstruction of k stages equals that of k + 1 stages (meaning no longer changes); at most S.
+* Resolution: R = documents whose full chain starts with the query's adaptive prefix and that pass the same E0 term check as Q4
+  (at most 10, by door cosine); non-empty -> resolved, else OPEN -> Q3. Scoring as Q4.
+* Reported: mean chain length of the test queries; prefix sharing on **held-out pairs**: for the BEIR **test** qrels pairs
+  (query, relevant document), the share whose codes share the first 1, 2, 3 stages, against random pairs; Quora nDCG@10 of Q5.
+  No bar beyond reporting, except: Q5 nDCG@10 is compared with Q4 and Dense like B3 / B4.
+* **Deviation from the steer, stated before running:** BEIR Quora has **no train split** (only dev and test qrels), so the stages are fitted
+  without pairs (unsupervised), not contrastively. A contrastive chain needs a leak-free train set: the original Quora question-pairs release
+  (http://qim.fs.quoracdn.net/quora_duplicate_questions.tsv) contains the pairs BEIR's dev and test are built from, so it would need an
+  ID-level filter against the dev and test qrels first. **The contrastive chain is pre-registered as the next step (run 5)**, with that filter.

@@ -3,7 +3,7 @@ in the raredx pattern (PASS / FAIL / OPEN, byte-exact quotes, unknown ID FAIL, n
 
 All of this is OUR interpretation [I] (docs/run3-preregistration.md section 3.1), carried over from E0-LIMIT-1:
   claim    ::= DOC " mentions " TERM "."
-  question ::= "Which documents mention " TERM {", " TERM} [" and " TERM] "?"
+  question ::= "Which documents mention " TERM {", " TERM} "?"     (E0-TEXT-2, run 4; E0-TEXT-1 had [" and " TERM])
 A TERM label is a lower-case ASCII token [a-z0-9]+ read from [A-Za-z0-9]+ runs of the passage bytes.
 """
 import hashlib
@@ -18,7 +18,7 @@ import numpy as np
 from .e0 import plural_key
 from .judge import Report, qhash_of
 
-GRAMMAR = "E0-TEXT-1"
+GRAMMAR = "E0-TEXT-2"   # run 4: comma list only (E0-TEXT-1 clashed with the token "and")
 VERSION = "quora-1"
 TOK = re.compile(rb"[A-Za-z0-9]+")
 _ALNUM = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
@@ -98,22 +98,15 @@ def render_claim(reg: TextRegistry, d: int, t: int) -> str:
 
 
 def render_question(reg: TextRegistry, terms: Sequence[int]) -> str:
-    labs = [reg.term_labels[t - 1] for t in terms]
-    body = labs[0] if len(labs) == 1 else ", ".join(labs[:-1]) + " and " + labs[-1]
-    return "Which documents mention %s?" % body
+    return "Which documents mention %s?" % ", ".join(reg.term_labels[t - 1] for t in terms)
 
 
 def parse_question(reg: TextRegistry, s: str) -> Optional[List[int]]:
     m = re.fullmatch(r"Which documents mention (.+)\?", s)
     if not m:
         return None
-    body = m.group(1)
-    parts = body.split(" and ")
-    if len(parts) > 2:
-        return None
-    labs = parts[0].split(", ") + (parts[1:] if len(parts) == 2 else [])
     out = []
-    for l in labs:
+    for l in m.group(1).split(", "):
         n = reg.term_by_label.get(l)
         if n is None:
             return None
