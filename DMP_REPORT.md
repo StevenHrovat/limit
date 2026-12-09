@@ -3,7 +3,7 @@
 Branch `dmp-layered` of StevenHrovat/limit (fork of google-deepmind/limit). Experimental; nothing here has been sent upstream.
 Date: 2026-12-09 (Europe/Berlin). House rule: DMP {+AI}. Every claim below is checked or marked; open steps are named.
 
-**Short verdict** (details in section 5): **Work in progress.** Glossary and implementation are committed; the full-LIMIT run is still going. Results so far are in `results/`.
+**Short verdict** (details in section 5): **Work in progress.** Glossary, implementation (with GG/vAPI interfaces) and baselines are committed; the DMP run on full LIMIT is still going.
 
 ## 1. What the paper says (checked against arXiv 2508.21038, HTML v2)
 
@@ -31,6 +31,25 @@ StevenHrovat` was run for vII, vBox, transcoder, hyperlayer and hyper-layering.
 | **MW transcoder** | **Not defined anywhere I searched** (no hit for "transcod" in any of the eight repos, nor in GitHub code search). | none | **My interpretation**: the door between two layers. It re-encodes the query in the next layer's IM, computes each candidate's encoder factor fac = clip(c, 0, 1)² from the reflection coefficient c (gravity `docs/unified/ENCODER.md` l. 50-52: "c = <psi, psi'> / ||psi||^2"; 1 − fac is the Szegő remainder 1 − abs(c)², same file l. 59), passes mass' = fac · mass, and checks every message (unit norms, fac in [0,1], ledger law), raising on violation. |
 | **vII / vIIs** | **Not defined anywhere I searched.** Case-sensitive search for `vII`, `vIIs`, `v-II` gave no hit; case-insensitive hits are all the Roman numeral VII (Part VII, BSD). | none | **My interpretation, the weakest link of this report**: a vII is one stored identity vector per item (clause) of a document, a "per-item identity instance". This makes the vII layer a clause-level multi-vector representation. Steven should replace this with his intended meaning. |
 | **Hyper-layering / GRH transcode** | **Not defined anywhere I searched** (no hit for "hyper-layer", "hyperlayer", "layering" in this sense, or "GRH transcode"). Nearest text: the D6 Outlook reads "fast weights and hypernetworks as DMP-native" and names "vector-symbolic (hyperdimensional) architectures" as a known neighbour of the meta layer [reading]; GRH-LENS §6 states "the general encoder" on the Riemann sphere. | gravity `docs/paper/D6/draft/11-outlook-settling-machine.md` l. 32-40; `docs/unified/GRH-LENS.md` l. 255 | **My interpretation**: hyper-layering = a stack of layers, each with its own IM, joined by MW transcoders, run as one ETM. Layer A's phase code is a vector-symbolic (FHRR-style) code, which is the closest thing in the text. Nothing GRH-specific is implemented; the encoder's reflection coefficient and factor are the only GRH-lens elements used. |
+
+**Added on Steven's request (2026-12-09, 12:28): interfaces must follow the narrow "GG channel" / vAPI specs.**
+
+| Term | Steven's definition (quoted) | Source | Status in this experiment |
+|---|---|---|---|
+| **GG** | "the verified protocol between clusters of systems" (glossary row, "used only in the Outlook"). Outlook: Milky Way "checks twice, by hash and TTL, that the IM is correct and a valid act, and only then sends it out as GG"; "an upper bound, set externally, on the rate of valid GG tokens". Origin: "I designed a protocol for linking CMOS clusters, I called it GG." | gravity `docs/paper/D6/draft/01-part-I-dmp.md` l. 43; `docs/paper/D6/draft/11-outlook-settling-machine.md` l. 22-26; `docs/existence/existence.tex` l. 610 | Quoted. **The phrase "GG channel" does not occur in any repository searched, and no GG message schema exists there** (searched: `GG[ -]channel`, `\bGG\b`, in all eight repos). |
+| **vAPI** | "a vibe API: a card asserting its circle's closure as the next step" ... "a card with one open slot, `R136a1`; refuted by one failing step". "a card states one claim with one open slot, a named hypothesis `R136a1`, never an axiom ...; its box checks the claim at every step ...; and one failing step refutes it". Cards API: "one structure per concept"; "The slots are transparent ... Nothing is ever an axiom. The labels make the open steps and outside dependencies greppable." | gravity `docs/paper/D6/draft/01-part-I-dmp.md` l. 37; `docs/paper/D6/draft/00-abstract-introduction.md` l. 189-192; `docs/paper/D6/draft/02-part-II-machine.md` l. 223-245 | Quoted. |
+| **IM wire contract** | "Changing a field, a tag or the algorithm is a contract change (C4) and a new IM version." | im `README.md` l. 27-28 | Quoted; used as the versioning rule. |
+| **GG channel (as implemented)** | none in source | `code/dmp_layered/gg.py` | **My interpretation.** Every hand-over is one sealed `GGMessage` of a declared `Kind` (`QUERY_CODE`, `LEDGER`, `VBOX_SET`) with fixed field names, dtypes and ranks (`SCHEMA`), a SHA-256 digest and a TTL (doors left). Checked twice: at `seal` by the sender and at `Gate.receive` (version, kind, schema, digest, TTL). A new field means a new `GG_VERSION`. Every part carries a `VAPICard` (one claim, one named open slot, a check on every emitted message; a failing check raises `Refuted`). Each part has one command (`typing.Protocol`): `QueryEncoder.encode`, `Layer.step`, `Certifier.close`. `code/tests/test_gg.py` checks that wrong kind, expired TTL, forged payload, wrong dtype, extra field, unequal lengths and a false claim are all refused. The refactor did not change any ranking: LIMIT-small recalls are identical before and after. |
+
+The vAPI cards in the pipeline and their named open slots (the hypotheses the part rests on and cannot check itself):
+
+| Part (one command) | Claim checked on every message | Named open slot |
+|---|---|---|
+| `IM_A:PhaseIM.encode` | query code has unit norm | R136a1: tokens unseen in the corpus carry no evidence |
+| `A:PhaseLayer.step` | fac in [0,1], mass' <= fac * mass | R136a1: the phase code keeps token identities apart (hash collisions negligible) |
+| `IM_B:vII.encode` | query code has unit norm | the off-the-shelf encoder places a query near the clause it asks about |
+| `B:MWTranscoder.step` | fac in [0,1], mass' <= fac * mass (floor 0) | fac = clip(c,0,1)^2 is the right transmission reading of the encoder at this door |
+| `vBox.close` | no open box with mass <= 0 is passed on | R136a1: a clause containing every content token of q states that d answers q |
 
 ## 3. Design (`code/dmp_layered/`)
 
