@@ -27,3 +27,6 @@ MANIFEST
 .venv/
 cache/
 results/*.log
+
+# vETM: the raw rejected-unit logs are large; the committed copies are gzipped
+results/vetm-rejected-limit.jsonl
