@@ -1,0 +1,30 @@
+20:20:53 quora N 522931 E0 units 5745575
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15019.76it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11066.20it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+20:21:05 chain ready
+20:21:06 P1 texts {'texts': 15000, 'violations': 0}
+20:21:07 Dense 0.875485434105288 BM25 0.7275772717728283
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10175.79it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+20:25:14 {"P1": {"violations": 0, "texts": 15000, "overlap_sentences": 100000}, "CTV": {"ndcg@10": 0.511227306678556, "recall@2": 0.46494842075865717, "recall@10": 0.5781902253293798, "recall@100": 0.6322287811027625, "n": 10000}, "Dense": {"ndcg@10": 0.875485434105288, "recall@2": 0.8144818127317524, "recall@10": 0.9502895111051827, "recall@100": 0.9944006312121801, "n": 10000}, "BM25": {"ndcg@10": 0.7275772717728283, "recall@2": 0.6673043430576046, "recall@10": 0.8309747614537584, "recall@100": 0.9416760376337312, "n": 10000}, "bars": {"P1": true, "no_harm_vs_BM25": false, "win_vs_Dense": false}, "latency_ms": {"median": 10.198276984738186, "p95": 11.250675015617162, "n": 10000, "includes": "render + parse + chain decode + chain match over all docs + top-M + verify + rank; keyword extraction and chain encode are in the next field; MiniLM encoding excluded"}}

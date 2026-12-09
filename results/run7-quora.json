@@ -1,0 +1,165 @@
+{
+ "python": "3.13.5",
+ "argv": [
+  "code/run7_ctv.py",
+  "quora"
+ ],
+ "grammar": "E0-ASK-2",
+ "M": 100,
+ "chain": [
+  6,
+  256
+ ],
+ "split": "test",
+ "stopwords": 318,
+ "n_docs": 522931,
+ "n_queries": {
+  "test": 10000,
+  "dev": 5000
+ },
+ "split_query_overlap": 0,
+ "e0_units": 5745575,
+ "e0_sha256": "f0bb90a55bbaff2561d4fde391be6ece5e1e7d709a5b3c5a008ed7fcc0caf22a",
+ "empty_keyword_questions": {
+  "test": 2,
+  "dev": 3
+ },
+ "chain_source": "cache/run4/rq_chain.npz",
+ "P1_texts": {
+  "texts": 15000,
+  "violations": 0
+ },
+ "examples": [
+  {
+   "q": "Which question should I ask on Quora?",
+   "text": ".\"question\" , .\"ask\" , .\"quora\"? : .\"question\" , .\"ask\" , .\"quora\" , .\"c1=165\" , .\"c2=94\" , .\"c3=26\" , .\"c4=236\" , .\"c5=230\" , .\"c6=155\"?"
+  },
+  {
+   "q": "What contents are in urine?",
+   "text": ".\"contents\" , .\"urine\"? : .\"contents\" , .\"urine\" , .\"c1=47\" , .\"c2=17\" , .\"c3=5\" , .\"c4=204\" , .\"c5=1\" , .\"c6=67\"?"
+  },
+  {
+   "q": "What should I do after diploma?",
+   "text": ".\"diploma\"? : .\"diploma\" , .\"c1=117\" , .\"c2=56\" , .\"c3=158\" , .\"c4=173\" , .\"c5=109\" , .\"c6=157\"?"
+  },
+  {
+   "q": "What is the cost of Adobe Marketing Cloud?",
+   "text": ".\"cost\" , .\"adobe\" , .\"marketing\" , .\"cloud\"? : .\"cost\" , .\"adobe\" , .\"marketing\" , .\"cloud\" , .\"c1=45\" , .\"c2=139\" , .\"c3=227\" , .\"c4=123\" , .\"c5=168\" , .\"c6=12\"?"
+  },
+  {
+   "q": "How can I know about the luxury hotel in Bhopal?",
+   "text": ".\"know\" , .\"luxury\" , .\"hotel\" , .\"bhopal\"? : .\"know\" , .\"luxury\" , .\"hotel\" , .\"bhopal\" , .\"c1=38\" , .\"c2=40\" , .\"c3=190\" , .\"c4=113\" , .\"c5=199\" , .\"c6=203\"?"
+  },
+  {
+   "q": "What does it mean when a guy is emotionally unavailable?",
+   "text": ".\"does\" , .\"mean\" , .\"guy\" , .\"emotionally\" , .\"unavailable\"? : .\"does\" , .\"mean\" , .\"guy\" , .\"emotionally\" , .\"unavailable\" , .\"c1=89\" , .\"c2=177\" , .\"c3=126\" , .\"c4=86\" , .\"c5=23\" , .\"c6=250\"?"
+  },
+  {
+   "q": "How did different races come about?",
+   "text": ".\"did\" , .\"different\" , .\"races\" , .\"come\"? : .\"did\" , .\"different\" , .\"races\" , .\"come\" , .\"c1=111\" , .\"c2=47\" , .\"c3=26\" , .\"c4=250\" , .\"c5=166\" , .\"c6=44\"?"
+  }
+ ],
+ "Dense": {
+  "ndcg@10": 0.875485434105288,
+  "recall@2": 0.8144818127317524,
+  "recall@10": 0.9502895111051827,
+  "recall@100": 0.9944006312121801,
+  "n": 10000
+ },
+ "BM25": {
+  "ndcg@10": 0.7275772717728283,
+  "recall@2": 0.6673043430576046,
+  "recall@10": 0.8309747614537584,
+  "recall@100": 0.9416760376337312,
+  "n": 10000
+ },
+ "run6": {
+  "ndcg@10": 0.8686176470479388,
+  "recall@2": 0.807528995271435,
+  "recall@10": 0.9476164273878247,
+  "recall@100": 0.9940672978788468,
+  "n": 10000
+ },
+ "P1_overlap_sentences": {
+  "sentences": 100000,
+  "violations": 0
+ },
+ "P1": {
+  "violations": 0,
+  "texts": 15000,
+  "overlap_sentences": 100000
+ },
+ "CTV": {
+  "ndcg@10": 0.511227306678556,
+  "recall@2": 0.46494842075865717,
+  "recall@10": 0.5781902253293798,
+  "recall@100": 0.6322287811027625,
+  "n": 10000
+ },
+ "chain_only": {
+  "ndcg@10": 0.23991402275538393,
+  "recall@2": 0.18395523908339637,
+  "recall@10": 0.3459268276933963,
+  "recall@100": 0.6322287811027625,
+  "n": 10000
+ },
+ "adc_only": {
+  "ndcg@10": 0.34692043457012106,
+  "recall@2": 0.2658929297671162,
+  "recall@10": 0.49873762073063754,
+  "recall@100": 0.8093466955805421,
+  "n": 10000
+ },
+ "labels_only": {
+  "ndcg@10": 0.5125671604622015,
+  "recall@2": 0.465992721092826,
+  "recall@10": 0.5796683947725957,
+  "recall@100": 0.6322287811027625,
+  "n": 10000
+ },
+ "dense_candidates": {
+  "ndcg@10": 0.7513946501944929,
+  "recall@2": 0.683466995559901,
+  "recall@10": 0.869099699853934,
+  "recall@100": 0.9944006312121801,
+  "n": 10000
+ },
+ "dense_K": {
+  "ndcg@10": 0.780653415218522,
+  "recall@2": 0.7127136245584405,
+  "recall@10": 0.8849036794953298,
+  "recall@100": 0.9736904728901136,
+  "n": 10000
+ },
+ "verified_overlap_nonempty_share": 0.9907,
+ "top1_shared_stages_counts": {
+  "0": 1682,
+  "1": 3757,
+  "2": 2825,
+  "3": 1062,
+  "4": 394,
+  "5": 148,
+  "6": 132
+ },
+ "latency_ms": {
+  "median": 10.198276984738186,
+  "p95": 11.250675015617162,
+  "n": 10000,
+  "includes": "render + parse + chain decode + chain match over all docs + top-M + verify + rank; keyword extraction and chain encode are in the next field; MiniLM encoding excluded"
+ },
+ "latency_keywords_chain_encode": {
+  "median_ms": 0.4052139993291348,
+  "p95_ms": 0.6074130069464445,
+  "n": 1000
+ },
+ "latency_minilm_encode_batch1": {
+  "median_ms": 4.202106996672228,
+  "p95_ms": 6.254356994759291,
+  "n": 1000
+ },
+ "bars": {
+  "P1": true,
+  "no_harm_vs_BM25": false,
+  "win_vs_Dense": false
+ }
+}
