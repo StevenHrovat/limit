@@ -136,7 +136,7 @@ def main():
         D = DMP["d_a"]; ka = DMP["k_a"]
         pim, pdv, pqv = phase(D)
         variants = [(rr, True, True, False) for rr in ITEM_R] + [(64, False, True, False), (64, True, False, False)]
-        variants += [(rr, True, True, True) for rr in ITEM_R] + [(64, False, True, True)]   # GG content channels
+        variants += [(rr, True, True, True) for rr in ITEM_R] + [(64, False, True, True), (64, True, False, True)]  # GG content channels
         only = os.environ.get("DMP_ONLY", "")       # "gg" runs only the GG-channel variants
         if only == "gg":
             variants = [v for v in variants if v[3]]

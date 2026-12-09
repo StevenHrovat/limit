@@ -4,7 +4,15 @@
  "n_queries": 1000,
  "python": "3.13.5",
  "argv": [
-  "DMP_ONLY=gg python code/run_dmp_eval.py --dataset limit-small --out results/limit-small-gg.json --skip bm25,dense,phase,colbert,item,idcheck"
+  "code/run_dmp_eval.py",
+  "--dataset",
+  "limit-small",
+  "--out",
+  "results/limit-small-gg.json",
+  "--threads",
+  "1",
+  "--skip",
+  "bm25,dense,colbert,phase,item,idcheck"
  ],
  "methods": [
   {
@@ -16,7 +24,7 @@
    "ints_per_doc": 73.91304347826087,
    "query_mult_adds": 55936.0,
    "vectors_per_doc": 45.0,
-   "query_seconds_per_query": 0.004167360305786133,
+   "query_seconds_per_query": 0.006646095275878906,
    "mean_closed_boxes_in_top100": 2.02,
    "example_ledger": [
     {
@@ -60,7 +68,7 @@
    "ints_per_doc": 73.91304347826087,
    "query_mult_adds": 88320.0,
    "vectors_per_doc": 45.0,
-   "query_seconds_per_query": 0.007784091234207154,
+   "query_seconds_per_query": 0.0037632393836975098,
    "mean_closed_boxes_in_top100": 2.02,
    "example_ledger": [
     {
@@ -104,7 +112,7 @@
    "ints_per_doc": 73.91304347826087,
    "query_mult_adds": 153088.0,
    "vectors_per_doc": 45.0,
-   "query_seconds_per_query": 0.004545595407485962,
+   "query_seconds_per_query": 0.00583946943283081,
    "mean_closed_boxes_in_top100": 2.02,
    "example_ledger": [
     {
@@ -148,7 +156,7 @@
    "ints_per_doc": 0,
    "query_mult_adds": 153088.0,
    "vectors_per_doc": 45.0,
-   "query_seconds_per_query": 0.004898250818252564,
+   "query_seconds_per_query": 0.017153347730636596,
    "mean_closed_boxes_in_top100": 0.0,
    "example_ledger": [
     {
@@ -180,6 +188,42 @@
      "closed": 0,
      "returned": 46,
      "digest": "0b7fd7d43e48"
+    }
+   ]
+  },
+  {
+   "method": "DMP-ETM (no layer A) + MW transcoder + vIIs r=64 + vBox [GG content channels]",
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "floats_per_doc": 2772.0,
+   "ints_per_doc": 73.91304347826087,
+   "query_mult_adds": 129536.0,
+   "vectors_per_doc": 44.0,
+   "query_seconds_per_query": 0.01009587597846985,
+   "mean_closed_boxes_in_top100": 2.02,
+   "example_ledger": [
+    {
+     "step": 0,
+     "sender": "root",
+     "n": 46,
+     "mass_sum": 46.0,
+     "digest": "61dd71d343e5"
+    },
+    {
+     "step": 2,
+     "sender": "B:MWTranscoder",
+     "n": 46,
+     "fac_mean": 0.22249973967127099,
+     "mass_sum": 10.234988024878465,
+     "digest": "82108329e02d"
+    },
+    {
+     "step": 3,
+     "sender": "halt",
+     "closed": 2,
+     "returned": 46,
+     "digest": "08a1fe93a28f"
     }
    ]
   }
