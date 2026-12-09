@@ -171,7 +171,7 @@ def text_bench(name, args):
     if "BM25" not in res:
         bm = BM25().fit(texts)
         res["BM25"] = {s: EV(s, bm.search(splits[s][1], TOP)[0]) for s in splits}
-    log("Dense", res["Dense"]["test"]["ndcg@10"], "BM25", res["BM25"]["test"]["ndcg@10"]); save()
+    log("Dense", res["Dense"]["test"]["ndcg@10"]); save()
 
     # ---- rewrite every question once (tau-free part): named words, residue, door top-1 and its verified named words
     def named_and_residue(q):

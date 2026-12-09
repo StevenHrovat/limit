@@ -1,0 +1,341 @@
+{
+ "label": "POST-HOC diagnostic, not pre-registered: posed (soft) labels ignored inside the exact set",
+ "BM25": "see run6-nfcorpus.json",
+ "python": "3.13.5",
+ "argv": [
+  "code/run6_ask.py",
+  "nfcorpus",
+  "--posed-off"
+ ],
+ "grammar": "E0-ASK-1",
+ "n_docs": 3633,
+ "n_queries": {
+  "test": 323,
+  "dev": 324
+ },
+ "dev_test_query_overlap": 0,
+ "e0_units": 478195,
+ "e0_sha256": "3ad732a63ffd0aeb61798ae4d4bf05548f4b2dbb8d90f07dc8ff19ffb16eae06",
+ "registry": {
+  "grammar": "E0-TEXT-2",
+  "version": "quora-1",
+  "docs": 3633,
+  "terms": 26359,
+  "queries": 0,
+  "sha256": "a363cab23adaf0708ad0afdaf0554383886a22743600ffa729f50f01095ba661",
+  "sha256_queries": "fdb0f7702eecaab7c73a92ce78addaaca1a3a64a81db0419c3ceacf4c2b2a658"
+ },
+ "Dense": {
+  "test": {
+   "ndcg@10": 0.31667312754717797,
+   "recall@2": 0.0697356252200484,
+   "recall@10": 0.15498797328057845,
+   "recall@100": 0.3114503860264584,
+   "n": 323
+  },
+  "dev": {
+   "ndcg@10": 0.3024313000358516,
+   "recall@2": 0.05128368998129364,
+   "recall@10": 0.13642410237126318,
+   "recall@100": 0.30300385942145935,
+   "n": 324
+  }
+ },
+ "dev_grid": {
+  "0.3": {
+   "ndcg@10": 0.3049562982499993,
+   "exact_share": 0.7098765432098766,
+   "violations": 0
+  },
+  "0.32": {
+   "ndcg@10": 0.3049562982499993,
+   "exact_share": 0.7067901234567902,
+   "violations": 0
+  },
+  "0.34": {
+   "ndcg@10": 0.3049562982499993,
+   "exact_share": 0.7067901234567902,
+   "violations": 0
+  },
+  "0.36": {
+   "ndcg@10": 0.3049562982499993,
+   "exact_share": 0.6944444444444444,
+   "violations": 0
+  },
+  "0.38": {
+   "ndcg@10": 0.3049562982499993,
+   "exact_share": 0.6851851851851852,
+   "violations": 0
+  },
+  "0.4": {
+   "ndcg@10": 0.30356023042894925,
+   "exact_share": 0.6697530864197531,
+   "violations": 0
+  },
+  "0.42": {
+   "ndcg@10": 0.30328360187589887,
+   "exact_share": 0.6481481481481481,
+   "violations": 0
+  },
+  "0.44": {
+   "ndcg@10": 0.30296602754031154,
+   "exact_share": 0.6141975308641975,
+   "violations": 0
+  },
+  "0.46": {
+   "ndcg@10": 0.3009005485714738,
+   "exact_share": 0.5617283950617284,
+   "violations": 0
+  },
+  "0.48": {
+   "ndcg@10": 0.30237356326016673,
+   "exact_share": 0.5277777777777778,
+   "violations": 0
+  },
+  "0.5": {
+   "ndcg@10": 0.3016391532567077,
+   "exact_share": 0.4876543209876543,
+   "violations": 0
+  },
+  "0.52": {
+   "ndcg@10": 0.3011144212043227,
+   "exact_share": 0.4444444444444444,
+   "violations": 0
+  },
+  "0.54": {
+   "ndcg@10": 0.30194788890693014,
+   "exact_share": 0.4104938271604938,
+   "violations": 0
+  },
+  "0.56": {
+   "ndcg@10": 0.30189810594766703,
+   "exact_share": 0.35802469135802467,
+   "violations": 0
+  },
+  "0.58": {
+   "ndcg@10": 0.30254596997626526,
+   "exact_share": 0.2993827160493827,
+   "violations": 0
+  },
+  "0.6": {
+   "ndcg@10": 0.3015407934380291,
+   "exact_share": 0.24074074074074073,
+   "violations": 0
+  },
+  "0.62": {
+   "ndcg@10": 0.30193683336754357,
+   "exact_share": 0.2006172839506173,
+   "violations": 0
+  },
+  "0.64": {
+   "ndcg@10": 0.30115136610779997,
+   "exact_share": 0.1419753086419753,
+   "violations": 0
+  },
+  "0.66": {
+   "ndcg@10": 0.30196376024727056,
+   "exact_share": 0.12654320987654322,
+   "violations": 0
+  },
+  "0.68": {
+   "ndcg@10": 0.30304514345648054,
+   "exact_share": 0.09259259259259259,
+   "violations": 0
+  },
+  "0.7": {
+   "ndcg@10": 0.30285869061293835,
+   "exact_share": 0.07407407407407407,
+   "violations": 0
+  },
+  "0.72": {
+   "ndcg@10": 0.3034569997698979,
+   "exact_share": 0.043209876543209874,
+   "violations": 0
+  },
+  "0.74": {
+   "ndcg@10": 0.30340247502756307,
+   "exact_share": 0.030864197530864196,
+   "violations": 0
+  },
+  "0.76": {
+   "ndcg@10": 0.3034438296570815,
+   "exact_share": 0.021604938271604937,
+   "violations": 0
+  },
+  "0.78": {
+   "ndcg@10": 0.3034438296570815,
+   "exact_share": 0.021604938271604937,
+   "violations": 0
+  },
+  "0.8": {
+   "ndcg@10": 0.3034438296570815,
+   "exact_share": 0.015432098765432098,
+   "violations": 0
+  },
+  "0.82": {
+   "ndcg@10": 0.30343907962584793,
+   "exact_share": 0.012345679012345678,
+   "violations": 0
+  },
+  "0.84": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0030864197530864196,
+   "violations": 0
+  },
+  "0.86": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.88": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.9": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.92": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.94": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.96": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.98": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  }
+ },
+ "tau": 0.3,
+ "P1": {
+  "sentences": 1791,
+  "violations": 0
+ },
+ "timing_arm_seconds": 0.059234619140625,
+ "Ask": {
+  "all": {
+   "ndcg@10": 0.3199924073685825,
+   "recall@2": 0.0735513946622716,
+   "recall@10": 0.1581251726208657,
+   "recall@100": 0.30896638679758415,
+   "n": 323
+  },
+  "exact": {
+   "ndcg@10": 0.39118304127034065,
+   "recall@2": 0.09449191873103566,
+   "recall@10": 0.18956234597474866,
+   "recall@100": 0.34677773413984664,
+   "n": 239
+  },
+  "fallback": {
+   "ndcg@10": 0.11743810376715144,
+   "recall@2": 0.013970617847573905,
+   "recall@10": 0.06867892938779387,
+   "recall@100": 0.20138410090709935,
+   "n": 84
+  },
+  "exact_share": 0.739938080495356,
+  "nothing_named": 25,
+  "violations": 0
+ },
+ "Dense_on_exact": {
+  "ndcg@10": 0.38669715264141336,
+  "recall@2": 0.08933504203715241,
+  "recall@10": 0.1853225326403856,
+  "recall@100": 0.3501347707546014,
+  "n": 239
+ },
+ "Ask_residue_fuzzy": {
+  "all": {
+   "ndcg@10": 0.26497339100136164,
+   "recall@2": 0.057230572069967525,
+   "recall@10": 0.13770937184000717,
+   "recall@100": 0.2984892964627856,
+   "n": 323
+  },
+  "exact": {
+   "ndcg@10": 0.31682679739330166,
+   "recall@2": 0.0724349074452021,
+   "recall@10": 0.16197111730438338,
+   "recall@100": 0.3326183191685499,
+   "n": 239
+  }
+ },
+ "ties": {
+  "queries_with_exact_set": 239,
+  "ties": 211,
+  "tie_rate": 0.8828451882845189,
+  "mean_group": 89.27488151658768,
+  "median_group": 13.0,
+  "best_attr_splits_group": 210,
+  "one_extra_attr_resolves": 23,
+  "one_extra_attr_resolves_share": 0.10900473933649289,
+  "mean_larger_side_share": 0.5313351604718186
+ },
+ "ORACLE_one_answer": {
+  "label": "ORACLE (gold-simulated answer; not a main score)",
+  "ndcg@10": 0.32173476926473304,
+  "recall@2": 0.07535741383295246,
+  "recall@10": 0.1558683205432286,
+  "recall@100": 0.30552859840706176,
+  "n": 323,
+  "questions_asked": 173,
+  "kept_side_single_doc": 23
+ },
+ "latency_ms": {
+  "median": 0.1302780001424253,
+  "p95": 0.37719501415267587,
+  "n": 323,
+  "includes": "door search (float32 dot over all docs) + rewrite + render + parse + execute; MiniLM query encoding excluded"
+ },
+ "examples": [
+  {
+   "q": "Do Cholesterol Statin Drugs Cause Breast Cancer?",
+   "ask": ".\"do\" : .\"cholesterol\"! : .\"statin\" : .\"drugs\" : .\"cause\" : .\"breast\"! : .\"cancer\"!?"
+  },
+  {
+   "q": "How can you believe in any scientific study?",
+   "ask": ".\"how\"! : .\"can\" : .\"you\" : .\"believe\" : .\"any\"! : .\"scientific\" : .\"study\" ; in?"
+  },
+  {
+   "q": "chickpeas",
+   "ask": ".\"chickpeas\"?"
+  },
+  {
+   "q": "heme iron",
+   "ask": ".\"heme\"! : .\"iron\"!?"
+  },
+  {
+   "q": "organotins",
+   "ask": ".\"organotins\"!?"
+  },
+  {
+   "q": "sweeteners",
+   "ask": ".\"sweeteners\"!?"
+  },
+  {
+   "q": "Phytates for the Treatment of Cancer",
+   "ask": ".\"phytates\" : .\"treatment\"! : .\"cancer\"! ; for the of?"
+  },
+  {
+   "q": "Vitamin C-Enriched Bacon",
+   "ask": ".\"vitamin\"! : .\"c\"! : .\"enriched\" : .\"bacon\"?"
+  },
+  {
+   "q": "Bowel Movement Frequency",
+   "ask": ".\"bowel\"! : .\"movement\" : .\"frequency\"!?"
+  }
+ ]
+}

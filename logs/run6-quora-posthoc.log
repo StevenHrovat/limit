@@ -1,0 +1,39 @@
+19:12:30 quora N 522931 E0 units 5745575
+19:12:32 Dense 0.875485434105288
+19:12:47 dev tau 0.3 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:12:58 dev tau 0.32 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:13:09 dev tau 0.34 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:13:21 dev tau 0.36 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:13:32 dev tau 0.38 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:13:43 dev tau 0.4 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:13:54 dev tau 0.42 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:14:06 dev tau 0.44 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:14:17 dev tau 0.46 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:14:28 dev tau 0.48 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:14:39 dev tau 0.5 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:14:50 dev tau 0.52 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:15:01 dev tau 0.54 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9996, 'violations': 0}
+19:15:13 dev tau 0.56 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9994, 'violations': 0}
+19:15:24 dev tau 0.58 {'ndcg@10': 0.8589366965394318, 'exact_share': 0.9994, 'violations': 0}
+19:15:36 dev tau 0.6 {'ndcg@10': 0.8590140671008789, 'exact_share': 0.9992, 'violations': 0}
+19:15:47 dev tau 0.62 {'ndcg@10': 0.8590807337675455, 'exact_share': 0.9984, 'violations': 0}
+19:15:59 dev tau 0.64 {'ndcg@10': 0.8590807337675455, 'exact_share': 0.9982, 'violations': 0}
+19:16:11 dev tau 0.66 {'ndcg@10': 0.8591086852836961, 'exact_share': 0.9968, 'violations': 0}
+19:16:23 dev tau 0.68 {'ndcg@10': 0.8592610571851248, 'exact_share': 0.9942, 'violations': 0}
+19:16:34 dev tau 0.7 {'ndcg@10': 0.8594731315851007, 'exact_share': 0.989, 'violations': 0}
+19:16:46 dev tau 0.72 {'ndcg@10': 0.8593901570670911, 'exact_share': 0.9854, 'violations': 0}
+19:16:58 dev tau 0.74 {'ndcg@10': 0.8599404506535652, 'exact_share': 0.9772, 'violations': 0}
+19:17:09 dev tau 0.76 {'ndcg@10': 0.8601838756897338, 'exact_share': 0.9646, 'violations': 0}
+19:17:20 dev tau 0.78 {'ndcg@10': 0.8605695804336468, 'exact_share': 0.9458, 'violations': 0}
+19:17:31 dev tau 0.8 {'ndcg@10': 0.8612174834606103, 'exact_share': 0.921, 'violations': 0}
+19:19:03 dev tau 0.82 {'ndcg@10': 0.8620629685652867, 'exact_share': 0.8894, 'violations': 0}
+19:19:14 dev tau 0.84 {'ndcg@10': 0.8629475333773174, 'exact_share': 0.8538, 'violations': 0}
+19:22:37 dev tau 0.86 {'ndcg@10': 0.8641853002944297, 'exact_share': 0.8044, 'violations': 0}
+19:22:49 dev tau 0.88 {'ndcg@10': 0.8658477357185602, 'exact_share': 0.7472, 'violations': 0}
+19:23:00 dev tau 0.9 {'ndcg@10': 0.867298568813143, 'exact_share': 0.6668, 'violations': 0}
+19:23:08 dev tau 0.92 {'ndcg@10': 0.8683107534324935, 'exact_share': 0.5636, 'violations': 0}
+19:23:14 dev tau 0.94 {'ndcg@10': 0.8695466647649273, 'exact_share': 0.4512, 'violations': 0}
+19:23:19 dev tau 0.96 {'ndcg@10': 0.871302884855766, 'exact_share': 0.3202, 'violations': 0}
+19:23:22 dev tau 0.98 {'ndcg@10': 0.8735675452538028, 'exact_share': 0.163, 'violations': 0}
+19:23:22 tau 0.98
+19:26:00 {"tau": 0.98, "P1": {"sentences": 45000, "violations": 0}, "Ask": {"all": {"ndcg@10": 0.8738342798575556, "recall@2": 0.812651971461911, "recall@10": 0.9484489273878247, "recall@100": 0.9940672978788468, "n": 10000}, "exact": {"ndcg@10": 0.935383861889701, "recall@2": 0.880368295157751, "recall@10": 0.9659488781614276, "recall@100": 0.996263668139926, "n": 1683}, "fallback": {"ndcg@10": 0.8613793145383178, "recall@2": 0.798949125149527, "recall@10": 0.9449076965170812, "recall@100": 0.9936228478188016, "n": 8317}, "exact_share": 0.1683, "nothing_named": 0, "violations": 0}, "ties": {"queries_with_exact_set": 1683, "ties": 448, "tie_rate": 0.26619132501485443, "mean_group": 14.169642857142858, "median_group": 3.0, "best_attr_splits_group": 430, "one_extra_attr_resolves": 177, "one_extra_attr_resolves_share": 0.3950892857142857, "mean_larger_side_share": 0.5822101562941793}, "ORACLE_one_answer": {"label": "ORACLE (gold-simulated answer; not a main score)", "ndcg@10": 0.8741386950937698, "recall@2": 0.8125531619381015, "recall@10": 0.9483655940544914, "recall@100": 0.9940339645455136, "n": 10000, "questions_asked": 379, "kept_side_single_doc": 177}, "latency_ms": {"median": 13.071913010207936, "p95": 20.51840999047272, "n": 10000, "includes": "door search (float32 dot over all docs) + rewrite + render + parse + execute; MiniLM query encoding excluded"}}
