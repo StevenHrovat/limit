@@ -1,0 +1,256 @@
+{
+ "dataset": "limit",
+ "n_docs": 50000,
+ "n_queries": 1000,
+ "python": "3.13.5",
+ "argv": [
+  "code/run_dmp_eval.py",
+  "--dataset",
+  "limit",
+  "--out",
+  "results/limit-part3-dmp.json",
+  "--threads",
+  "3",
+  "--skip",
+  "bm25,dense,colbert,phase"
+ ],
+ "methods": [
+  {
+   "method": "Clause multi-vector MaxSim (vIIs only, r=16)",
+   "recall@2": 0.374,
+   "recall@10": 0.5125,
+   "recall@100": 0.6375,
+   "floats_per_doc": 704.8688,
+   "ints_per_doc": 0,
+   "query_mult_adds": 35243440.0,
+   "vectors_per_doc": 44.0543,
+   "query_seconds_per_query": 0.1659233260154724
+  },
+  {
+   "method": "Clause multi-vector MaxSim (vIIs only, r=32)",
+   "recall@2": 0.849,
+   "recall@10": 0.9005,
+   "recall@100": 0.9245,
+   "floats_per_doc": 1409.7376,
+   "ints_per_doc": 0,
+   "query_mult_adds": 70486880.0,
+   "vectors_per_doc": 44.0543,
+   "query_seconds_per_query": 0.13438825368881224
+  },
+  {
+   "method": "Clause multi-vector MaxSim (vIIs only, r=64)",
+   "recall@2": 0.961,
+   "recall@10": 0.967,
+   "recall@100": 0.9695,
+   "floats_per_doc": 2819.4752,
+   "ints_per_doc": 0,
+   "query_mult_adds": 140973760.0,
+   "vectors_per_doc": 44.0543,
+   "query_seconds_per_query": 0.19315262293815613
+  },
+  {
+   "method": "Control: vBox identity check only (clause contains all query content tokens)",
+   "recall@2": 0.997,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "floats_per_doc": 0,
+   "ints_per_doc": 75.53354,
+   "query_mult_adds": 0,
+   "vectors_per_doc": 0,
+   "query_seconds_per_query": 9.259462356567384e-06
+  },
+  {
+   "method": "DMP-ETM (layer A PhaseIM D=256, k_a=1000) + MW transcoder + vIIs r=16 + vBox",
+   "recall@2": 0.827,
+   "recall@10": 0.8395,
+   "recall@100": 0.84,
+   "floats_per_doc": 1216.8688,
+   "ints_per_doc": 75.53354,
+   "query_mult_adds": 26304868.8,
+   "vectors_per_doc": 45.0543,
+   "query_seconds_per_query": 0.001797210931777954,
+   "mean_closed_boxes_in_top100": 2.572,
+   "example_ledger": [
+    {
+     "step": 0,
+     "layer": "root",
+     "n": 50000,
+     "mass_sum": 50000.0
+    },
+    {
+     "step": 1,
+     "layer": "A:PhaseIM",
+     "n": 1000,
+     "fac_mean": 0.00900757871568203,
+     "mass_sum": 9.007579152006656
+    },
+    {
+     "step": 2,
+     "layer": "B:vII",
+     "n": 1000,
+     "fac_mean": 0.5344472527503967,
+     "mass_sum": 4.819803221778297
+    },
+    {
+     "step": 3,
+     "layer": "halt",
+     "closed": 2,
+     "returned": 100
+    }
+   ]
+  },
+  {
+   "method": "DMP-ETM (layer A PhaseIM D=256, k_a=1000) + MW transcoder + vIIs r=32 + vBox",
+   "recall@2": 0.827,
+   "recall@10": 0.8395,
+   "recall@100": 0.84,
+   "floats_per_doc": 1921.7376,
+   "ints_per_doc": 75.53354,
+   "query_mult_adds": 27009737.6,
+   "vectors_per_doc": 45.0543,
+   "query_seconds_per_query": 0.0017509276866912841,
+   "mean_closed_boxes_in_top100": 2.572,
+   "example_ledger": [
+    {
+     "step": 0,
+     "layer": "root",
+     "n": 50000,
+     "mass_sum": 50000.0
+    },
+    {
+     "step": 1,
+     "layer": "A:PhaseIM",
+     "n": 1000,
+     "fac_mean": 0.00900757871568203,
+     "mass_sum": 9.007579152006656
+    },
+    {
+     "step": 2,
+     "layer": "B:vII",
+     "n": 1000,
+     "fac_mean": 0.39638248085975647,
+     "mass_sum": 3.586717523696765
+    },
+    {
+     "step": 3,
+     "layer": "halt",
+     "closed": 2,
+     "returned": 100
+    }
+   ]
+  },
+  {
+   "method": "DMP-ETM (layer A PhaseIM D=256, k_a=1000) + MW transcoder + vIIs r=64 + vBox",
+   "recall@2": 0.8275,
+   "recall@10": 0.84,
+   "recall@100": 0.84,
+   "floats_per_doc": 3331.4752,
+   "ints_per_doc": 75.53354,
+   "query_mult_adds": 28419475.2,
+   "vectors_per_doc": 45.0543,
+   "query_seconds_per_query": 0.002325028419494629,
+   "mean_closed_boxes_in_top100": 2.572,
+   "example_ledger": [
+    {
+     "step": 0,
+     "layer": "root",
+     "n": 50000,
+     "mass_sum": 50000.0
+    },
+    {
+     "step": 1,
+     "layer": "A:PhaseIM",
+     "n": 1000,
+     "fac_mean": 0.00900757871568203,
+     "mass_sum": 9.007579152006656
+    },
+    {
+     "step": 2,
+     "layer": "B:vII",
+     "n": 1000,
+     "fac_mean": 0.27196019887924194,
+     "mass_sum": 2.455846624031066
+    },
+    {
+     "step": 3,
+     "layer": "halt",
+     "closed": 2,
+     "returned": 100
+    }
+   ]
+  },
+  {
+   "method": "DMP-ETM (layer A PhaseIM D=256, k_a=1000) + MW transcoder + vIIs r=64 (no vBox)",
+   "recall@2": 0.704,
+   "recall@10": 0.802,
+   "recall@100": 0.835,
+   "floats_per_doc": 3331.4752,
+   "ints_per_doc": 0,
+   "query_mult_adds": 28419475.2,
+   "vectors_per_doc": 45.0543,
+   "query_seconds_per_query": 0.002268991470336914,
+   "mean_closed_boxes_in_top100": 0.0,
+   "example_ledger": [
+    {
+     "step": 0,
+     "layer": "root",
+     "n": 50000,
+     "mass_sum": 50000.0
+    },
+    {
+     "step": 1,
+     "layer": "A:PhaseIM",
+     "n": 1000,
+     "fac_mean": 0.00900757871568203,
+     "mass_sum": 9.007579152006656
+    },
+    {
+     "step": 2,
+     "layer": "B:vII",
+     "n": 1000,
+     "fac_mean": 0.27196019887924194,
+     "mass_sum": 2.455846624031066
+    },
+    {
+     "step": 3,
+     "layer": "halt",
+     "closed": 0,
+     "returned": 100
+    }
+   ]
+  },
+  {
+   "method": "DMP-ETM (no layer A) + MW transcoder + vIIs r=64 + vBox",
+   "recall@2": 0.9985,
+   "recall@10": 0.999,
+   "recall@100": 0.999,
+   "floats_per_doc": 2819.4752,
+   "ints_per_doc": 75.53354,
+   "query_mult_adds": 140973760.0,
+   "vectors_per_doc": 44.0543,
+   "query_seconds_per_query": 0.6917185871601105,
+   "mean_closed_boxes_in_top100": 2.883,
+   "example_ledger": [
+    {
+     "step": 0,
+     "layer": "root",
+     "n": 50000,
+     "mass_sum": 50000.0
+    },
+    {
+     "step": 2,
+     "layer": "B:vII",
+     "n": 50000,
+     "fac_mean": 0.25405022501945496,
+     "mass_sum": 12702.511273046024
+    },
+    {
+     "step": 3,
+     "layer": "halt",
+     "closed": 2,
+     "returned": 100
+    }
+   ]
+  }
+ ]
+}
