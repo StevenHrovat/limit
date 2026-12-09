@@ -13,4 +13,7 @@ Modules:
   vbox        vBox results: claim X, theory T, named open step H, collapse
   etm         the ETM: the top-level running system (step, factor in [0,1], mass, ledger law)
   baselines   BM25, single-vector dense, ColBERT-style MaxSim
+  e0          (vETM) label registry and the controlled-English grammar E0-LIMIT-1; see docs/vETM-E0-CLM-design.md
+  judge       (vETM) the PASS / FAIL / OPEN judge for claim units, adapted from raredx-check
+  vetm        (vETM) .CLM loader, proposers, E0.claims, spokes, hub; limit.clm is the example
 """

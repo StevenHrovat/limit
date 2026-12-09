@@ -1,0 +1,85 @@
+# limit.clm: Central Layer Mapping for the LIMIT vETM (example, LIMIT-small registry pinned by hash).
+# "CLM" = Central Layer Mapping, Steven's name. "CM" = central machine of the CMOS system is MY reading, unconfirmed.
+# The format below is mine (docs/vETM-E0-CLM-design.md, section 4). It is checked by code/dmp_layered/vetm.py:load_clm.
+clm_version: 1
+name: limit-vetm
+interpretation: "format, vII types and frames are the author's interpretation, not Steven's specification"
+e0:
+  registry:
+    file: limit-small.registry.json
+    registry_version: limit-e0-1
+    grammar: E0-LIMIT-1
+    sha256: ecd4f7fea1282da58fce13d76a9c44f969c35fa6b7a9096a71427197606521b2
+  frames:                                  # where each spoke's points live; registry IDs are the shared coordinates
+    - {id: E0.claims, type: claim_set}                       # verified (doc, attr, byte span) units
+    - {id: E0.items,  type: point_set, dim: 64}              # clause vIIs: a set of points per document, set-to-set max-sim
+    - {id: E0.docs,   type: point_per_doc, dim: 512}         # phase code: one point per document, never a gate
+hub:
+  combine: sum              # fixed weighted sum of the spoke scores; no spoke gates another
+  tie: corpus_order
+  top: 100
+layers:
+  - id: grammar
+    role: proposer
+    vii_type: claim_unit
+    weight: 0
+    vapi:
+      card: {claim: "every unit names registry IDs and a byte span inside its passage", open_slot: "R136a1: the document grammar reads LIMIT's sentences"}
+      emits:
+        - {kind: claim_units, gg_version: 3, fields: {doc: "int64[1]", attr: "int64[1]", start: "int64[1]", end: "int64[1]", qhash: "int64[1]"}}
+    map: {frame: E0.claims, via: judge}
+  - id: vii_proposer
+    role: proposer
+    vii_type: claim_unit
+    weight: 0
+    vapi:
+      card: {claim: "every unit names registry IDs and a byte span inside its passage", open_slot: "the encoder puts a clause near the label of the attribute it states"}
+      emits:
+        - {kind: claim_units, gg_version: 3, fields: {doc: "int64[1]", attr: "int64[1]", start: "int64[1]", end: "int64[1]", qhash: "int64[1]"}}
+    map: {frame: E0.claims, via: judge}
+  - id: claims
+    role: scorer
+    vii_type: claim_unit
+    weight: 1
+    vapi:
+      card: {claim: "score 1 only where E0.claims holds a PASS unit", open_slot: "R136a1: the judge's PASS means the document states the attribute"}
+      accepts:
+        - {kind: query_ids, gg_version: 3, fields: {attr: "int64[1]"}}
+      emits:
+        - {kind: spoke_scores, gg_version: 3, fields: {doc: "int64[1]", score: "float64[1]"}}
+    map: {frame: E0.claims, via: identity}
+  - id: vii_scorer
+    role: scorer
+    vii_type: "item_vector[64]"
+    weight: 1
+    vapi:
+      card: {claim: "scores in [0,1] for registry documents", open_slot: "fac = clip(c,0,1)^2 is the right transmission reading of the encoder"}
+      accepts:
+        - {kind: query_ids, gg_version: 3, fields: {attr: "int64[1]"}}
+        - {kind: gg_code, gg_version: 3, fields: {vec: "float32[1]"}}      # the spoke's own IM, content channel
+      emits:
+        - {kind: spoke_scores, gg_version: 3, fields: {doc: "int64[1]", score: "float64[1]"}}
+    map: {frame: E0.items, via: pca64_of_minilm}
+  - id: phase
+    role: scorer
+    vii_type: "doc_vector[512]"
+    weight: 1
+    vapi:
+      card: {claim: "scores in [0,1] for registry documents", open_slot: "R136a1: the phase code keeps token identities apart"}
+      accepts:
+        - {kind: query_ids, gg_version: 3, fields: {attr: "int64[1]"}}
+        - {kind: gg_code, gg_version: 3, fields: {vec: "float32[1]"}}
+      emits:
+        - {kind: spoke_scores, gg_version: 3, fields: {doc: "int64[1]", score: "float64[1]"}}
+    map: {frame: E0.docs, via: phase_code_d256}
+  - id: identity
+    role: scorer
+    vii_type: closure_flag
+    weight: 1
+    vapi:
+      card: {claim: "score 1 only when some clause holds every content token of the query", open_slot: "R136a1: a clause containing every content token states that d answers q"}
+      accepts:
+        - {kind: query_ids, gg_version: 3, fields: {attr: "int64[1]"}}
+      emits:
+        - {kind: spoke_scores, gg_version: 3, fields: {doc: "int64[1]", score: "float64[1]"}}
+    map: {frame: E0.claims, via: token_identity}

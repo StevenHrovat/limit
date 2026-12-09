@@ -39,7 +39,8 @@ from typing import Callable, Dict, Mapping, Protocol, Tuple
 
 import numpy as np
 
-GG_VERSION = 2  # 2: QUERY_CODE carries GG content (2m - 1 reals) instead of the raw code
+GG_VERSION = 3  # 2: QUERY_CODE carries GG content (2m - 1 reals) instead of the raw code
+                # 3: new kinds for the vETM (QUERY_IDS, CLAIM_UNITS, SPOKE_SCORES); fields of kinds 1 and 2 unchanged
 
 
 class Kind(str, Enum):
@@ -47,6 +48,9 @@ class Kind(str, Enum):
     GG_CODE = "gg_code"         # the GG content of a query code: 2m - 1 reals, leading phase removed (v2)
     LEDGER = "ledger"           # candidates with the factor paid at the last door and the mass carried
     VBOX_SET = "vbox_set"       # final candidates with closure flags (input to ranking)
+    QUERY_IDS = "query_ids"     # (v3) a query compiled into E0 registry attr numbers (LIMIT:ATTR:<n>); no text
+    CLAIM_UNITS = "claim_units" # (v3) proposed claim units: registry doc / attr numbers, byte span, quote hash; no text
+    SPOKE_SCORES = "spoke_scores"  # (v3) one spoke's scores in [0, 1] for documents (registry doc numbers 1..N)
 
 
 # field name -> (dtype, ndim). All 1-d fields of one message must have equal length.
@@ -55,8 +59,12 @@ SCHEMA: Dict[Kind, Dict[str, Tuple[type, int]]] = {
     Kind.GG_CODE: {"vec": (np.float32, 1)},
     Kind.LEDGER: {"cand": (np.int64, 1), "fac": (np.float64, 1), "mass": (np.float64, 1), "best": (np.int64, 1)},
     Kind.VBOX_SET: {"cand": (np.int64, 1), "mass": (np.float64, 1), "closed": (np.bool_, 1), "best": (np.int64, 1)},
+    Kind.QUERY_IDS: {"attr": (np.int64, 1)},
+    Kind.CLAIM_UNITS: {"doc": (np.int64, 1), "attr": (np.int64, 1), "start": (np.int64, 1), "end": (np.int64, 1),
+                       "qhash": (np.int64, 1)},
+    Kind.SPOKE_SCORES: {"doc": (np.int64, 1), "score": (np.float64, 1)},
 }
-EQUAL_LENGTH = {Kind.LEDGER, Kind.VBOX_SET}
+EQUAL_LENGTH = {Kind.LEDGER, Kind.VBOX_SET, Kind.CLAIM_UNITS, Kind.SPOKE_SCORES}
 
 
 class GGViolation(RuntimeError):
