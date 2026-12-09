@@ -1,0 +1,163 @@
+{
+ "python": "3.13.5",
+ "argv": [
+  "code/run7_ctv.py",
+  "nfcorpus"
+ ],
+ "grammar": "E0-ASK-2",
+ "M": 100,
+ "chain": [
+  6,
+  256
+ ],
+ "split": "test",
+ "stopwords": 318,
+ "n_docs": 3633,
+ "n_queries": {
+  "test": 323,
+  "dev": 324
+ },
+ "split_query_overlap": 0,
+ "e0_units": 478195,
+ "e0_sha256": "3ad732a63ffd0aeb61798ae4d4bf05548f4b2dbb8d90f07dc8ff19ffb16eae06",
+ "empty_keyword_questions": {
+  "test": 0,
+  "dev": 1
+ },
+ "chain_source": "fitted here (run-4 procedure)",
+ "P1_texts": {
+  "texts": 647,
+  "violations": 0
+ },
+ "examples": [
+  {
+   "q": "Do Cholesterol Statin Drugs Cause Breast Cancer?",
+   "text": ".\"cholesterol\" , .\"statin\" , .\"drugs\" , .\"cause\" , .\"breast\" , .\"cancer\"? : .\"cholesterol\" , .\"statin\" , .\"drugs\" , .\"cause\" , .\"breast\" , .\"cancer\" , .\"c1=169\" , .\"c2=108\" , .\"c3=88\" , .\"c4=57\" , .\"c5=17\" , .\"c6=5\"?"
+  },
+  {
+   "q": "apnea",
+   "text": ".\"apnea\"? : .\"apnea\" , .\"c1=151\" , .\"c2=237\" , .\"c3=151\" , .\"c4=3\" , .\"c5=17\" , .\"c6=13\"?"
+  },
+  {
+   "q": "Finland",
+   "text": ".\"finland\"? : .\"finland\" , .\"c1=92\" , .\"c2=22\" , .\"c3=182\" , .\"c4=71\" , .\"c5=27\" , .\"c6=187\"?"
+  },
+  {
+   "q": "oral intraepithelial neoplasia",
+   "text": ".\"oral\" , .\"intraepithelial\" , .\"neoplasia\"? : .\"oral\" , .\"intraepithelial\" , .\"neoplasia\" , .\"c1=177\" , .\"c2=14\" , .\"c3=197\" , .\"c4=26\" , .\"c5=14\" , .\"c6=10\"?"
+  },
+  {
+   "q": "veggie chicken",
+   "text": ".\"veggie\" , .\"chicken\"? : .\"veggie\" , .\"chicken\" , .\"c1=29\" , .\"c2=249\" , .\"c3=59\" , .\"c4=97\" , .\"c5=14\" , .\"c6=25\"?"
+  },
+  {
+   "q": "Filled Full of Lead",
+   "text": ".\"filled\" , .\"lead\"? : .\"filled\" , .\"lead\" , .\"c1=11\" , .\"c2=54\" , .\"c3=151\" , .\"c4=86\" , .\"c5=27\" , .\"c6=28\"?"
+  },
+  {
+   "q": "Healthy Chocolate Milkshakes",
+   "text": ".\"healthy\" , .\"chocolate\" ; milkshakes? : .\"healthy\" , .\"chocolate\" , .\"c1=203\" , .\"c2=241\" , .\"c3=53\" , .\"c4=128\" , .\"c5=14\" , .\"c6=1\"?"
+  }
+ ],
+ "Dense": {
+  "ndcg@10": 0.31667312754717797,
+  "recall@2": 0.0697356252200484,
+  "recall@10": 0.15498797328057845,
+  "recall@100": 0.3114503860264584,
+  "n": 323
+ },
+ "BM25": {
+  "ndcg@10": 0.30543972065698916,
+  "recall@2": 0.08791429395069993,
+  "recall@10": 0.14681200067113115,
+  "recall@100": 0.2412651207449091,
+  "n": 323
+ },
+ "run6": {
+  "ndcg@10": 0.3164326026649561,
+  "recall@2": 0.0697356252200484,
+  "recall@10": 0.1548589743125702,
+  "recall@100": 0.3114503860264584,
+  "n": 323
+ },
+ "P1_overlap_sentences": {
+  "sentences": 3230,
+  "violations": 0
+ },
+ "P1": {
+  "violations": 0,
+  "texts": 647,
+  "overlap_sentences": 3230
+ },
+ "CTV": {
+  "ndcg@10": 0.2531769041448466,
+  "recall@2": 0.05081069847848053,
+  "recall@10": 0.10328210727189857,
+  "recall@100": 0.23830424512680692,
+  "n": 323
+ },
+ "chain_only": {
+  "ndcg@10": 0.19012143290968683,
+  "recall@2": 0.025356671134672486,
+  "recall@10": 0.08027817727465542,
+  "recall@100": 0.23830424512680692,
+  "n": 323
+ },
+ "adc_only": {
+  "ndcg@10": 0.24685919583838098,
+  "recall@2": 0.046294137361531804,
+  "recall@10": 0.10457762619761339,
+  "recall@100": 0.271480229199116,
+  "n": 323
+ },
+ "labels_only": {
+  "ndcg@10": 0.2553761860034601,
+  "recall@2": 0.05094644181140614,
+  "recall@10": 0.10446025386394615,
+  "recall@100": 0.23830424512680692,
+  "n": 323
+ },
+ "dense_candidates": {
+  "ndcg@10": 0.32196743404495765,
+  "recall@2": 0.08426229957299064,
+  "recall@10": 0.1536282642374473,
+  "recall@100": 0.3114503860264584,
+  "n": 323
+ },
+ "dense_K": {
+  "ndcg@10": 0.31069148846303557,
+  "recall@2": 0.06683796905500242,
+  "recall@10": 0.15293696748941404,
+  "recall@100": 0.3082703703758245,
+  "n": 323
+ },
+ "verified_overlap_nonempty_share": 0.8421052631578947,
+ "top1_shared_stages_counts": {
+  "0": 130,
+  "1": 167,
+  "2": 20,
+  "3": 4,
+  "4": 2
+ },
+ "latency_ms": {
+  "median": 0.3781979903578758,
+  "p95": 0.5229420203249902,
+  "n": 323,
+  "includes": "render + parse + chain decode + chain match over all docs + top-M + verify + rank; keyword extraction and chain encode are in the next field; MiniLM encoding excluded"
+ },
+ "latency_keywords_chain_encode": {
+  "median_ms": 0.4301719891373068,
+  "p95_ms": 0.6057840073481202,
+  "n": 323
+ },
+ "latency_minilm_encode_batch1": {
+  "median_ms": 4.2318920022808015,
+  "p95_ms": 6.151552981464192,
+  "n": 323
+ },
+ "bars": {
+  "P1": true,
+  "no_harm_vs_BM25": false,
+  "win_vs_Dense": false
+ }
+}

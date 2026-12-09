@@ -1,0 +1,154 @@
+{
+ "python": "3.13.5",
+ "argv": [
+  "code/run7_ctv.py",
+  "scifact"
+ ],
+ "grammar": "E0-ASK-2",
+ "M": 100,
+ "chain": [
+  6,
+  256
+ ],
+ "split": "test",
+ "stopwords": 318,
+ "n_docs": 5183,
+ "n_queries": {
+  "test": 300,
+  "train": 809
+ },
+ "split_query_overlap": 0,
+ "e0_units": 633514,
+ "e0_sha256": "525450eecdbb45b8546ae4f0d3c1d2d5da0fe81d6c71bd85d8fdb3a3f1665fab",
+ "empty_keyword_questions": {
+  "test": 0,
+  "train": 0
+ },
+ "chain_source": "fitted here (run-4 procedure)",
+ "P1_texts": {
+  "texts": 1109,
+  "violations": 0
+ },
+ "examples": [
+  {
+   "q": "0-dimensional biomaterials show inductive properties.",
+   "text": ".\"0\" , .\"dimensional\" , .\"biomaterials\" , .\"inductive\" , .\"properties\"? : .\"0\" , .\"dimensional\" , .\"biomaterials\" , .\"inductive\" , .\"properties\" , .\"c1=233\" , .\"c2=109\" , .\"c3=133\" , .\"c4=159\" , .\"c5=171\" , .\"c6=232\"?"
+  },
+  {
+   "q": "Carriers of the alcohol aldehyde dehydrogenase deficiency mutation drink less that non-carries.",
+   "text": ".\"carriers\" , .\"alcohol\" , .\"aldehyde\" , .\"dehydrogenase\" , .\"deficiency\" , .\"mutation\" , .\"drink\" , .\"non\" , .\"carries\"? : .\"carriers\" , .\"alcohol\" , .\"aldehyde\" , .\"dehydrogenase\" , .\"deficiency\" , .\"mutation\" , .\"drink\" , .\"non\" , .\"carries\" , .\"c1=208\" , .\"c2=81\" , .\"c3=133\" , .\"c4=227\" , .\"c5=122\" , .\"c6=40\"?"
+  },
+  {
+   "q": "Healthcare delivery efficiency in crowded delivery centers is impaired by improving structural, logistical, and interpersonal elements.",
+   "text": ".\"healthcare\" , .\"delivery\" , .\"efficiency\" , .\"crowded\" , .\"centers\" , .\"impaired\" , .\"improving\" , .\"structural\" , .\"logistical\" , .\"interpersonal\" , .\"elements\"? : .\"healthcare\" , .\"delivery\" , .\"efficiency\" , .\"crowded\" , .\"centers\" , .\"impaired\" , .\"improving\" , .\"structural\" , .\"logistical\" , .\"interpersonal\" , .\"elements\" , .\"c1=194\" , .\"c2=16\" , .\"c3=133\" , .\"c4=227\" , .\"c5=19\" , .\"c6=45\"?"
+  },
+  {
+   "q": "Localization of PIN1 in the roots of Arabidopsis does not require VPS9a",
+   "text": ".\"localization\" , .\"pin1\" , .\"roots\" , .\"arabidopsis\" , .\"does\" , .\"require\" ; vps9a? : .\"localization\" , .\"pin1\" , .\"roots\" , .\"arabidopsis\" , .\"does\" , .\"require\" , .\"c1=199\" , .\"c2=247\" , .\"c3=133\" , .\"c4=227\" , .\"c5=48\" , .\"c6=65\"?"
+  },
+  {
+   "q": "PPAR-RXRs are inhibited by PPAR ligands.",
+   "text": ".\"ppar\" , .\"rxrs\" , .\"inhibited\" , .\"ligands\"? : .\"ppar\" , .\"rxrs\" , .\"inhibited\" , .\"ligands\" , .\"c1=155\" , .\"c2=74\" , .\"c3=133\" , .\"c4=58\" , .\"c5=171\" , .\"c6=0\"?"
+  },
+  {
+   "q": "The benefits of colchicine were achieved with effective widespread use of secondary prevention strategies such as high-dose statins.",
+   "text": ".\"benefits\" , .\"colchicine\" , .\"achieved\" , .\"effective\" , .\"widespread\" , .\"use\" , .\"secondary\" , .\"prevention\" , .\"strategies\" , .\"high\" , .\"dose\" , .\"statins\"? : .\"benefits\" , .\"colchicine\" , .\"achieved\" , .\"effective\" , .\"widespread\" , .\"use\" , .\"secondary\" , .\"prevention\" , .\"strategies\" , .\"high\" , .\"dose\" , .\"statins\" , .\"c1=37\" , .\"c2=74\" , .\"c3=133\" , .\"c4=50\" , .\"c5=100\" , .\"c6=232\"?"
+  }
+ ],
+ "Dense": {
+  "ndcg@10": 0.6450816521455776,
+  "recall@2": 0.5998333333333333,
+  "recall@10": 0.7833333333333333,
+  "recall@100": 0.925,
+  "n": 300
+ },
+ "BM25": {
+  "ndcg@10": 0.658832725066825,
+  "recall@2": 0.6195555555555555,
+  "recall@10": 0.7756666666666666,
+  "recall@100": 0.8885555555555555,
+  "n": 300
+ },
+ "P1_overlap_sentences": {
+  "sentences": 3000,
+  "violations": 0
+ },
+ "P1": {
+  "violations": 0,
+  "texts": 1109,
+  "overlap_sentences": 3000
+ },
+ "CTV": {
+  "ndcg@10": 0.5323707610794906,
+  "recall@2": 0.5017777777777778,
+  "recall@10": 0.6347222222222222,
+  "recall@100": 0.748,
+  "n": 300
+ },
+ "chain_only": {
+  "ndcg@10": 0.28599421300559463,
+  "recall@2": 0.19927777777777778,
+  "recall@10": 0.461,
+  "recall@100": 0.748,
+  "n": 300
+ },
+ "adc_only": {
+  "ndcg@10": 0.3744151647601463,
+  "recall@2": 0.3186111111111111,
+  "recall@10": 0.5353333333333333,
+  "recall@100": 0.8386666666666667,
+  "n": 300
+ },
+ "labels_only": {
+  "ndcg@10": 0.5327802374655832,
+  "recall@2": 0.5017777777777778,
+  "recall@10": 0.6347222222222222,
+  "recall@100": 0.748,
+  "n": 300
+ },
+ "dense_candidates": {
+  "ndcg@10": 0.6572952904553745,
+  "recall@2": 0.6306666666666666,
+  "recall@10": 0.7829444444444446,
+  "recall@100": 0.925,
+  "n": 300
+ },
+ "dense_K": {
+  "ndcg@10": 0.6513317570118128,
+  "recall@2": 0.6152777777777777,
+  "recall@10": 0.7826666666666667,
+  "recall@100": 0.921,
+  "n": 300
+ },
+ "verified_overlap_nonempty_share": 0.9966666666666667,
+ "top1_shared_stages_counts": {
+  "0": 119,
+  "1": 142,
+  "2": 9,
+  "3": 26,
+  "4": 2,
+  "5": 1,
+  "6": 1
+ },
+ "latency_ms": {
+  "median": 0.5853230250068009,
+  "p95": 0.8607000054325908,
+  "n": 300,
+  "includes": "render + parse + chain decode + chain match over all docs + top-M + verify + rank; keyword extraction and chain encode are in the next field; MiniLM encoding excluded"
+ },
+ "latency_keywords_chain_encode": {
+  "median_ms": 0.4403119964990765,
+  "p95_ms": 0.708266015863046,
+  "n": 300
+ },
+ "latency_minilm_encode_batch1": {
+  "median_ms": 5.097321001812816,
+  "p95_ms": 7.564222003566101,
+  "n": 300
+ },
+ "bars": {
+  "P1": true,
+  "no_harm_vs_BM25": false,
+  "win_vs_Dense": false
+ }
+}
