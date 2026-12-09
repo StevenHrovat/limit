@@ -22,3 +22,8 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+
+# DMP-layered experiment
+.venv/
+cache/
+results/*.log

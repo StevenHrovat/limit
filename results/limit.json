@@ -1,0 +1,83 @@
+{
+ "dataset": "limit",
+ "n_docs": 50000,
+ "n_queries": 1000,
+ "python": "3.13.5",
+ "argv": [
+  "code/run_dmp_eval.py",
+  "--dataset",
+  "limit",
+  "--out",
+  "results/limit.json",
+  "--threads",
+  "4"
+ ],
+ "methods": [
+  {
+   "method": "BM25 (k1=0.9, b=0.4)",
+   "recall@2": 0.9285,
+   "recall@10": 0.9455,
+   "recall@100": 0.9645,
+   "floats_per_doc": 72.7327,
+   "ints_per_doc": 72.7327,
+   "query_mult_adds": 55759.764,
+   "vectors_per_doc": 0,
+   "query_seconds_per_query": 0.0006223945617675782
+  },
+  {
+   "method": "Dense single vector (all-MiniLM-L6-v2, d=384)",
+   "recall@2": 0.001,
+   "recall@10": 0.006,
+   "recall@100": 0.0285,
+   "floats_per_doc": 384,
+   "ints_per_doc": 0,
+   "query_mult_adds": 19200000,
+   "vectors_per_doc": 1,
+   "query_seconds_per_query": 0.0006732113361358642
+  },
+  {
+   "method": "PhaseIM single vector (D=64 complex = 128 reals)",
+   "recall@2": 0.019,
+   "recall@10": 0.044,
+   "recall@100": 0.135,
+   "floats_per_doc": 128,
+   "ints_per_doc": 0,
+   "query_mult_adds": 6400000,
+   "vectors_per_doc": 1,
+   "query_seconds_per_query": 0.0003749537467956543
+  },
+  {
+   "method": "PhaseIM single vector (D=256 complex = 512 reals)",
+   "recall@2": 0.2725,
+   "recall@10": 0.4255,
+   "recall@100": 0.6415,
+   "floats_per_doc": 512,
+   "ints_per_doc": 0,
+   "query_mult_adds": 25600000,
+   "vectors_per_doc": 1,
+   "query_seconds_per_query": 0.0010198543071746826
+  },
+  {
+   "method": "PhaseIM single vector (D=1024 complex = 2048 reals)",
+   "recall@2": 0.847,
+   "recall@10": 0.9315,
+   "recall@100": 0.94,
+   "floats_per_doc": 2048,
+   "ints_per_doc": 0,
+   "query_mult_adds": 102400000,
+   "vectors_per_doc": 1,
+   "query_seconds_per_query": 0.00228041672706604
+  },
+  {
+   "method": "PhaseIM single vector (D=4096 complex = 8192 reals)",
+   "recall@2": 0.8565,
+   "recall@10": 0.9315,
+   "recall@100": 0.94,
+   "floats_per_doc": 8192,
+   "ints_per_doc": 0,
+   "query_mult_adds": 409600000,
+   "vectors_per_doc": 1,
+   "query_seconds_per_query": 0.008051583290100098
+  }
+ ]
+}
