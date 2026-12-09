@@ -1,0 +1,120 @@
+{
+ "dataset": "limit",
+ "units": 2250000,
+ "messages": 50000,
+ "reps": 5,
+ "python": "3.13.5",
+ "numpy": "2.5.5",
+ "cpu_count": 8,
+ "note": "box shared with other jobs; wall-clock medians",
+ "rows": [
+  {
+   "granularity": "per message (one document)",
+   "codec": "xor-lead prev",
+   "bytes_total": 33500221,
+   "bytes_per_unit": 14.888987111111112,
+   "encode_s": 12.046789889020147,
+   "decode_s": 12.592053953994764,
+   "encode_units_per_s": 186771.74755498362,
+   "decode_units_per_s": 178684.11366568194,
+   "roundtrip_units_per_s": 91319.21994131526,
+   "smelly_batches": 0,
+   "all_words_leading_one": true
+  },
+  {
+   "granularity": "per message (one document)",
+   "codec": "xor-lead key",
+   "bytes_total": 98942763,
+   "bytes_per_unit": 43.974561333333334,
+   "encode_s": 12.781412591983099,
+   "decode_s": 16.942228425003123,
+   "encode_units_per_s": 176036.88041580556,
+   "decode_units_per_s": 132804.25358210134,
+   "roundtrip_units_per_s": 75697.32115638824,
+   "smelly_batches": 0,
+   "all_words_leading_one": true
+  },
+  {
+   "granularity": "per message (one document)",
+   "codec": "plain int64",
+   "bytes_total": 90000000,
+   "bytes_per_unit": 40.0,
+   "encode_s": 0.09434650201001205,
+   "decode_s": 0.1203103190055117,
+   "encode_units_per_s": 23848260.953662384,
+   "decode_units_per_s": 18701637.719844483,
+   "roundtrip_units_per_s": 10481847.207814945,
+   "smelly_batches": 0,
+   "all_words_leading_one": null
+  },
+  {
+   "granularity": "per message (one document)",
+   "codec": "json",
+   "bytes_total": 193237051,
+   "bytes_per_unit": 85.88313377777777,
+   "encode_s": 2.203557244996773,
+   "decode_s": 1.9784146310121287,
+   "encode_units_per_s": 1021076.2643487825,
+   "decode_units_per_s": 1137274.2420778258,
+   "roundtrip_units_per_s": 538023.7042979125,
+   "smelly_batches": 0,
+   "all_words_leading_one": null
+  },
+  {
+   "granularity": "bulk (65,536 units)",
+   "codec": "xor-lead prev",
+   "bytes_total": 33244898,
+   "bytes_per_unit": 14.775510222222222,
+   "encode_s": 2.711331391998101,
+   "decode_s": 16.69448402299895,
+   "encode_units_per_s": 829850.6064734029,
+   "decode_units_per_s": 134775.0548564613,
+   "roundtrip_units_per_s": 115944.62545805586,
+   "smelly_batches": 0,
+   "all_words_leading_one": true
+  },
+  {
+   "granularity": "bulk (65,536 units)",
+   "codec": "xor-lead key",
+   "bytes_total": 98721132,
+   "bytes_per_unit": 43.876058666666665,
+   "encode_s": 2.8225870030000806,
+   "decode_s": 18.736679997993633,
+   "encode_units_per_s": 797141.0615894258,
+   "decode_units_per_s": 120085.30861609074,
+   "roundtrip_units_per_s": 104363.47394817702,
+   "smelly_batches": 0,
+   "all_words_leading_one": true
+  },
+  {
+   "granularity": "bulk (65,536 units)",
+   "codec": "plain int64",
+   "bytes_total": 90000000,
+   "bytes_per_unit": 40.0,
+   "encode_s": 0.02219029501429759,
+   "decode_s": 0.00013052800204604864,
+   "encode_units_per_s": 101395677.6397198,
+   "decode_units_per_s": 17237680533.915077,
+   "roundtrip_units_per_s": 100802734.66406308,
+   "smelly_batches": 0,
+   "all_words_leading_one": null
+  },
+  {
+   "granularity": "bulk (65,536 units)",
+   "codec": "json",
+   "bytes_total": 193237051,
+   "bytes_per_unit": 85.88313377777777,
+   "encode_s": 2.191248782997718,
+   "decode_s": 1.8156647789874114,
+   "encode_units_per_s": 1026811.7511156847,
+   "decode_units_per_s": 1239215.534739191,
+   "roundtrip_units_per_s": 561529.4578217183,
+   "smelly_batches": 0,
+   "all_words_leading_one": null
+  }
+ ],
+ "criterion_faster_than_plain": {
+  "per message (one document)": false,
+  "bulk (65,536 units)": false
+ }
+}
