@@ -135,17 +135,24 @@ def main():
     if "dmp" not in skip:
         D = DMP["d_a"]; ka = DMP["k_a"]
         pim, pdv, pqv = phase(D)
-        variants = [(rr, True, True) for rr in ITEM_R] + [(64, False, True), (64, True, False)]
-        for rr, use_vbox, use_a in variants:
+        variants = [(rr, True, True, False) for rr in ITEM_R] + [(64, False, True, False), (64, True, False, False)]
+        variants += [(rr, True, True, True) for rr in ITEM_R] + [(64, False, True, True)]   # GG content channels
+        only = os.environ.get("DMP_ONLY", "")       # "gg" runs only the GG-channel variants
+        if only == "gg":
+            variants = [v for v in variants if v[3]]
+        for rr, use_vbox, use_a, gg in variants:
             im = item_ims[rr]
-            etm = ETM(doc_ids, pim, pdv, im, k_a=ka, use_vbox=use_vbox, use_layer_a=use_a)
+            etm = ETM(doc_ids, pim, pdv, im, k_a=ka, use_vbox=use_vbox, use_layer_a=use_a, gg=gg)
             t = time.time(); r, ledgers = etm.run_all(qtexts, pqv, q_items[rr]); dt = time.time() - t
             k_eff = min(ka, n) if use_a else n
             floats = (2 * D if use_a else 0) + im.stored_floats_per_doc()
+            if gg:  # GG content: one real fewer per complex code (layer A vector and every vII)
+                floats = ((2 * D - 1) if use_a else 0) + im.mean_items * (rr - 1)
             ints = mean_tokens if use_vbox else 0  # clause token ids for the identity check
             cost = (n * 2 * D if use_a else 0) + k_eff * im.mean_items * rr
             name = "DMP-ETM " + ("(layer A PhaseIM D=%d, k_a=%d) + " % (D, ka) if use_a else "(no layer A) + ") \
-                   + f"MW transcoder + vIIs r={rr}" + (" + vBox" if use_vbox else " (no vBox)")
+                   + f"MW transcoder + vIIs r={rr}" + (" + vBox" if use_vbox else " (no vBox)") \
+                   + (" [GG content channels]" if gg else "")
             closed = float(np.mean([l[-1].get("closed", 0) for l in ledgers]))
             record(name, r, {"floats_per_doc": floats, "ints_per_doc": ints, "query_mult_adds": cost,
                              "vectors_per_doc": (1 if use_a else 0) + im.mean_items}, dt,

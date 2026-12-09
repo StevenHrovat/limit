@@ -11,6 +11,10 @@ What Steven's texts say (quoted in DMP_REPORT.md with path and line):
     open slot, a named hypothesis R136a1, never an axiom ... its box checks the claim at every step ... and one failing
     step refutes it" (gravity docs/paper/D6/draft/00-abstract-introduction.md l. 189-192).
   * The phrase "GG channel" itself does not occur in any repository we searched, and no message schema for GG exists there.
+  * Steven's clarification (chat, 2026-12-09, relayed): "GG is just the content part of any external IM, so the thing that
+    survived rotation (in binary just dropping the leading 0), so complex multiplication with another part."
+    The binary case is in the repos: "rotating an n-bit word left is an exact doubling exactly when its leading bit is 0
+    (rotl_eq_double_iff)" (im arsenal/core/ArsenalCore/Toy.lean l. 22-23).
 
 OUR interpretation (not Steven's specification):
   * Every hand-over between two parts is one sealed GGMessage of a declared Kind. Its fields are fixed by SCHEMA
@@ -19,6 +23,12 @@ OUR interpretation (not Steven's specification):
     message is checked twice. Adding or changing a field means a new GG_VERSION, never a silent change.
   * Every part also carries a VAPICard: one claim, one named open slot (the hypothesis it rests on but cannot check),
     and a check run on every message it emits; one failing check refutes the card (raises Refuted).
+  * GG content (GG_VERSION 2): a channel carries only the GG part of a code. A real code of even length 2m is read as m
+    complex numbers (first half real parts, second half imaginary parts). Its global phase is redundant (a rotation
+    e^{i phi} z carries the same content), so the code is rotated until its leading component is real and positive, and
+    that component's imaginary part (now 0) is dropped: 2m - 1 reals cross the channel. Composition across a channel is
+    complex multiplication with the other side's part, summed: c = |sum_k conj(q_k) d_k|, which is unchanged by any
+    rotation of either side. This is our operationalisation of the clarification, not a definition from the repos.
   * Each part exposes one command (a typing.Protocol with one method), so a new layer, IM or certificate plugs in by
     implementing that one method on these message kinds.
 """
@@ -29,11 +39,12 @@ from typing import Callable, Dict, Mapping, Protocol, Tuple
 
 import numpy as np
 
-GG_VERSION = 1
+GG_VERSION = 2  # 2: QUERY_CODE carries GG content (2m - 1 reals) instead of the raw code
 
 
 class Kind(str, Enum):
-    QUERY_CODE = "query_code"   # a query re-encoded in one layer's IM
+    QUERY_CODE = "query_code"   # a query re-encoded in one layer's IM (raw code; the v1 path, kept as an ablation)
+    GG_CODE = "gg_code"         # the GG content of a query code: 2m - 1 reals, leading phase removed (v2)
     LEDGER = "ledger"           # candidates with the factor paid at the last door and the mass carried
     VBOX_SET = "vbox_set"       # final candidates with closure flags (input to ranking)
 
@@ -41,6 +52,7 @@ class Kind(str, Enum):
 # field name -> (dtype, ndim). All 1-d fields of one message must have equal length.
 SCHEMA: Dict[Kind, Dict[str, Tuple[type, int]]] = {
     Kind.QUERY_CODE: {"vec": (np.float32, 1)},
+    Kind.GG_CODE: {"vec": (np.float32, 1)},
     Kind.LEDGER: {"cand": (np.int64, 1), "fac": (np.float64, 1), "mass": (np.float64, 1), "best": (np.int64, 1)},
     Kind.VBOX_SET: {"cand": (np.int64, 1), "mass": (np.float64, 1), "closed": (np.bool_, 1), "best": (np.int64, 1)},
 }
@@ -132,7 +144,7 @@ class VAPICard:
 # ---- the one-command interfaces -------------------------------------------------------------------------------
 
 class QueryEncoder(Protocol):
-    """An IM for one layer: one command, query index -> QUERY_CODE in this layer's code."""
+    """An IM for one layer: one command, query index -> GG_CODE (or raw QUERY_CODE) in this layer's code."""
     card: VAPICard
 
     def encode(self, query_index: int, ttl: int) -> GGMessage: ...
@@ -166,3 +178,40 @@ def ledger_law(prev_mass_of: Callable[[np.ndarray], np.ndarray], delta: float = 
         prev = prev_mass_of(msg.fields["cand"])
         return bool(np.all((f >= 0) & (f <= 1)) and np.all(m <= np.exp(delta) * f * prev + 1e-12))
     return check
+
+
+# ---- GG content: the part of a code that survives rotation ------------------------------------------------------
+
+def as_complex(x: np.ndarray) -> np.ndarray:
+    """Real code [re | im] of even length 2m -> m complex numbers."""
+    m = x.shape[-1] // 2
+    if 2 * m != x.shape[-1]:
+        raise GGViolation("a GG code needs an even number of reals")
+    return (x[..., :m] + 1j * x[..., m:]).astype(np.complex64)
+
+
+def gg_content(z: np.ndarray) -> np.ndarray:
+    """Rotate each complex code so that its leading component is real and >= 0 (the redundant phase removed)."""
+    lead = z[..., :1]
+    mag = np.abs(lead)
+    phase = np.where(mag > 0, np.conj(lead) / np.where(mag > 0, mag, 1), 1)
+    return (z * phase).astype(np.complex64)
+
+
+def gg_pack(zc: np.ndarray) -> np.ndarray:
+    """GG content -> 2m - 1 reals: Re z_0, Re z_1..z_{m-1}, Im z_1..z_{m-1} (Im z_0 = 0 is dropped)."""
+    return np.concatenate([zc.real, zc.imag[..., 1:]], axis=-1).astype(np.float32)
+
+
+def gg_unpack(x: np.ndarray) -> np.ndarray:
+    m = (x.shape[-1] + 1) // 2
+    if 2 * m - 1 != x.shape[-1]:
+        raise GGViolation("a packed GG code has an odd number of reals")
+    re = x[..., :m]
+    im = np.concatenate([np.zeros(x.shape[:-1] + (1,), x.dtype), x[..., m:]], axis=-1)
+    return (re + 1j * im).astype(np.complex64)
+
+
+def compose(q: np.ndarray, d: np.ndarray) -> np.ndarray:
+    """Complex multiplication with the other side's part, summed, as a modulus: |sum_k conj(q_k) d_k| (rotation-free)."""
+    return np.abs(d @ np.conj(q))

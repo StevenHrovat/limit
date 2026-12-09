@@ -1,0 +1,187 @@
+{
+ "dataset": "limit-small",
+ "n_docs": 46,
+ "n_queries": 1000,
+ "python": "3.13.5",
+ "argv": [
+  "DMP_ONLY=gg python code/run_dmp_eval.py --dataset limit-small --out results/limit-small-gg.json --skip bm25,dense,phase,colbert,item,idcheck"
+ ],
+ "methods": [
+  {
+   "method": "DMP-ETM (layer A PhaseIM D=256, k_a=1000) + MW transcoder + vIIs r=16 + vBox [GG content channels]",
+   "recall@2": 0.9965,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "floats_per_doc": 1171.0,
+   "ints_per_doc": 73.91304347826087,
+   "query_mult_adds": 55936.0,
+   "vectors_per_doc": 45.0,
+   "query_seconds_per_query": 0.004167360305786133,
+   "mean_closed_boxes_in_top100": 2.02,
+   "example_ledger": [
+    {
+     "step": 0,
+     "sender": "root",
+     "n": 46,
+     "mass_sum": 46.0,
+     "digest": "61dd71d343e5"
+    },
+    {
+     "step": 1,
+     "sender": "A:PhaseLayer",
+     "n": 46,
+     "fac_mean": 0.004366705075090463,
+     "mass_sum": 0.20086843345416128,
+     "digest": "dfbb8d5df226"
+    },
+    {
+     "step": 2,
+     "sender": "B:MWTranscoder",
+     "n": 46,
+     "fac_mean": 0.5068519161800232,
+     "mass_sum": 0.10789268705690318,
+     "digest": "b98261b3546b"
+    },
+    {
+     "step": 3,
+     "sender": "halt",
+     "closed": 2,
+     "returned": 46,
+     "digest": "b4d780de8373"
+    }
+   ]
+  },
+  {
+   "method": "DMP-ETM (layer A PhaseIM D=256, k_a=1000) + MW transcoder + vIIs r=32 + vBox [GG content channels]",
+   "recall@2": 0.9975,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "floats_per_doc": 1875.0,
+   "ints_per_doc": 73.91304347826087,
+   "query_mult_adds": 88320.0,
+   "vectors_per_doc": 45.0,
+   "query_seconds_per_query": 0.007784091234207154,
+   "mean_closed_boxes_in_top100": 2.02,
+   "example_ledger": [
+    {
+     "step": 0,
+     "sender": "root",
+     "n": 46,
+     "mass_sum": 46.0,
+     "digest": "61dd71d343e5"
+    },
+    {
+     "step": 1,
+     "sender": "A:PhaseLayer",
+     "n": 46,
+     "fac_mean": 0.004366705075090463,
+     "mass_sum": 0.20086843345416128,
+     "digest": "dfbb8d5df226"
+    },
+    {
+     "step": 2,
+     "sender": "B:MWTranscoder",
+     "n": 46,
+     "fac_mean": 0.32651346262822295,
+     "mass_sum": 0.07386567286115363,
+     "digest": "1bd3fc81cd2f"
+    },
+    {
+     "step": 3,
+     "sender": "halt",
+     "closed": 2,
+     "returned": 46,
+     "digest": "ea352bcbd54f"
+    }
+   ]
+  },
+  {
+   "method": "DMP-ETM (layer A PhaseIM D=256, k_a=1000) + MW transcoder + vIIs r=64 + vBox [GG content channels]",
+   "recall@2": 0.9985,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "floats_per_doc": 3283.0,
+   "ints_per_doc": 73.91304347826087,
+   "query_mult_adds": 153088.0,
+   "vectors_per_doc": 45.0,
+   "query_seconds_per_query": 0.004545595407485962,
+   "mean_closed_boxes_in_top100": 2.02,
+   "example_ledger": [
+    {
+     "step": 0,
+     "sender": "root",
+     "n": 46,
+     "mass_sum": 46.0,
+     "digest": "61dd71d343e5"
+    },
+    {
+     "step": 1,
+     "sender": "A:PhaseLayer",
+     "n": 46,
+     "fac_mean": 0.004366705075090463,
+     "mass_sum": 0.20086843345416128,
+     "digest": "dfbb8d5df226"
+    },
+    {
+     "step": 2,
+     "sender": "B:MWTranscoder",
+     "n": 46,
+     "fac_mean": 0.22249973967127099,
+     "mass_sum": 0.05638166606599886,
+     "digest": "482410e8a652"
+    },
+    {
+     "step": 3,
+     "sender": "halt",
+     "closed": 2,
+     "returned": 46,
+     "digest": "ce3296c5a1f5"
+    }
+   ]
+  },
+  {
+   "method": "DMP-ETM (layer A PhaseIM D=256, k_a=1000) + MW transcoder + vIIs r=64 (no vBox) [GG content channels]",
+   "recall@2": 0.9325,
+   "recall@10": 0.991,
+   "recall@100": 1.0,
+   "floats_per_doc": 3283.0,
+   "ints_per_doc": 0,
+   "query_mult_adds": 153088.0,
+   "vectors_per_doc": 45.0,
+   "query_seconds_per_query": 0.004898250818252564,
+   "mean_closed_boxes_in_top100": 0.0,
+   "example_ledger": [
+    {
+     "step": 0,
+     "sender": "root",
+     "n": 46,
+     "mass_sum": 46.0,
+     "digest": "61dd71d343e5"
+    },
+    {
+     "step": 1,
+     "sender": "A:PhaseLayer",
+     "n": 46,
+     "fac_mean": 0.004366705075090463,
+     "mass_sum": 0.20086843345416128,
+     "digest": "dfbb8d5df226"
+    },
+    {
+     "step": 2,
+     "sender": "B:MWTranscoder",
+     "n": 46,
+     "fac_mean": 0.22249973967127099,
+     "mass_sum": 0.05638166606599886,
+     "digest": "482410e8a652"
+    },
+    {
+     "step": 3,
+     "sender": "halt",
+     "closed": 0,
+     "returned": 46,
+     "digest": "0b7fd7d43e48"
+    }
+   ]
+  }
+ ]
+}

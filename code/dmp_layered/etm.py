@@ -21,7 +21,7 @@ from typing import List, Optional
 
 import numpy as np
 
-from .gg import GGMessage, Gate, Kind, VAPICard, seal, unit_norm
+from .gg import GGMessage, Gate, Kind, VAPICard, as_complex, compose, gg_content, gg_pack, gg_unpack, seal, unit_norm
 from .transcoder import MWTranscoder, check_unit, encoder_factor
 from .vbox import VBox
 
@@ -29,22 +29,28 @@ from .vbox import VBox
 class ArrayQueryEncoder:
     """QueryEncoder over query codes precomputed by one layer's IM (batch encoding is an implementation detail)."""
 
-    def __init__(self, name: str, codes: np.ndarray, open_slot: str):
+    def __init__(self, name: str, codes: np.ndarray, open_slot: str, gg: bool = False):
         self.name = name
-        self.codes = np.ascontiguousarray(codes, dtype=np.float32)
+        self.gg = gg
+        self.kind = Kind.GG_CODE if gg else Kind.QUERY_CODE
+        codes = np.ascontiguousarray(codes, dtype=np.float32)
+        self.codes = gg_pack(gg_content(as_complex(codes))) if gg else codes   # GG: 2m - 1 reals per query
         self.card = VAPICard(f"{name}.encode", "the query code has unit norm (identity kept)", open_slot, unit_norm)
 
     def encode(self, query_index: int, ttl: int) -> GGMessage:
-        msg = seal(Kind.QUERY_CODE, self.name, query_index, ttl, vec=self.codes[query_index].copy())
+        msg = seal(self.kind, self.name, query_index, ttl, vec=self.codes[query_index].copy())
         return self.card.assert_step(msg)
 
 
 class PhaseLayer:
     """Layer A: single-vector PhaseIM scoring, then the door keeps the k_a largest masses."""
 
-    def __init__(self, phase_docs: np.ndarray, k_a: Optional[int]):
+    def __init__(self, phase_docs: np.ndarray, k_a: Optional[int], gg: bool = False):
         check_unit(phase_docs, "layer A documents")
         self.docs = phase_docs
+        self.gg = gg
+        if gg:  # documents held as GG content (complex, leading phase removed)
+            self.docs_c = gg_content(as_complex(phase_docs))
         self.k_a = k_a
         self._in_mass = None
         self.card = VAPICard("A:PhaseLayer.step", "fac in [0,1] and mass' <= fac * mass for every kept candidate",
@@ -60,7 +66,11 @@ class PhaseLayer:
         cand_in, mass_in = ledger.fields["cand"], ledger.fields["mass"]
         n = len(self.docs)
         full = len(cand_in) == n and bool(np.all(cand_in == np.arange(n)))
-        c = self.docs @ query.fields["vec"] if full else self.docs[cand_in] @ query.fields["vec"]
+        if self.gg:
+            qc = gg_unpack(query.fields["vec"])
+            c = compose(qc, self.docs_c if full else self.docs_c[cand_in])
+        else:
+            c = self.docs @ query.fields["vec"] if full else self.docs[cand_in] @ query.fields["vec"]
         fac = encoder_factor(c).astype(np.float64)
         mass = fac * mass_in
         k = len(cand_in) if (self.k_a is None or self.k_a >= len(cand_in)) else self.k_a
@@ -75,9 +85,10 @@ class PhaseLayer:
 class TranscoderLayer:
     """Layer B behind the MW transcoder (vIIs)."""
 
-    def __init__(self, item_im):
+    def __init__(self, item_im, gg: bool = False):
         check_unit(item_im.item_vecs, "layer B vIIs")
-        self.tc = MWTranscoder(item_im)
+        self.gg = gg
+        self.tc = MWTranscoder(item_im, gg=gg)
         self._in_mass = None
         self.card = VAPICard("B:MWTranscoder.step", "fac in [0,1] and mass' <= fac * mass (floor 0)",
                              "fac = clip(c,0,1)^2 is the right transmission reading of the encoder at this door",
@@ -89,7 +100,8 @@ class TranscoderLayer:
 
     def step(self, ledger: GGMessage, query: GGMessage) -> GGMessage:
         cand, mass_in = ledger.fields["cand"], ledger.fields["mass"]
-        mass, fac, best = self.tc.carry(query.fields["vec"], cand, mass_in)
+        q = gg_unpack(query.fields["vec"]) if self.gg else query.fields["vec"]
+        mass, fac, best = self.tc.carry(q, cand, mass_in)
         self._in_mass = mass_in
         out = seal(Kind.LEDGER, "B:MWTranscoder", query.query_index, ledger.ttl,
                    cand=cand.copy(), fac=np.asarray(fac, np.float64), mass=np.asarray(mass, np.float64),
@@ -159,19 +171,21 @@ class NullCertifier:
 
 class ETM:
     def __init__(self, doc_ids: List[str], phase_im, phase_docs: np.ndarray, item_im,
-                 k_a: Optional[int] = 1000, use_vbox: bool = True, use_layer_a: bool = True):
+                 k_a: Optional[int] = 1000, use_vbox: bool = True, use_layer_a: bool = True, gg: bool = False):
         self.doc_ids = doc_ids
-        self.layer_a = PhaseLayer(phase_docs, k_a) if use_layer_a else None
-        self.layer_b = TranscoderLayer(item_im)
+        self.gg = gg
+        self.layer_a = PhaseLayer(phase_docs, k_a, gg=gg) if use_layer_a else None
+        self.layer_b = TranscoderLayer(item_im, gg=gg)
         self.certifier = IdentityCertifier(item_im, phase_im) if use_vbox else NullCertifier()
         self.gate = Gate()
 
     def run_all(self, query_texts: List[str], q_phase: np.ndarray, q_items: np.ndarray, top: int = 100):
         n = len(self.doc_ids)
         enc_a = ArrayQueryEncoder("IM_A:PhaseIM", q_phase,
-                                  "R136a1: tokens unseen in the corpus carry no evidence") if self.layer_a else None
+                                  "R136a1: tokens unseen in the corpus carry no evidence", gg=self.gg) if self.layer_a else None
         enc_b = ArrayQueryEncoder("IM_B:vII", q_items,
-                                  "the off-the-shelf encoder places a query near the clause it asks about")
+                                  "the off-the-shelf encoder places a query near the clause it asks about", gg=self.gg)
+        qkind = Kind.GG_CODE if self.gg else Kind.QUERY_CODE
         g = self.gate
         rankings, ledgers = [], []
         for qi, text in enumerate(query_texts):
@@ -180,13 +194,13 @@ class ETM:
                        mass=np.ones(n), best=np.full(n, -1, dtype=np.int64))
             ledger = [{"step": 0, "sender": "root", "n": n, "mass_sum": float(n), "digest": msg.digest[:12]}]
             if self.layer_a:
-                msg = self.layer_a.step(g.receive(msg, Kind.LEDGER), g.receive(enc_a.encode(qi, 1), Kind.QUERY_CODE))
+                msg = self.layer_a.step(g.receive(msg, Kind.LEDGER), g.receive(enc_a.encode(qi, 1), qkind))
                 ledger.append({"step": 1, "sender": msg.sender, "n": int(len(msg.fields["cand"])),
                                "fac_mean": float(msg.fields["fac"].mean()), "mass_sum": float(msg.fields["mass"].sum()),
                                "digest": msg.digest[:12]})
             if len(msg.fields["cand"]) == 0:
                 ledgers.append(ledger); rankings.append([]); continue  # halted: nothing left
-            msg = self.layer_b.step(g.receive(msg, Kind.LEDGER), g.receive(enc_b.encode(qi, 1), Kind.QUERY_CODE))
+            msg = self.layer_b.step(g.receive(msg, Kind.LEDGER), g.receive(enc_b.encode(qi, 1), qkind))
             ledger.append({"step": 2, "sender": msg.sender, "n": int(len(msg.fields["cand"])),
                            "fac_mean": float(msg.fields["fac"].mean()), "mass_sum": float(msg.fields["mass"].sum()),
                            "digest": msg.digest[:12]})

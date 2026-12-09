@@ -33,15 +33,19 @@ def check_unit(x: np.ndarray, what: str, tol: float = 1e-3):
 
 
 class MWTranscoder:
-    def __init__(self, item_im, delta: float = 0.0):
+    def __init__(self, item_im, delta: float = 0.0, gg: bool = False):
         self.im = item_im
         self.delta = delta
+        self.gg = gg
+        if gg:  # vIIs read as complex codes, leading phase removed (the GG content)
+            from .gg import as_complex, gg_content
+            self.items_c = gg_content(as_complex(item_im.item_vecs))
 
     def carry(self, q_vec: np.ndarray, cand: np.ndarray, mass: np.ndarray):
         """q_vec: query in the next layer's code (unit norm); cand: doc indices; mass: their masses.
 
         Returns (new_mass, fac, best_item_index_per_candidate)."""
-        check_unit(q_vec[None, :], "query at layer boundary")
+        check_unit(np.abs(q_vec)[None, :] if self.gg else q_vec[None, :], "query at layer boundary")
         im = self.im
         if len(cand) == 0:
             return np.zeros(0), np.zeros(0), np.zeros(0, np.int64)
@@ -50,7 +54,10 @@ class MWTranscoder:
         seg = np.concatenate([[0], np.cumsum(lens)[:-1]])
         total = int(lens.sum())
         pos = np.repeat(starts - seg, lens) + np.arange(total)      # positions in the flat clause list
-        sims = im.item_vecs[im.flat_idx[pos]] @ q_vec
+        if self.gg:  # q_vec is the complex GG content; composition = complex multiplication, modulus
+            sims = np.abs(self.items_c[im.flat_idx[pos]] @ np.conj(q_vec)).astype(np.float64)
+        else:
+            sims = im.item_vecs[im.flat_idx[pos]] @ q_vec
         c = np.maximum.reduceat(sims, seg)
         # position of the best clause inside each candidate (for the vBox evidence pointer)
         local = np.arange(total) - np.repeat(seg, lens)
