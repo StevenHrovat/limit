@@ -103,3 +103,15 @@ python code/run_vetm_eval.py --dataset limit --out results/run3-limit.json
 python code/bench_vii.py --out results/run3-codec-bench.json
 python code/run_quora_eval.py --out results/run3-quora.json
 ```
+
+## Amendment 1 (2026-12-09, before any LIMIT-full, benchmark or Quora measurement; only the limit-small refactor check had run)
+* **XOR reference.** XOR with a full-width random 64-bit layer key sets the high bits of almost every word, so there would be no
+  leading zeros left to drop. The main codec therefore XORs each value with **the previous value in its column** (the first with 0;
+  the pattern of XOR-based time-series compression, e.g. Gorilla, Pelkonen et al., VLDB 2015) and then drops the leading zeros
+  (mode `prev`). The key variant of section 1 is kept as mode `key` and measured in the benchmark too. Both are lossless.
+  [I] Neither is from the toy (which has no XOR).
+* **Length field**: 7 bits per word (0..64), since `qhash` is a signed 64-bit hash whose bit pattern can use all 64 bits.
+* **Benchmark granularity**: the door's real messages are one document's batch (45 units in LIMIT), so speed is measured per
+  message (all 50,000 LIMIT documents' grammar units) and in bulk (chunks of 65,536 units); the criterion of section 1 applies to both.
+* The limit-small refactor check (`results/run3-limit-small.json`) had already run: all 24 recall rows, the E0 hashes and the stress block
+  equal run 2. That is consistent with section 2 and changes nothing here.

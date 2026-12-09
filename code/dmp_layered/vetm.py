@@ -23,11 +23,13 @@ from .gg import (GG_VERSION, SCHEMA, GGMessage, Gate, Kind, Refuted, VAPICard, a
                  gg_unpack, seal, unit_norm)
 from .judge import Judge, qhash_of
 from .text import clauses
+from .vii import Door
 
 # ---- the .CLM file ---------------------------------------------------------------------------------------------
 
-DTYPES = {"int64": np.int64, "float64": np.float64, "float32": np.float32, "bool": np.bool_}
+DTYPES = {"int64": np.int64, "float64": np.float64, "float32": np.float32, "bool": np.bool_, "uint8": np.uint8}
 ROLES = ("proposer", "scorer")
+CODECS = ("xor-lead", "nearest-code", "registry-ids")   # run 3: every layer declares its vII codec
 COMBINE = ("sum",)
 
 
@@ -36,7 +38,7 @@ class CLMError(ValueError):
 
 
 def parse_field_spec(spec: str):
-    m = re.fullmatch(r"(int64|float64|float32|bool)\[([0-9]+)\]", str(spec))
+    m = re.fullmatch(r"(int64|float64|float32|bool|uint8)\[([0-9]+)\]", str(spec))
     if not m:
         raise CLMError("field spec %r is not <dtype>[<ndim>]" % (spec,))
     return DTYPES[m.group(1)], int(m.group(2))
@@ -98,6 +100,8 @@ def load_clm(path: str, check_registry: bool = True) -> CLM:
             raise CLMError("layer %s: role must be one of %s" % (l.get("id"), ROLES))
         if not l.get("vii_type"):
             raise CLMError("layer %s: vii_type missing" % l["id"])
+        if l.get("codec", {}).get("name") not in CODECS:
+            raise CLMError("layer %s: codec (its vII: encode / decode pattern) missing or unknown" % l["id"])
         vapi = l.get("vapi", {})
         card = vapi.get("card", {})
         if not card.get("claim") or not card.get("open_slot"):
@@ -160,6 +164,7 @@ class GrammarProposer:
     def __init__(self, reg: Registry, passages: Sequence[bytes]):
         self.reg, self.passages = reg, passages
         self.open_regions: List[Tuple[int, int, int, str]] = []
+        self.door = Door(self.name)
         self.card = VAPICard("grammar.propose", "every unit names registry IDs and a byte span inside its passage",
                              "R136a1: the document grammar reads LIMIT's sentences (one verb, ', ' lists, one final ' and ')",
                              lambda m: units_in_range(m, reg, passages))
@@ -188,6 +193,7 @@ class VIIProposer:
         for s in range(0, U, 4096):
             nearest[s:s + 4096] = np.argmax(item_im.item_vecs[s:s + 4096] @ attr_vecs[1:].T, axis=1) + 1
         self.nearest = nearest
+        self.door = Door(self.name)
         self.card = VAPICard("vii_proposer.propose", "every unit names registry IDs and a byte span inside its passage",
                              "the off-the-shelf encoder puts a clause near the label of the attribute it states",
                              lambda m: units_in_range(m, reg, passages))
@@ -258,7 +264,6 @@ def build_e0(reg: Registry, passages: Sequence[bytes], proposers: Sequence, judg
     import json
     import time
     t0 = time.time()
-    gate = Gate()
     st = {p.name: {"proposed": 0, "pass_new": 0, "pass_dup": 0, "fail": 0, "open": 0, "reasons": Counter()} for p in proposers}
     passed = {p.name: (array("q"), array("q"), array("q"), array("q")) for p in proposers}
     logged = 0
@@ -276,10 +281,12 @@ def build_e0(reg: Registry, passages: Sequence[bytes], proposers: Sequence, judg
                 qh = np.array([qhash_of(q.encode("utf-8")) for q in b.quotes], dtype=np.int64)
                 msg = seal(Kind.CLAIM_UNITS, p.name, d, 2, doc=np.full(k, d, np.int64), attr=np.array(b.attr, np.int64),
                            start=np.array(b.start, np.int64), end=np.array(b.end, np.int64), qhash=qh)
-                p.card.assert_step(msg)                      # the proposer's own check, then the receiving gate
-                msg = gate.receive(msg, Kind.CLAIM_UNITS)
-                attr, start, end = msg.fields["attr"].tolist(), msg.fields["start"].tolist(), msg.fields["end"].tolist()
-                qh = msg.fields["qhash"].tolist()
+                p.card.assert_step(msg)                      # the proposer's own check, then its one door to E0
+                f = p.door.receive_units(p.door.send_units(msg))   # vII encode -> CLAIM_CODE -> door check -> decode
+                attr, start, end = f["attr"].tolist(), f["start"].tolist(), f["end"].tolist()
+                qh = f["qhash"].tolist()
+                if f["doc"].tolist() != [d] * k:
+                    raise RuntimeError("door %s: decoded doc numbers differ" % p.door.layer)
             else:
                 attr, start, end = b.attr, b.start, b.end
             s = st[p.name]
@@ -437,7 +444,7 @@ class PhaseSpoke(Spoke):
         self.enc = AttrCodes("IM_A:PhaseIM", attr_codes, gg_mode)
         if gg_mode:
             self.docs_c = gg_content(as_complex(doc_vecs))
-        self.gate = Gate()
+        self.door = Door(self.name)
         self.card = VAPICard("phase.step", "scores in [0,1] for registry documents",
                              "R136a1: the phase code keeps token identities apart (hash collisions negligible)",
                              scores_in_range(len(doc_vecs)))
@@ -447,7 +454,7 @@ class PhaseSpoke(Spoke):
 
     def step(self, q: GGMessage, gg: bool) -> GGMessage:
         attr = int(q.fields["attr"][0])
-        code = self.gate.receive(self.enc.encode(attr, q.query_index, 1), self.enc.kind)
+        code = self.door.receive(self.enc.encode(attr, q.query_index, 1), self.enc.kind)
         c = compose(gg_unpack(code.fields["vec"]), self.docs_c)
         return self._out(q, encoder_factor(c))
 
@@ -465,7 +472,7 @@ class VIISpoke(Spoke):
         self.flat = item_im.flat_idx
         if gg_mode:
             self.items_c = gg_content(as_complex(item_im.item_vecs))
-        self.gate = Gate()
+        self.door = Door(self.name)
         self.card = VAPICard("vii_scorer.step", "scores in [0,1] for registry documents",
                              "fac = clip(c,0,1)^2 is the right transmission reading of the encoder at this door",
                              scores_in_range(len(self.starts)))
@@ -478,7 +485,7 @@ class VIISpoke(Spoke):
 
     def step(self, q: GGMessage, gg: bool) -> GGMessage:
         attr = int(q.fields["attr"][0])
-        code = self.gate.receive(self.enc.encode(attr, q.query_index, 1), self.enc.kind)
+        code = self.door.receive(self.enc.encode(attr, q.query_index, 1), self.enc.kind)
         qc = gg_unpack(code.fields["vec"])
         sims = np.abs(self.items_c @ np.conj(qc)).astype(np.float64)
         return self._out(q, encoder_factor(self._doc_max(sims)))
@@ -494,7 +501,7 @@ class IdentitySpoke(Spoke):
     def __init__(self, reg: Registry, index, phase_im, n_docs: int):
         self.reg, self.index, self.pim, self.n = reg, index, phase_im, n_docs
         self.cache: Dict[int, np.ndarray] = {}
-        self.gate = Gate()
+        self.door = Door(self.name)
         self.card = VAPICard("identity.step", "scores in [0,1] for registry documents",
                              "R136a1: a clause containing every content token of q states that d answers q", scores_in_range(n_docs))
 
@@ -517,7 +524,7 @@ class ClaimsSpoke(Spoke):
 
     def __init__(self, name: str, e0: E0Claims):
         self.name, self.e0 = name, e0
-        self.gate = Gate()
+        self.door = Door(self.name)
         self.card = VAPICard(name + ".step", "scores in [0,1] for registry documents, 1 only where E0.claims holds a PASS unit",
                              "R136a1: the judge's PASS means the document states the attribute", scores_in_range(e0.n_docs))
 
@@ -534,11 +541,10 @@ class ClaimsSpoke(Spoke):
 
 class Hub:
     """Compiles a query into registry IDs, hands the same QUERY_IDS message to every spoke, collects their scores.
-    GG on: every hand-over is a sealed GGMessage checked at the sender and at the gate. GG off: plain calls."""
+    GG on: every hand-over is a sealed GGMessage checked at the sender and at the door of the spoke it passes (one door per layer). GG off: plain calls."""
 
     def __init__(self, reg: Registry, spokes: Sequence[Spoke], gg: bool):
         self.reg, self.spokes, self.gg = reg, list(spokes), gg
-        self.gate = Gate()
         self.card = VAPICard("compiler.emit", "a compiled query names only registry attribute numbers",
                              "R136a1: the controlled-English grammar reads the query as the user meant it",
                              lambda m: bool(np.all((m.fields["attr"] >= 1) & (m.fields["attr"] <= reg.n_attrs))))
@@ -561,9 +567,9 @@ class Hub:
             return {s.name: s.raw(attr) for s in self.spokes}
         msg = self.card.assert_step(seal(Kind.QUERY_IDS, "compiler", qi, 3, attr=np.array([attr], dtype=np.int64)))
         out = {}
-        for s in self.spokes:
-            q = self.gate.receive(msg, Kind.QUERY_IDS)
-            r = self.gate.receive(s.step(q, True), Kind.SPOKE_SCORES)
+        for s in self.spokes:                         # each spoke's one door: the query in, its scores out
+            q = s.door.receive(msg, Kind.QUERY_IDS)
+            r = s.door.receive(s.step(q, True), Kind.SPOKE_SCORES)
             full = np.zeros(self.reg.n_docs)
             full[r.fields["doc"] - 1] = r.fields["score"]
             out[s.name] = full

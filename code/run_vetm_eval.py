@@ -25,6 +25,7 @@ from dmp_layered.metrics import recall_at  # noqa: E402
 from dmp_layered.vetm import (ClaimsSpoke, GrammarProposer, Hub, IdentitySpoke, PhaseSpoke, VIIProposer, VIISpoke,  # noqa: E402
                               attack_test, build_e0, e0_from, fuse_top, recheck)
 from dmp_layered.e0 import render_query  # noqa: E402
+from dmp_layered.vii import NumericVII  # noqa: E402
 
 MINILM = "sentence-transformers/all-MiniLM-L6-v2"
 PHASE_D = 256
@@ -112,6 +113,11 @@ def main():
         if rej:
             rej.close()
         builds[gg] = b
+        if gg:   # run 3: what crossed each proposer's one door, in its vII code
+            res.setdefault("vii", {})["doors_build"] = {
+                pr.name: {"messages": dict(pr.door.passed), "code_bytes": pr.door.bytes_units[0], "units": pr.door.bytes_units[1],
+                          "bytes_per_unit": pr.door.bytes_units[0] / max(1, pr.door.bytes_units[1]),
+                          "plain_int64_bytes_per_unit": 8 * 5} for pr in props}
         e0s[gg] = {"full": e0_from(reg, b, ["grammar", "vii_proposer"]), "noP1": e0_from(reg, b, ["vii_proposer"]),
                    "noP2": e0_from(reg, b, ["grammar"])}
         log("  built in %.1fs; units %d" % (b.seconds, len(e0s[gg]["full"])), json.dumps({k: {x: y for x, y in v.items() if x != "reasons"} for k, v in b.per_proposer.items()}))
@@ -163,6 +169,8 @@ def main():
                   ClaimsSpoke("claims", e0s[gg]["full"]), ClaimsSpoke("claims-noP1", e0s[gg]["noP1"]),
                   ClaimsSpoke("claims-noP2", e0s[gg]["noP2"])]
         hub = Hub(reg, spokes, gg)
+        res.setdefault("vii", {})["numeric_smelly_gg_" + ("on" if gg else "off")] = {
+            sp.name: NumericVII(sp.name, sp.enc.codes, gg).smelly_rate() for sp in spokes if hasattr(sp, "enc")}
         rankings = {v: [] for v in VARIANTS}
         opens, parse_info = [], []
         t = time.time()
@@ -185,6 +193,8 @@ def main():
             res["arms"].append({"arm": v, "gg": gg, **rec, "seconds_per_query_all_spokes": dt / len(qids)})
             log(v, "GG" if gg else "raw", json.dumps(rec))
         res["diagnostics"]["compile_gg_" + ("on" if gg else "off")] = dict(hub.compile_stats)
+        if gg:
+            res["vii"]["doors_query"] = {sp.name: dict(sp.door.passed) for sp in spokes}
         if not gg:
             qattr = dict(parse_info)
             e0 = e0s[False]["full"]

@@ -314,7 +314,7 @@ def test_build_gg_parity_spokes_and_messages():
     bad = seal(Kind.CLAIM_UNITS, "grammar", 1, 1, doc=np.array([1], np.int64), attr=np.array([reg.n_attrs + 1], np.int64),
                start=np.array([0], np.int64), end=np.array([3], np.int64), qhash=np.array([0], np.int64))
     expect(Refuted, lambda: prop.card.assert_step(bad))
-    assert GG_VERSION == 3
+    assert GG_VERSION == 4   # run 3: CLAIM_CODE added (v4)
 
 
 def test_attack_on_real_small():

@@ -22,64 +22,72 @@ layers:
   - id: grammar
     role: proposer
     vii_type: claim_unit
+    codec: {name: xor-lead, mode: prev, len_bits: 7, fields: [doc, attr, start, end, qhash]}   # run 3: vii.XorLeadCodec
     weight: 0
     vapi:
       card: {claim: "every unit names registry IDs and a byte span inside its passage", open_slot: "R136a1: the document grammar reads LIMIT's sentences"}
       emits:
-        - {kind: claim_units, gg_version: 3, fields: {doc: "int64[1]", attr: "int64[1]", start: "int64[1]", end: "int64[1]", qhash: "int64[1]"}}
+        - {kind: claim_units, gg_version: 4, fields: {doc: "int64[1]", attr: "int64[1]", start: "int64[1]", end: "int64[1]", qhash: "int64[1]"}}
+        - {kind: claim_code, gg_version: 4, fields: {code: "uint8[1]"}}   # run 3: the units in this layer's vII code, through its door
     map: {frame: E0.claims, via: judge}
   - id: vii_proposer
     role: proposer
     vii_type: claim_unit
+    codec: {name: xor-lead, mode: prev, len_bits: 7, fields: [doc, attr, start, end, qhash]}   # run 3: vii.XorLeadCodec
     weight: 0
     vapi:
       card: {claim: "every unit names registry IDs and a byte span inside its passage", open_slot: "the encoder puts a clause near the label of the attribute it states"}
       emits:
-        - {kind: claim_units, gg_version: 3, fields: {doc: "int64[1]", attr: "int64[1]", start: "int64[1]", end: "int64[1]", qhash: "int64[1]"}}
+        - {kind: claim_units, gg_version: 4, fields: {doc: "int64[1]", attr: "int64[1]", start: "int64[1]", end: "int64[1]", qhash: "int64[1]"}}
+        - {kind: claim_code, gg_version: 4, fields: {code: "uint8[1]"}}   # run 3: the units in this layer's vII code, through its door
     map: {frame: E0.claims, via: judge}
   - id: claims
     role: scorer
     vii_type: claim_unit
+    codec: {name: registry-ids}   # run 3: QUERY_IDS in, SPOKE_SCORES out; no own code
     weight: 1
     vapi:
       card: {claim: "score 1 only where E0.claims holds a PASS unit", open_slot: "R136a1: the judge's PASS means the document states the attribute"}
       accepts:
-        - {kind: query_ids, gg_version: 3, fields: {attr: "int64[1]"}}
+        - {kind: query_ids, gg_version: 4, fields: {attr: "int64[1]"}}
       emits:
-        - {kind: spoke_scores, gg_version: 3, fields: {doc: "int64[1]", score: "float64[1]"}}
+        - {kind: spoke_scores, gg_version: 4, fields: {doc: "int64[1]", score: "float64[1]"}}
     map: {frame: E0.claims, via: identity}
   - id: vii_scorer
     role: scorer
     vii_type: "item_vector[64]"
+    codec: {name: nearest-code}   # run 3: vii.NumericVII (encode = IM code of the canonical sentence; decode = nearest entry)
     weight: 1
     vapi:
       card: {claim: "scores in [0,1] for registry documents", open_slot: "fac = clip(c,0,1)^2 is the right transmission reading of the encoder"}
       accepts:
-        - {kind: query_ids, gg_version: 3, fields: {attr: "int64[1]"}}
-        - {kind: gg_code, gg_version: 3, fields: {vec: "float32[1]"}}      # the spoke's own IM, content channel
+        - {kind: query_ids, gg_version: 4, fields: {attr: "int64[1]"}}
+        - {kind: gg_code, gg_version: 4, fields: {vec: "float32[1]"}}      # the spoke's own IM, content channel
       emits:
-        - {kind: spoke_scores, gg_version: 3, fields: {doc: "int64[1]", score: "float64[1]"}}
+        - {kind: spoke_scores, gg_version: 4, fields: {doc: "int64[1]", score: "float64[1]"}}
     map: {frame: E0.items, via: pca64_of_minilm}
   - id: phase
     role: scorer
     vii_type: "doc_vector[512]"
+    codec: {name: nearest-code}   # run 3: vii.NumericVII (encode = IM code of the canonical sentence; decode = nearest entry)
     weight: 1
     vapi:
       card: {claim: "scores in [0,1] for registry documents", open_slot: "R136a1: the phase code keeps token identities apart"}
       accepts:
-        - {kind: query_ids, gg_version: 3, fields: {attr: "int64[1]"}}
-        - {kind: gg_code, gg_version: 3, fields: {vec: "float32[1]"}}
+        - {kind: query_ids, gg_version: 4, fields: {attr: "int64[1]"}}
+        - {kind: gg_code, gg_version: 4, fields: {vec: "float32[1]"}}
       emits:
-        - {kind: spoke_scores, gg_version: 3, fields: {doc: "int64[1]", score: "float64[1]"}}
+        - {kind: spoke_scores, gg_version: 4, fields: {doc: "int64[1]", score: "float64[1]"}}
     map: {frame: E0.docs, via: phase_code_d256}
   - id: identity
     role: scorer
     vii_type: closure_flag
+    codec: {name: registry-ids}   # run 3: QUERY_IDS in, SPOKE_SCORES out; no own code
     weight: 1
     vapi:
       card: {claim: "score 1 only when some clause holds every content token of the query", open_slot: "R136a1: a clause containing every content token states that d answers q"}
       accepts:
-        - {kind: query_ids, gg_version: 3, fields: {attr: "int64[1]"}}
+        - {kind: query_ids, gg_version: 4, fields: {attr: "int64[1]"}}
       emits:
-        - {kind: spoke_scores, gg_version: 3, fields: {doc: "int64[1]", score: "float64[1]"}}
+        - {kind: spoke_scores, gg_version: 4, fields: {doc: "int64[1]", score: "float64[1]"}}
     map: {frame: E0.claims, via: token_identity}
