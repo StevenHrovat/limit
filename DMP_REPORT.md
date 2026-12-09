@@ -679,3 +679,81 @@ bar and should not be read as a win.
   That is a likely cause of the posed-count harm [I], not tested.
 * Using the whole-question embedding as the fuzzy score, instead of the residue only, was stated in the pre-registration.
 * Our NFCorpus BM25 (0.305) is below BEIR's published 0.325; same pattern as the Quora BM25 gap, still open.
+
+## 13. Run 7: construct-then-verify asking (E0-ASK-2)
+
+### 13.1 Plain summary
+Steven's idea was: pick out the key words of a question, build the "chain" a right answer would have, and then check only the facts the
+question and each document really share. The new asking language works: about 123,000 sentences and two-sentence texts were written and read back with no
+error, and swapping the sides of a comma never changed the meaning. As a search method it did not work: on the fresh test set (SciFact)
+it scored 0.532, below both simple word matching (0.659) and the plain meaning model (0.645), and it lost on Quora and NFCorpus too.
+The checking step itself helps; the weak part is the chain that picks the candidates, which misses a quarter of the right answers
+before checking even starts.
+
+### 13.2 Setup
+Pre-registration `docs/run7-preregistration.md` (commit `ca77daf`, pushed before any run 7 measurement); operators and grammar
+`docs/asking-operators.md` section "Run 7" and `code/dmp_layered/ask2.py` with tests `code/tests/test_ask2.py` (commit `5bffe74`);
+stop words `docs/run7-stopwords.txt` (scikit-learn 1.9.1 `ENGLISH_STOP_WORDS`, 318 words). Runner `code/run7_ctv.py` (commit `eacb748`).
+Steer: Steven t1226u / t1227u (relayed). No hyperparameter was tuned: M = 100 candidates, chain 6 x 256, idf weight, all fixed in advance.
+A smoke run on the SciFact **train** split (`results/run7-scifact-smoke-train.json`, nDCG@10 0.544) was seen before the test run;
+nothing was changed after it. Each test split was run once. E0-ASK-1 (`ask.py`) is unchanged, so run 6 stays reproducible.
+
+Operators from run 7 on: `.` inclusion, `!` states (certified), `?` asks (posed), `;` decidability edge, `:` relates full sentences
+(A, from there follows B; ordered), `,` commutative inside a sentence (sides swap like +), `()` grouping only (**still undefined**),
+`""` the empty set. Example (SciFact test):
+`."carriers" , ."alcohol" , ."aldehyde" , ... , ."carries"? : ."carriers" , ."alcohol" , ... , ."c1=208" , ."c2=81" , ... , ."c6=40"?`
+(question, then the constructed answer chain: the E0 keywords plus six chain codes). A checked candidate gets a stated sentence such as
+`."alcohol" , ."aldehyde" , ."c1=208"!`, or `""!` when nothing is verified.
+
+Method, in short [I]: keywords = question tokens minus the stop list; the keyword string is embedded (MiniLM) and encoded by run 4's
+residual chain (a vector-quantised auto-encoder fitted on the documents); candidates = top 100 by chain-against-chain score;
+each candidate's shared E0 keywords (judge-verified units) and shared chain prefix are checked; ranking = (idf sum of verified keywords,
+shared stages, chain score as the last tie-break).
+
+### 13.3 Bars (test splits; nDCG@10)
+| Bar | Result | Numbers |
+|---|---|---|
+| P1 parser round trip, comma swap | **PASS** | 0 violations: 16,756 `Q? : A?` texts (SciFact test + train, NFCorpus test + dev, Quora test + dev) and 106,230 stated overlap sentences (top 10 of every test question); 8 unit tests ok |
+| S1 (no harm) SciFact >= our BM25 | **FAIL** | 0.5324 vs 0.6588 |
+| S2 (win) SciFact > our Dense | **FAIL** | 0.5324 vs 0.6451 |
+| Quora > Dense 0.8755 (secondary) | **FAIL** | 0.5112; run 6 0.8686; our BM25 0.7276 |
+| NFCorpus > Dense 0.3167 (secondary) | **FAIL** | 0.2532; run 6 0.3164; our BM25 0.3054 |
+
+Our SciFact baselines: Dense 0.6451, BM25 0.6588. Recall@100: run 7 0.748, Dense 0.925, BM25 0.889.
+
+### 13.4 Diagnostic arms (pre-registered, no bars)
+| Arm (nDCG@10 / Recall@100) | SciFact | NFCorpus | Quora |
+|---|---|---|---|
+| **Run 7 (primary)** | 0.532 / 0.748 | 0.253 / 0.238 | 0.511 / 0.632 |
+| (i) chain score only, no check | 0.286 / 0.748 | 0.190 / 0.238 | 0.240 / 0.632 |
+| (ii) keyword vector against document chains, no check | 0.374 / 0.839 | 0.247 / 0.272 | 0.347 / 0.809 |
+| (iii) check labels only (no shared-stage key) | 0.533 / 0.748 | 0.255 / 0.238 | 0.513 / 0.632 |
+| (iv) Dense candidates + the same check | 0.657 / 0.925 | 0.322 / 0.312 | 0.751 / 0.994 |
+| (v) Dense on the keyword string (exact vectors) | 0.651 / 0.921 | 0.311 / 0.308 | 0.781 / 0.974 |
+| Dense (whole question) | 0.645 / 0.925 | 0.317 / 0.311 | 0.876 / 0.994 |
+
+Share of questions where at least one candidate has a verified keyword: SciFact 99.7 %, NFCorpus 84.2 %, Quora 99.1 %.
+Shared chain stages of the top document: mostly 0 or 1 (SciFact 0: 119, 1: 142 of 300).
+
+### 13.5 Latency (per test question, median / p95, 4 threads, shared box)
+| | Check + rank (chain match over the corpus, verify, render, parse) | Keywords + chain encode | MiniLM encode, batch 1 |
+|---|---|---|---|
+| SciFact (5,183 docs) | 0.59 / 0.86 ms | 0.44 / 0.71 ms | 5.1 / 7.6 ms |
+| NFCorpus (3,633 docs) | 0.38 / 0.52 ms | 0.43 / 0.61 ms | 4.2 / 6.2 ms |
+| Quora (522,931 docs) | 10.2 / 11.3 ms | 0.41 / 0.61 ms (1,000 q) | 4.2 / 6.3 ms (1,000 q) |
+
+### 13.6 What this means (interpretation [I])
+* The check works; the chain does not. Checking the shared facts lifts the chain's own order a lot (SciFact 0.286 -> 0.532), but the
+  chain-against-chain match picks poor candidates: it misses about a quarter of SciFact's answers in its top 100 (0.748 vs Dense 0.925).
+  Two quantisations (question and document, 6 x 256 codes for 384 numbers) lose too much; the exact keyword vector against the same
+  document chains already does better (0.374), and against exact document vectors far better (0.651).
+* The shared-stage key barely matters (iii is within 0.002 of run 7): most top documents share 0 or 1 stages with the constructed chain.
+* Arm (iv), the same check over Dense's candidates, is the best DMP arm: above Dense on SciFact (0.657 vs 0.645) and NFCorpus
+  (0.322 vs 0.317), but below BM25 on SciFact (0.659) and well below Dense on Quora (0.751). It was pre-registered as a diagnostic, not
+  as the method, so it is **not** a pass; a run that makes it the method needs its own pre-registration and another fresh set (FiQA or ArguAna).
+* Quora: dropping stop words alone costs about 0.09 (Dense on keywords 0.781 vs 0.876); in paraphrase questions "how", "why" and "not"
+  carry meaning. Predictions held: P1 pass, S2 fail, Quora clearly below Dense; S1 was "uncertain" and failed; NFCorpus came out below
+  our BM25, not near it.
+* The Rust vII codec was not used: the chain codes are 6 bytes per document and need no packing.
+* Caches created by this run (`cache/run7/`, the SciFact zip) were deleted after the run; they rebuild from the runner. The unzipped
+  SciFact data stays in `cache/beir/scifact/` (8 MB, not committed; licence not checked here).
