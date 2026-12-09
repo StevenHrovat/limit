@@ -12,6 +12,8 @@ the GG content channels the same design falls to 0.708 / 0.720 / 0.720. Without 
 operationalised them). At 2,819 floats per document it reaches 0.961 / 0.967 / 0.970, which beats a real small ColBERT at
 11,224 floats per document (0.750 / 0.901 / 0.950). It is helped, though, by LIMIT's comma-list structure.
 
+**Update (2026-12-09, later): section 8** tests Steven's hub-and-spoke vETM (root E0, parallel spokes, .CLM) against the pre-registration in `docs/vETM-preregistration.md`. It removes the failure of the chained design. It also reaches 1.000 on both datasets with exact structure, which says little about DMP. See section 8 before quoting any number from it.
+
 ## 1. What the paper says (checked against arXiv 2508.21038, HTML v2)
 
 Weller, Boratko, Naim, Lee, "On the Theoretical Limitations of Embedding-Based Retrieval". With one embedding vector of
@@ -283,3 +285,97 @@ Notes on provenance:
 * The control row was added after the first LIMIT-small run and before any full-LIMIT run. The GG variants were added on
   Steven's request after the raw full-LIMIT DMP rows were known. Their design follows his wording, not the results.
 * Embedding caches were deleted after the runs to save disk. They are rebuilt on the next run.
+
+## 8. vETM: parallel spokes into a root E0 (Steven's architecture, pre-registered)
+
+Design: `docs/vETM-E0-CLM-design.md`. Pre-registration, committed before any run: `docs/vETM-preregistration.md` (commit `341b9ef`).
+Code: `code/dmp_layered/{e0,judge,vetm}.py`, `limit.clm`, `limit-small.registry.json`, `code/run_vetm_eval.py`, tests `code/tests/test_vetm.py`.
+Results: `results/vetm-limit.json`, `results/vetm-limit-small.json`, `results/vetm-tables.md`, `results/limit-full.clm`, rejected-unit logs.
+Everything about E0, the .CLM format, vII types, the judge and "GG on" for symbolic messages is **my interpretation**; Steven's are the
+roles (one root meaning space, hyper-layers attached in parallel through vII-typed vAPIs with the narrow GG channel specs, E0 + .CLM = one vETM,
+the label registry, the controlled-English idea, the "many proposers, one judge" model). "CM" = central machine is my reading and unconfirmed.
+
+**Gist.** E0 = a versioned label registry (`LIMIT:DOC:<n>`, `LIMIT:ATTR:<n>`, labels, aliases, statuses, SHA-256) + the controlled-English grammar
+`DOC likes ATTR.` / `Who likes ATTR?` + a store of judge-verified claim units. Two proposers (`grammar`, and `vii_proposer` which guesses the nearest
+attribute label for each clause) send claim units through a judge adapted from `raredx-check` (PASS / FAIL / OPEN, byte-exact quotes, strict JSON, unknown ID FAIL,
+deprecated / ambiguous / merged ID or ambiguous alias OPEN). Only PASS units enter E0.claims. Queries are compiled into registry IDs. Spokes (`phase`,
+`vii_scorer`, `identity`, `claims`) all score every document or return a set, in parallel, and the hub adds the scores. No spoke gates another.
+Messages carry registry numbers, integers and a quote hash, never text (new GG kinds `query_ids`, `claim_units`, `spoke_scores`; `GG_VERSION` is now 3, fields of the old kinds unchanged).
+
+**Results** (full table with both GG modes in `results/vetm-tables.md`; R@2 / R@10 / R@100):
+
+| Arm | full LIMIT, GG off | full LIMIT, GG on | LIMIT-small, GG off |
+|---|---|---|---|
+| BM25 (first report) | 0.928 / 0.946 / 0.965 | | 0.992 / 1.000 / 1.000 |
+| Clause vectors r=64 (first report) | 0.961 / 0.967 / 0.970 | | 0.983 / 0.997 / 1.000 |
+| ColBERT-96 (first report) | 0.750 / 0.901 / 0.950 | | 0.987 / 1.000 / 1.000 |
+| Chained DMP-ETM (first report) | 0.828 / 0.840 / 0.840 | 0.708 / 0.720 / 0.720 | |
+| **A1 E0-constructive** | **1.000 / 1.000 / 1.000** | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
+| A1 drop `grammar` | 0.954 / 0.954 / 0.954 | 0.954 / 0.954 / 0.954 | 0.955 / 0.955 / 0.955 |
+| A1 drop `vii_proposer` | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
+| **A2 numeric hub** (phase + vii_scorer + identity) | **0.996 / 0.998 / 0.998** | 0.996 / 0.998 / 0.998 | 1.000 / 1.000 / 1.000 |
+| A2 drop phase | 0.999 / 0.999 / 0.999 | 0.998 / 0.999 / 0.999 | 1.000 / 1.000 / 1.000 |
+| A2 drop vii_scorer | 0.971 / 0.991 / 0.992 | 0.971 / 0.991 / 0.992 | 0.996 / 1.000 / 1.000 |
+| A2 drop identity | 0.958 / 0.967 / 0.972 | 0.956 / 0.964 / 0.967 | 0.985 / 0.999 / 1.000 |
+| **A3 full vETM** (phase + vii_scorer + claims) | **1.000 / 1.000 / 1.000** | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
+| A3 drop phase / drop vii_scorer | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
+| A3 drop claims | 0.958 / 0.967 / 0.972 | 0.956 / 0.964 / 0.967 | 0.985 / 0.999 / 1.000 |
+| Re-run of the clause-vector baseline | 0.961 / 0.967 / 0.970 | 0.959 / 0.965 / 0.967 | 0.983 / 0.997 / 1.000 |
+
+The re-run baselines agree with the first report within 0.001 (BM25 re-run 0.9285 / 0.9455 / 0.9645; the first report prints 0.928 / 0.946 / 0.965 at three decimals).
+
+**Against the pre-registered criteria**
+
+| Criterion | Outcome |
+|---|---|
+| A1 primary, (a) recall at every k >= the larger of BM25 and clause vectors, full LIMIT and LIMIT-small, GG off and on | met (1.000 against 0.961 / 0.967 / 0.970 at best; LIMIT-small 1.000 against 0.992 / 1.000 / 1.000) |
+| A1, (b) integrity checks 1 to 6 | all hold (next table) |
+| A1, (c) storage within 3,331 numbers per document | met: 69.4 numbers per document with attribute IDs only, 159.4 with byte spans, registry share (24.4) included; LIMIT-small 709.6 / 799.6 (the registry of 1,067 attributes is shared by only 46 documents) |
+| **A1 verdict** | **SUCCESS** on the criteria as written |
+| A2 >= BM25 at every k, full LIMIT | met (0.996 / 0.998 / 0.998 against 0.928 / 0.946 / 0.965): the parallel hub removes the failure of the chained design |
+| A3 >= max(A1, A2) - 0.005 | met (1.000) |
+| GG parity of numeric spokes within 0.01 | met: largest difference 0.005 (A2 drop identity, R@100, full LIMIT); A1 and its E0 are identical with GG on and off |
+| Storage ceiling of 3,331 numbers per document for **A2 and A3** | **not met on a strict count of every number**: A2 3,431.9 (3,386.9 with GG), A3 3,490.9 (3,445.9). The pre-registration says "floats only" and also "registry share included"; read strictly, A2 and A3 are over by about 100 to 160, because of the 76 identity integers and the registry share. Read as floats only, the vectors alone are 3,331 (the first report's number) and meet it. I report it as a miss under the strict reading. |
+
+**Integrity** (full LIMIT unless noted; the LIMIT-small values are in the JSON)
+
+| Check | Result |
+|---|---|
+| Registry | 51,848 entries (50,000 doc, 1,848 attr), 2,920 alias strings, 1 alias string maps to two IDs, 4,888,492 bytes, SHA-256 `02f21e6cd19b829ade64365a4a48b7f9332fdccb46317180eab2b77ade5f9a5a`, same hash on rebuild; no entry is deprecated, merged or ambiguous (LIMIT-small: 1,113 entries, `ecd4f7fe...`) |
+| Conservation (proposed = PASS-new + PASS-dup + FAIL + OPEN), asserted in the run | `grammar` 2,250,000 proposed = 2,250,000 PASS-new, 0 FAIL, 0 OPEN. `vii_proposer` 2,202,715 proposed = 0 PASS-new + 2,146,074 PASS-duplicate + 56,641 FAIL + 0 OPEN. |
+| Why the `vii_proposer` units fail | 50,000 are each document's last clause ("Lotteries and Levels": two items in one clause, so the span is not an item); 5,430 are items that contain a full stop ("the St. Louis Cardinals" is split by the generic clause splitter); 1,211 are first clauses whose nearest label is wrong (support FAIL). The grammar reads "St. Louis" correctly. |
+| Grammar OPEN regions (tails the grammar cannot split) | **0** documents out of 50,000. Every document has exactly 45 items. My prediction that OPEN tails would cost recall was wrong for this corpus. |
+| Independent re-check of every E0 unit (separate str-based reading) | 0 violations in all three E0 variants. Caveat: it implements the same grammar again, so it is a check on the code path, not an independent definition. |
+| Judge attack (10,000 mutations, seed 0, plus 900 through the strict JSON path) | 0 PASS. Shifted span 2,000 FAIL; other attr 2,000 FAIL; unknown ID 2,000 FAIL; extended span 2,000 FAIL; attr deprecated in a registry copy 2,000 OPEN; JSON duplicate key, extra free-text field and non-UTF-8 byte 300 FAIL each; 300 of 300 unmutated JSON units PASS. |
+| GG parity of E0 | the E0 built with GG on has the same SHA-256 as with GG off in all three variants; recalls equal |
+| Query compile | 1,000 of 1,000 queries resolved by exact label, 0 OPEN, 0 round-trip violations. The grammar tests (`test_vetm.py`, 9 tests, with `test_gg.py`) cover the round trip, OPEN and FAIL paths, the .CLM loader (each broken .CLM is refused) and every declared vAPI message against its GG spec. |
+| Effect of OPEN on recall | none in the main run: all 2,000 (query, relevant document) pairs are matched by A1. |
+
+**Stress S1** (full LIMIT, A1 against BM25 and clause vectors on the same perturbed text; a diagnostic, not a pass or fail):
+
+| Perturbation | A1 R@2 / R@10 / R@100 | BM25 | Clause vectors r=64 | A1 OPEN queries |
+|---|---|---|---|---|
+| S1a lower-case, hyphen as space | 0.999 / 0.999 / 0.999 | 0.929 / 0.946 / 0.965 | 0.961 / 0.967 / 0.969 | 1 (alias maps to two IDs) |
+| S1b S1a and drop a trailing `s` | 0.995 / 0.995 / 0.995 | 0.549 / 0.595 / 0.615 | 0.882 / 0.914 / 0.934 | 5 (4 unresolved, 1 ambiguous) |
+
+The aliases are made by the same rules as the perturbations, so this tests the alias mechanism and nothing semantic. A true paraphrase test was not run (the paper's synonym set is not in this repository); A1 would score about 0 on it by construction.
+
+**Ablation reading** (full LIMIT, R@2 drop of more than 0.002 = contributes): `grammar` contributes (-0.046), `vii_proposer` is redundant (0.000); `vii_scorer` contributes to A2 (-0.025), `identity` contributes most (-0.038), `phase` is redundant and slightly harmful in A2 (+0.003 when dropped); in A3 `claims` contributes (-0.042), and `phase` and `vii_scorer` are redundant.
+
+**Predictions checked.** Right: A1 about 0.99 or higher; `vii_proposer` redundant and visibly failing; dropping `grammar` lowers A1; A2 about 0.99 or higher with `identity` the strongest spoke and `phase` redundant; GG parity; S1a close to unperturbed, S1b a small loss. Wrong: that recall losses would come from OPEN tails (there are none).
+
+**What this does and does not show.**
+* The sign-rank bound does not apply to E0.claims (a set of IDs per document, dimension equal to the vocabulary) or to the clause-point sets (max-sim, not one dot product). It does apply to the `phase` spoke (one point per document), which is why that spoke may only add a score and never gates. The failure of the chained design came from the door; making the layers parallel removes it, as A2 shows (0.996 against 0.828).
+* **A1's 1.000 is exact structure, not meaning.** LIMIT's documents are one rigid sentence form with 45 items each, and the queries are exact attribute strings. A1 is an inverted index over registry IDs plus a judge. It matches the first report's finding that the lexical identity check alone reaches 0.997. It would give about 0 on paraphrases and new words (OPEN by design), and it costs a registry (4.9 MB here, 24.4 numbers per document), a judge pass over 4.4 million proposed units (about 36 s without GG and 50 s with GG on this box, indicative), and a grammar that must be written for each corpus. What it buys is that every unit in E0 has a byte-exact source, and everything else is logged as FAIL or OPEN.
+* The numeric hub A2 needs no registry-checked units and reaches 0.996 without the E0.claims store. Its identity spoke is lexical.
+* No Lean, no Arsenal, no CMOS or CM run, no Wikidata arm (needs live lookups; the main run is offline by design), no paraphrase data.
+
+**Deviations from the pre-registration.**
+1. Two of my own bugs were found on the first LIMIT-small runs and fixed before any recall was printed: the judge continued after an unknown attribute ID (crash), and the re-check did not accept the first item with its frame. The runner also had a BM25 conversion bug (crash). No arm configuration changed.
+2. After the first full run began I added one rule to the judge: an alias match is OPEN when the quoted item is the exact label of another attribute. The final code was run again on both datasets; all recalls and E0 hashes are identical to the first full run.
+3. The pre-registered rejected-unit log (56,641 lines, 13.5 MB, under the 50 MB cap) is committed gzipped (`results/vetm-rejected-limit.jsonl.gz`).
+4. The spoke query codes are computed per registry attribute from the rendered sentence "Who likes <label>?" instead of per query text. They are identical for the 1,000 resolved queries.
+
+**Open steps for this section.** (V1) Steven to check my readings: vII as a type, the frames, CM, the grammar. (V2) A paraphrase / synonym set, to see what OPEN costs when meaning matters; a fallback from OPEN queries to the numeric spokes would then be a design to pre-register. (V3) A second corpus whose sentences are not rigid, to test the grammar and judge outside LIMIT. (V4) The Wikidata cross-check arm. (V5) The MTEB cross-check (O1) is still open. (V6) A re-check that does not share the grammar's definition of an item.
+
+Reproduce: `python code/tests/test_vetm.py && python code/tests/test_gg.py`; `python code/run_vetm_eval.py --dataset limit-small --out results/vetm-limit-small.json`; the same with `--dataset limit --out results/vetm-limit.json` (needs the CPU environment of section 7 plus `pyyaml`); `python code/make_vetm_tables.py results/vetm-limit.json results/vetm-limit-small.json`.
