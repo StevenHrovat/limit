@@ -155,6 +155,12 @@ class DenseItemIM:
         # doc -> indices into the unique clause table (an implementation detail; the budget counts
         # every clause of every document as stored, i.e. no cross-document deduplication)
         self.doc_item_idx = [np.array([uniq[it] for it in items], dtype=np.int64) for items in self.doc_items]
+        # run 3: a document without any clause (one in Quora: ".") gets one zero vector (it scores 0); none in LIMIT
+        self.n_docs_without_clause = sum(len(x) == 0 for x in self.doc_item_idx)
+        if self.n_docs_without_clause:
+            zero = self.item_vecs.shape[0]
+            self.item_vecs = np.vstack([self.item_vecs, np.zeros((1, self.item_vecs.shape[1]), np.float32)])
+            self.doc_item_idx = [x if len(x) else np.array([zero], dtype=np.int64) for x in self.doc_item_idx]
         lens = np.array([len(x) for x in self.doc_item_idx])
         self.offsets = np.concatenate([[0], np.cumsum(lens)])
         self.flat_idx = np.concatenate(self.doc_item_idx)
