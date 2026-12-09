@@ -1,0 +1,14 @@
+[package]
+name = "vii"
+version = "0.1.0"
+edition = "2021"
+description = "Run 4: the vII codec (XOR with the previous value + leading zeros dropped, after the im toy) and the E0-TEXT-2 question grammar"
+license = "Apache-2.0"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+codegen-units = 1

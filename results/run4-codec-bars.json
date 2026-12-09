@@ -1,0 +1,50 @@
+{
+ "v1": {
+  "A1_zero_violations_and_identical_to_python": true,
+  "A2_bytes_per_unit": 14.889,
+  "A2_pass": true,
+  "A3_ratio_to_plain32": 0.12721634449641692,
+  "A3_pass": false,
+  "A4_packed_s_at_1Gbit": 0.6837407679999999,
+  "A4_plain32_s_at_1Gbit": 0.484889,
+  "A4_pass": false,
+  "A4_break_even_MB_per_s": 56.49656607413532,
+  "A5_file_packed_s": 0.556375,
+  "A5_file_plain32_s": 0.277772,
+  "A5_pass": false,
+  "packed_units_per_s": 5412054.8,
+  "plain32_units_per_s": 42542134.2
+ },
+ "v2": {
+  "A1_zero_violations_and_identical_to_python": true,
+  "A2_bytes_per_unit": 14.889,
+  "A2_pass": true,
+  "A3_ratio_to_plain32": 0.2232114122801195,
+  "A3_pass": false,
+  "A4_packed_s_at_1Gbit": 0.46782176799999997,
+  "A4_plain32_s_at_1Gbit": 0.476603,
+  "A4_pass": true,
+  "A4_break_even_MB_per_s": 132.07173827609088,
+  "A5_file_packed_s": 0.317931,
+  "A5_file_plain32_s": 0.206989,
+  "A5_pass": false,
+  "packed_units_per_s": 11260147.1,
+  "plain32_units_per_s": 50446108.4
+ },
+ "v3": {
+  "A1_zero_violations_and_identical_to_python": true,
+  "A2_bytes_per_unit": 14.889,
+  "A2_pass": true,
+  "A3_ratio_to_plain32": 0.3110195802008647,
+  "A3_pass": false,
+  "A4_packed_s_at_1Gbit": 0.423695768,
+  "A4_plain32_s_at_1Gbit": 0.48042399999999996,
+  "A4_pass": true,
+  "A4_break_even_MB_per_s": 191.10449333457632,
+  "A5_file_packed_s": 0.268137,
+  "A5_file_plain32_s": 0.182763,
+  "A5_pass": false,
+  "packed_units_per_s": 14451368.6,
+  "plain32_units_per_s": 46464497.8
+ }
+}
