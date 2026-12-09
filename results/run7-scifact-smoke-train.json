@@ -1,0 +1,167 @@
+{
+ "python": "3.13.5",
+ "argv": [
+  "code/run7_ctv.py",
+  "scifact",
+  "--smoke"
+ ],
+ "grammar": "E0-ASK-2",
+ "M": 100,
+ "chain": [
+  6,
+  256
+ ],
+ "split": "train",
+ "stopwords": 318,
+ "n_docs": 5183,
+ "n_queries": {
+  "test": 300,
+  "train": 809
+ },
+ "split_query_overlap": 0,
+ "e0_build": {
+  "proposed": 633514,
+  "pass": 633514,
+  "seconds": 4.520528078079224,
+  "e0_units": 633514,
+  "e0_sha256": "525450eecdbb45b8546ae4f0d3c1d2d5da0fe81d6c71bd85d8fdb3a3f1665fab",
+  "door_smelly_batches": 0
+ },
+ "e0_units": 633514,
+ "e0_sha256": "525450eecdbb45b8546ae4f0d3c1d2d5da0fe81d6c71bd85d8fdb3a3f1665fab",
+ "empty_keyword_questions": {
+  "test": 0,
+  "train": 0
+ },
+ "chain_source": "fitted here (run-4 procedure)",
+ "P1_texts": {
+  "texts": 1109,
+  "violations": 0
+ },
+ "examples": [
+  {
+   "q": "0-dimensional biomaterials lack inductive properties.",
+   "text": ".\"0\" , .\"dimensional\" , .\"biomaterials\" , .\"lack\" , .\"inductive\" , .\"properties\"? : .\"0\" , .\"dimensional\" , .\"biomaterials\" , .\"lack\" , .\"inductive\" , .\"properties\" , .\"c1=233\" , .\"c2=109\" , .\"c3=133\" , .\"c4=159\" , .\"c5=171\" , .\"c6=232\"?"
+  },
+  {
+   "q": "Cancers that initially benefit from epidermal growth factor receptor targeted therapies later become refractory through several mechanisms.",
+   "text": ".\"cancers\" , .\"initially\" , .\"benefit\" , .\"epidermal\" , .\"growth\" , .\"factor\" , .\"receptor\" , .\"targeted\" , .\"therapies\" , .\"later\" , .\"refractory\" , .\"mechanisms\"? : .\"cancers\" , .\"initially\" , .\"benefit\" , .\"epidermal\" , .\"growth\" , .\"factor\" , .\"receptor\" , .\"targeted\" , .\"therapies\" , .\"later\" , .\"refractory\" , .\"mechanisms\" , .\"c1=224\" , .\"c2=153\" , .\"c3=133\" , .\"c4=125\" , .\"c5=171\" , .\"c6=25\"?"
+  },
+  {
+   "q": "Genes regulated by Esrrb transcription factor are sensitive to Mbd3 function.",
+   "text": ".\"genes\" , .\"regulated\" , .\"esrrb\" , .\"transcription\" , .\"factor\" , .\"sensitive\" , .\"function\" ; mbd3? : .\"genes\" , .\"regulated\" , .\"esrrb\" , .\"transcription\" , .\"factor\" , .\"sensitive\" , .\"function\" , .\"c1=74\" , .\"c2=83\" , .\"c3=133\" , .\"c4=55\" , .\"c5=156\" , .\"c6=45\"?"
+  },
+  {
+   "q": "Lamins are associated with nuclear membrane structure maintenance.",
+   "text": ".\"lamins\" , .\"associated\" , .\"nuclear\" , .\"membrane\" , .\"structure\" , .\"maintenance\"? : .\"lamins\" , .\"associated\" , .\"nuclear\" , .\"membrane\" , .\"structure\" , .\"maintenance\" , .\"c1=183\" , .\"c2=247\" , .\"c3=27\" , .\"c4=22\" , .\"c5=19\" , .\"c6=65\"?"
+  },
+  {
+   "q": "Peroxynitrite is required for induction of T cell tolerance.",
+   "text": ".\"peroxynitrite\" , .\"required\" , .\"induction\" , .\"t\" , .\"cell\" , .\"tolerance\"? : .\"peroxynitrite\" , .\"required\" , .\"induction\" , .\"t\" , .\"cell\" , .\"tolerance\" , .\"c1=64\" , .\"c2=89\" , .\"c3=27\" , .\"c4=50\" , .\"c5=63\" , .\"c6=51\"?"
+  },
+  {
+   "q": "The G34R/V mutation does not create a hypomethylated phenotype at the H3K36 histone.",
+   "text": ".\"g34r\" , .\"v\" , .\"mutation\" , .\"does\" , .\"create\" , .\"hypomethylated\" , .\"phenotype\" , .\"h3k36\" , .\"histone\"? : .\"g34r\" , .\"v\" , .\"mutation\" , .\"does\" , .\"create\" , .\"hypomethylated\" , .\"phenotype\" , .\"h3k36\" , .\"histone\" , .\"c1=162\" , .\"c2=173\" , .\"c3=133\" , .\"c4=58\" , .\"c5=79\" , .\"c6=9\"?"
+  },
+  {
+   "q": "siRNA knockdown of A20 accelerates tumor progression in an in vivo murine xenograft model.",
+   "text": ".\"sirna\" , .\"knockdown\" , .\"a20\" , .\"accelerates\" , .\"tumor\" , .\"progression\" , .\"vivo\" , .\"murine\" , .\"xenograft\" , .\"model\"? : .\"sirna\" , .\"knockdown\" , .\"a20\" , .\"accelerates\" , .\"tumor\" , .\"progression\" , .\"vivo\" , .\"murine\" , .\"xenograft\" , .\"model\" , .\"c1=106\" , .\"c2=129\" , .\"c3=133\" , .\"c4=159\" , .\"c5=100\" , .\"c6=45\"?"
+  }
+ ],
+ "Dense": {
+  "ndcg@10": 0.6602002541701137,
+  "recall@2": 0.6316440049443758,
+  "recall@10": 0.7855583024309848,
+  "recall@100": 0.9324268644416974,
+  "n": 809
+ },
+ "BM25": {
+  "ndcg@10": 0.6670263291655861,
+  "recall@2": 0.6119077049855789,
+  "recall@10": 0.792109600329625,
+  "recall@100": 0.900041203131438,
+  "n": 809
+ },
+ "P1_overlap_sentences": {
+  "sentences": 8090,
+  "violations": 0
+ },
+ "P1": {
+  "violations": 0,
+  "texts": 1109,
+  "overlap_sentences": 8090
+ },
+ "CTV": {
+  "ndcg@10": 0.5438956015886376,
+  "recall@2": 0.49932014833127314,
+  "recall@10": 0.6411001236093943,
+  "recall@100": 0.7309435517099299,
+  "n": 809
+ },
+ "chain_only": {
+  "ndcg@10": 0.2510373987946767,
+  "recall@2": 0.18158220024721877,
+  "recall@10": 0.38893695920889987,
+  "recall@100": 0.7309435517099299,
+  "n": 809
+ },
+ "adc_only": {
+  "ndcg@10": 0.3673102217148186,
+  "recall@2": 0.28819530284301603,
+  "recall@10": 0.5180057684384014,
+  "recall@100": 0.8248866913885454,
+  "n": 809
+ },
+ "labels_only": {
+  "ndcg@10": 0.5444092711660272,
+  "recall@2": 0.49932014833127314,
+  "recall@10": 0.6411001236093943,
+  "recall@100": 0.7309435517099299,
+  "n": 809
+ },
+ "dense_candidates": {
+  "ndcg@10": 0.6646308253095097,
+  "recall@2": 0.6114956736711991,
+  "recall@10": 0.7990729295426453,
+  "recall@100": 0.9324268644416974,
+  "n": 809
+ },
+ "dense_K": {
+  "ndcg@10": 0.6556373950895862,
+  "recall@2": 0.6234033786567779,
+  "recall@10": 0.7826740832303256,
+  "recall@100": 0.9318088174701277,
+  "n": 809
+ },
+ "verified_overlap_nonempty_share": 1.0,
+ "top1_shared_stages_counts": {
+  "0": 387,
+  "1": 316,
+  "2": 36,
+  "3": 57,
+  "4": 9,
+  "5": 3,
+  "6": 1
+ },
+ "latency_ms": {
+  "median": 0.5944499862380326,
+  "p95": 0.817288993857801,
+  "n": 809,
+  "includes": "render + parse + chain decode + chain match over all docs + top-M + verify + rank; keyword extraction and chain encode are in the next field; MiniLM encoding excluded"
+ },
+ "latency_keywords_chain_encode": {
+  "median_ms": 0.4422870115377009,
+  "p95_ms": 0.5599040014203638,
+  "n": 809
+ },
+ "latency_minilm_encode_batch1": {
+  "median_ms": 5.060445982962847,
+  "p95_ms": 6.227212987141684,
+  "n": 809
+ },
+ "bars": {
+  "P1": true,
+  "no_harm_vs_BM25": false,
+  "win_vs_Dense": false
+ }
+}
