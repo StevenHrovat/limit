@@ -78,6 +78,28 @@
    "query_mult_adds": 409600000,
    "vectors_per_doc": 1,
    "query_seconds_per_query": 0.008051583290100098
+  },
+  {
+   "method": "ColBERT MaxSim (answerai-colbert-small-v1, dim=16)",
+   "recall@2": 0.0115,
+   "recall@10": 0.031,
+   "recall@100": 0.122,
+   "floats_per_doc": 1870.73376,
+   "ints_per_doc": 0,
+   "query_mult_adds": 2993174016.0,
+   "vectors_per_doc": 116.92086,
+   "query_seconds_per_query": 0.3264835755825043
+  },
+  {
+   "method": "ColBERT MaxSim (answerai-colbert-small-v1, dim=32)",
+   "recall@2": 0.038,
+   "recall@10": 0.0935,
+   "recall@100": 0.2935,
+   "floats_per_doc": 3741.46752,
+   "ints_per_doc": 0,
+   "query_mult_adds": 5986348032.0,
+   "vectors_per_doc": 116.92086,
+   "query_seconds_per_query": 0.34896375942230223
   }
  ]
 }
