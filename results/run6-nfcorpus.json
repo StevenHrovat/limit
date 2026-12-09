@@ -1,0 +1,362 @@
+{
+ "python": "3.13.5",
+ "argv": [
+  "code/run6_ask.py",
+  "nfcorpus"
+ ],
+ "grammar": "E0-ASK-1",
+ "n_docs": 3633,
+ "n_queries": {
+  "test": 323,
+  "dev": 324
+ },
+ "dev_test_query_overlap": 0,
+ "e0_build": {
+  "proposed": 478195,
+  "pass": 478195,
+  "seconds": 3.6496379375457764,
+  "e0_units": 478195,
+  "e0_sha256": "3ad732a63ffd0aeb61798ae4d4bf05548f4b2dbb8d90f07dc8ff19ffb16eae06",
+  "door_smelly_batches": 0
+ },
+ "e0_units": 478195,
+ "e0_sha256": "3ad732a63ffd0aeb61798ae4d4bf05548f4b2dbb8d90f07dc8ff19ffb16eae06",
+ "registry": {
+  "grammar": "E0-TEXT-2",
+  "version": "quora-1",
+  "docs": 3633,
+  "terms": 26359,
+  "queries": 0,
+  "sha256": "a363cab23adaf0708ad0afdaf0554383886a22743600ffa729f50f01095ba661",
+  "sha256_queries": "fdb0f7702eecaab7c73a92ce78addaaca1a3a64a81db0419c3ceacf4c2b2a658"
+ },
+ "Dense": {
+  "test": {
+   "ndcg@10": 0.31667312754717797,
+   "recall@2": 0.0697356252200484,
+   "recall@10": 0.15498797328057845,
+   "recall@100": 0.3114503860264584,
+   "n": 323
+  },
+  "dev": {
+   "ndcg@10": 0.3024313000358516,
+   "recall@2": 0.05128368998129364,
+   "recall@10": 0.13642410237126318,
+   "recall@100": 0.30300385942145935,
+   "n": 324
+  }
+ },
+ "BM25": {
+  "test": {
+   "ndcg@10": 0.30543972065698916,
+   "recall@2": 0.08791429395069993,
+   "recall@10": 0.14681200067113115,
+   "recall@100": 0.2412651207449091,
+   "n": 323
+  },
+  "dev": {
+   "ndcg@10": 0.2669056090855136,
+   "recall@2": 0.04493738945948074,
+   "recall@10": 0.10997691625288969,
+   "recall@100": 0.20845465874440489,
+   "n": 324
+  }
+ },
+ "dev_grid": {
+  "0.3": {
+   "ndcg@10": 0.2957439487329292,
+   "exact_share": 0.7098765432098766,
+   "violations": 0
+  },
+  "0.32": {
+   "ndcg@10": 0.2957439487329292,
+   "exact_share": 0.7067901234567902,
+   "violations": 0
+  },
+  "0.34": {
+   "ndcg@10": 0.2957439487329292,
+   "exact_share": 0.7067901234567902,
+   "violations": 0
+  },
+  "0.36": {
+   "ndcg@10": 0.2957439487329292,
+   "exact_share": 0.6944444444444444,
+   "violations": 0
+  },
+  "0.38": {
+   "ndcg@10": 0.29602442579821453,
+   "exact_share": 0.6851851851851852,
+   "violations": 0
+  },
+  "0.4": {
+   "ndcg@10": 0.29462835797716447,
+   "exact_share": 0.6697530864197531,
+   "violations": 0
+  },
+  "0.42": {
+   "ndcg@10": 0.29431853265454655,
+   "exact_share": 0.6481481481481481,
+   "violations": 0
+  },
+  "0.44": {
+   "ndcg@10": 0.2942429282849428,
+   "exact_share": 0.6141975308641975,
+   "violations": 0
+  },
+  "0.46": {
+   "ndcg@10": 0.29210918491227966,
+   "exact_share": 0.5617283950617284,
+   "violations": 0
+  },
+  "0.48": {
+   "ndcg@10": 0.2938115281461825,
+   "exact_share": 0.5277777777777778,
+   "violations": 0
+  },
+  "0.5": {
+   "ndcg@10": 0.29447314085118276,
+   "exact_share": 0.4876543209876543,
+   "violations": 0
+  },
+  "0.52": {
+   "ndcg@10": 0.2932621480119996,
+   "exact_share": 0.4444444444444444,
+   "violations": 0
+  },
+  "0.54": {
+   "ndcg@10": 0.29477491128960115,
+   "exact_share": 0.4104938271604938,
+   "violations": 0
+  },
+  "0.56": {
+   "ndcg@10": 0.29703848562592655,
+   "exact_share": 0.35802469135802467,
+   "violations": 0
+  },
+  "0.58": {
+   "ndcg@10": 0.2984020591199132,
+   "exact_share": 0.2993827160493827,
+   "violations": 0
+  },
+  "0.6": {
+   "ndcg@10": 0.29802131476503096,
+   "exact_share": 0.24074074074074073,
+   "violations": 0
+  },
+  "0.62": {
+   "ndcg@10": 0.2980744456279232,
+   "exact_share": 0.2006172839506173,
+   "violations": 0
+  },
+  "0.64": {
+   "ndcg@10": 0.29829111276975584,
+   "exact_share": 0.1419753086419753,
+   "violations": 0
+  },
+  "0.66": {
+   "ndcg@10": 0.2992879927317688,
+   "exact_share": 0.12654320987654322,
+   "violations": 0
+  },
+  "0.68": {
+   "ndcg@10": 0.30262247223265976,
+   "exact_share": 0.09259259259259259,
+   "violations": 0
+  },
+  "0.7": {
+   "ndcg@10": 0.30262135756593966,
+   "exact_share": 0.07407407407407407,
+   "violations": 0
+  },
+  "0.72": {
+   "ndcg@10": 0.30331777132920595,
+   "exact_share": 0.043209876543209874,
+   "violations": 0
+  },
+  "0.74": {
+   "ndcg@10": 0.3032632465868712,
+   "exact_share": 0.030864197530864196,
+   "violations": 0
+  },
+  "0.76": {
+   "ndcg@10": 0.3033046012163896,
+   "exact_share": 0.021604938271604937,
+   "violations": 0
+  },
+  "0.78": {
+   "ndcg@10": 0.3033046012163896,
+   "exact_share": 0.021604938271604937,
+   "violations": 0
+  },
+  "0.8": {
+   "ndcg@10": 0.3034438296570815,
+   "exact_share": 0.015432098765432098,
+   "violations": 0
+  },
+  "0.82": {
+   "ndcg@10": 0.30343907962584793,
+   "exact_share": 0.012345679012345678,
+   "violations": 0
+  },
+  "0.84": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0030864197530864196,
+   "violations": 0
+  },
+  "0.86": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.88": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.9": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.92": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.94": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.96": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  },
+  "0.98": {
+   "ndcg@10": 0.3024313000358516,
+   "exact_share": 0.0,
+   "violations": 0
+  }
+ },
+ "tau": 0.8,
+ "P1": {
+  "sentences": 1791,
+  "violations": 0
+ },
+ "timing_arm_seconds": 0.007308244705200195,
+ "Ask": {
+  "all": {
+   "ndcg@10": 0.3164326026649561,
+   "recall@2": 0.0697356252200484,
+   "recall@10": 0.1548589743125702,
+   "recall@100": 0.3114503860264584,
+   "n": 323
+  },
+  "exact": {
+   "ndcg@10": 0.5850633791388433,
+   "recall@2": 0.03968253968253968,
+   "recall@10": 0.11656746031746032,
+   "recall@100": 0.21329365079365079,
+   "n": 4
+  },
+  "fallback": {
+   "ndcg@10": 0.31306419167468796,
+   "recall@2": 0.0701124664180109,
+   "recall@10": 0.1553391186886844,
+   "recall@100": 0.3126811914839231,
+   "n": 319
+  },
+  "exact_share": 0.01238390092879257,
+  "nothing_named": 25,
+  "violations": 0
+ },
+ "Dense_on_exact": {
+  "ndcg@10": 0.6044857633782582,
+  "recall@2": 0.03968253968253968,
+  "recall@10": 0.12698412698412698,
+  "recall@100": 0.21329365079365079,
+  "n": 4
+ },
+ "Ask_residue_fuzzy": {
+  "all": {
+   "ndcg@10": 0.3164326026649561,
+   "recall@2": 0.0697356252200484,
+   "recall@10": 0.1548589743125702,
+   "recall@100": 0.3114503860264584,
+   "n": 323
+  },
+  "exact": {
+   "ndcg@10": 0.5850633791388433,
+   "recall@2": 0.03968253968253968,
+   "recall@10": 0.11656746031746032,
+   "recall@100": 0.21329365079365079,
+   "n": 4
+  }
+ },
+ "ties": {
+  "queries_with_exact_set": 4,
+  "ties": 2,
+  "tie_rate": 0.5,
+  "mean_group": 6.0,
+  "median_group": 6.0,
+  "best_attr_splits_group": 2,
+  "one_extra_attr_resolves": 0,
+  "one_extra_attr_resolves_share": 0.0,
+  "mean_larger_side_share": 0.6111111111111112
+ },
+ "ORACLE_one_answer": {
+  "label": "ORACLE (gold-simulated answer; not a main score)",
+  "ndcg@10": 0.3164326026649561,
+  "recall@2": 0.0697356252200484,
+  "recall@10": 0.1548589743125702,
+  "recall@100": 0.3114503860264584,
+  "n": 323,
+  "questions_asked": 1,
+  "kept_side_single_doc": 0
+ },
+ "latency_ms": {
+  "median": 7.974013977218419,
+  "p95": 8.168202999513596,
+  "n": 323,
+  "includes": "door search (float32 dot over all docs) + rewrite + render + parse + execute; MiniLM query encoding excluded"
+ },
+ "examples": [
+  {
+   "q": "Do Cholesterol Statin Drugs Cause Breast Cancer?",
+   "ask": ".\"do\" : .\"cholesterol\" : .\"statin\" : .\"drugs\" : .\"cause\" : .\"breast\" : .\"cancer\"?"
+  },
+  {
+   "q": "How can you believe in any scientific study?",
+   "ask": ".\"how\" : .\"can\" : .\"you\" : .\"believe\" : .\"any\" : .\"scientific\" : .\"study\" ; in?"
+  },
+  {
+   "q": "chickpeas",
+   "ask": ".\"chickpeas\"?"
+  },
+  {
+   "q": "heme iron",
+   "ask": ".\"heme\" : .\"iron\"?"
+  },
+  {
+   "q": "organotins",
+   "ask": ".\"organotins\"?"
+  },
+  {
+   "q": "sweeteners",
+   "ask": ".\"sweeteners\"?"
+  },
+  {
+   "q": "Phytates for the Treatment of Cancer",
+   "ask": ".\"phytates\" : .\"treatment\" : .\"cancer\" ; for the of?"
+  },
+  {
+   "q": "Vitamin C-Enriched Bacon",
+   "ask": ".\"vitamin\" : .\"c\" : .\"enriched\" : .\"bacon\"?"
+  },
+  {
+   "q": "Bowel Movement Frequency",
+   "ask": ".\"bowel\" : .\"movement\" : .\"frequency\"?"
+  }
+ ]
+}

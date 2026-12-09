@@ -23,7 +23,7 @@ class Root:
 
     def __init__(self, n_docs, n_labels, doc1, lab):
         assert np.min(doc1) >= 1, "registry document numbers are 1-based"
-    doc = np.asarray(doc1, np.int64) - 1; lab = np.asarray(lab, np.int64)
+        doc = np.asarray(doc1, np.int64) - 1; lab = np.asarray(lab, np.int64)
         key = np.unique(doc * (n_labels + 1) + lab)
         doc, lab = key // (n_labels + 1), key % (n_labels + 1)
         o = np.lexsort((doc, lab))
@@ -120,8 +120,10 @@ def text_bench(name, args):
     from dmp_layered.beir import load_beir
     from dmp_layered.e0_text import TextClaims, TextRegistry, TokenJudge, TokenProposer, build_text_e0, toks
     from dmp_layered.im import encode_cached
-    out = os.path.join(REPO_ROOT, "results", "run6-%s.json" % name)
+    out = os.path.join(REPO_ROOT, "results", "run6-%s%s.json" % (name, "-posthoc-posed-off" if args.posed_off else ""))
     res = json.load(open(out)) if os.path.exists(out) else {}
+    if args.posed_off:   # POST-HOC diagnostic (after the test run): posed labels do not reorder H; tau re-chosen on dev
+        res["label"] = "POST-HOC diagnostic, not pre-registered: posed (soft) labels ignored inside the exact set"; res["BM25"] = "see run6-%s.json" % name
     res.update({"python": platform.python_version(), "argv": sys.argv, "grammar": "E0-ASK-1"})
     save = lambda: json.dump(res, open(out, "w"), indent=1, default=str)
     corpus, qt, qrels_t = load_beir(name, "test"); _, qd, qrels_d = load_beir(name, "dev")
@@ -215,6 +217,8 @@ def text_bench(name, args):
             v, a, why = parse(snt, is_label)
             if v != "PASS" or render(a) != snt:
                 viol += 1; ranks.append(list(fb)[:TOP]); T.append(None); continue
+            if args.posed_off:
+                a.soft = []
             vec = qv[s][i] if fuzzy == "question" else rq[s][i]
             r, H, soft = execute(a, root, lab_id, lambda H: dv[H] @ vec, fb)
             ranks.append(r)
@@ -358,5 +362,6 @@ def limit_bench(args):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("dataset", choices=["limit", "quora", "nfcorpus"])
-    ap.add_argument("--threads", type=int, default=4); args = ap.parse_args()
+    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--posed-off", action="store_true", help="post-hoc diagnostic only"); args = ap.parse_args()
     limit_bench(args) if args.dataset == "limit" else text_bench(args.dataset, args)

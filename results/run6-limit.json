@@ -1,0 +1,69 @@
+{
+ "python": "3.13.5",
+ "argv": [
+  "code/run6_ask.py",
+  "limit"
+ ],
+ "grammar": "E0-ASK-1",
+ "e0_sha256": "9c1b71727e33352610185b4de4ebe95d7d5615984670d6e9034c816bc5fbf5c6",
+ "e0_units": 2250000,
+ "P1": {
+  "sentences": 1000,
+  "violations": 0
+ },
+ "compile": {
+  "label": 1000
+ },
+ "open": 0,
+ "Ask": {
+  "recall@2": 1.0,
+  "recall@10": 1.0,
+  "recall@100": 1.0
+ },
+ "A1_run2": {
+  "recall@2": 1.0,
+  "recall@10": 1.0,
+  "recall@100": 1.0
+ },
+ "BM25_run2": {
+  "recall@2": 0.9285,
+  "recall@10": 0.9455,
+  "recall@100": 0.9645
+ },
+ "ties": {
+  "queries_with_exact_set": 1000,
+  "ties": 1000,
+  "tie_rate": 1.0,
+  "mean_group": 2.0,
+  "median_group": 2.0,
+  "best_attr_splits_group": 1000,
+  "one_extra_attr_resolves": 1000,
+  "one_extra_attr_resolves_share": 1.0,
+  "mean_larger_side_share": 0.5
+ },
+ "exact_set_size": {
+  "mean": 2.0,
+  "max": 2,
+  "min": 2
+ },
+ "ORACLE_one_answer": {
+  "label": "ORACLE (gold-simulated answer; not a main score)",
+  "recall@2": 1.0,
+  "recall@10": 1.0,
+  "recall@100": 1.0,
+  "questions_asked": 1000,
+  "kept_side_single_doc": 1000
+ },
+ "latency_ms": {
+  "median": 0.02079701516777277,
+  "p95": 0.030561001040041447,
+  "n": 1000
+ },
+ "examples": [
+  ".\"Birch Trees\"! ; who likes?",
+  ".\"Levels\"! ; who likes?",
+  ".\"Stand-up Comedy\"! ; who likes?",
+  ".\"Holland Lops\"! ; who likes?",
+  ".\"Alligators\"! ; who likes?"
+ ]
+}

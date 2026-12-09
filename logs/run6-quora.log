@@ -1,0 +1,56 @@
+18:49:54 quora N 522931 E0 units 5745575
+18:51:09 Dense 0.875485434105288 BM25 0.7275772717728283
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10397.43it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11454.68it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+18:51:39 dev tau 0.3 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:51:54 dev tau 0.32 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:52:08 dev tau 0.34 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:52:23 dev tau 0.36 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:53:21 dev tau 0.38 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:54:24 dev tau 0.4 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:54:42 dev tau 0.42 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:54:58 dev tau 0.44 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:55:15 dev tau 0.46 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:55:29 dev tau 0.48 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:55:44 dev tau 0.5 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:56:00 dev tau 0.52 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:56:14 dev tau 0.54 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9996, 'violations': 0}
+18:56:29 dev tau 0.56 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9994, 'violations': 0}
+18:56:43 dev tau 0.58 {'ndcg@10': 0.8002978223629401, 'exact_share': 0.9994, 'violations': 0}
+18:56:58 dev tau 0.6 {'ndcg@10': 0.8003751929243871, 'exact_share': 0.9992, 'violations': 0}
+18:57:12 dev tau 0.62 {'ndcg@10': 0.8004418595910539, 'exact_share': 0.9984, 'violations': 0}
+18:57:26 dev tau 0.64 {'ndcg@10': 0.8006418595910538, 'exact_share': 0.9982, 'violations': 0}
+18:57:40 dev tau 0.66 {'ndcg@10': 0.8007837265447874, 'exact_share': 0.9968, 'violations': 0}
+18:57:54 dev tau 0.68 {'ndcg@10': 0.800936098446216, 'exact_share': 0.9942, 'violations': 0}
+18:58:08 dev tau 0.7 {'ndcg@10': 0.8010951081943591, 'exact_share': 0.989, 'violations': 0}
+18:58:21 dev tau 0.72 {'ndcg@10': 0.8011863606233396, 'exact_share': 0.9854, 'violations': 0}
+18:58:35 dev tau 0.74 {'ndcg@10': 0.8017402107219749, 'exact_share': 0.9772, 'violations': 0}
+18:58:50 dev tau 0.76 {'ndcg@10': 0.8025253275768343, 'exact_share': 0.9646, 'violations': 0}
+18:59:04 dev tau 0.78 {'ndcg@10': 0.8042689486586402, 'exact_share': 0.9458, 'violations': 0}
+18:59:17 dev tau 0.8 {'ndcg@10': 0.8064376278106694, 'exact_share': 0.921, 'violations': 0}
+18:59:29 dev tau 0.82 {'ndcg@10': 0.8093034012693302, 'exact_share': 0.8894, 'violations': 0}
+18:59:41 dev tau 0.84 {'ndcg@10': 0.811366312902964, 'exact_share': 0.8538, 'violations': 0}
+18:59:52 dev tau 0.86 {'ndcg@10': 0.8154538558085552, 'exact_share': 0.8044, 'violations': 0}
+19:01:46 dev tau 0.88 {'ndcg@10': 0.8202764357437218, 'exact_share': 0.7472, 'violations': 0}
+19:01:55 dev tau 0.9 {'ndcg@10': 0.8257352256719456, 'exact_share': 0.6668, 'violations': 0}
+19:02:03 dev tau 0.92 {'ndcg@10': 0.8339767536822815, 'exact_share': 0.5636, 'violations': 0}
+19:02:49 dev tau 0.94 {'ndcg@10': 0.8448945506316068, 'exact_share': 0.4512, 'violations': 0}
+19:02:54 dev tau 0.96 {'ndcg@10': 0.8565946062161234, 'exact_share': 0.3202, 'violations': 0}
+19:02:58 dev tau 0.98 {'ndcg@10': 0.8686290830508997, 'exact_share': 0.163, 'violations': 0}
+19:02:58 tau 0.98
+19:05:57 {"tau": 0.98, "P1": {"sentences": 45000, "violations": 0}, "Ask": {"all": {"ndcg@10": 0.8686176470479388, "recall@2": 0.807528995271435, "recall@10": 0.9476164273878247, "recall@100": 0.9940672978788468, "n": 10000}, "exact": {"ndcg@10": 0.9043878261819358, "recall@2": 0.8499287456005544, "recall@10": 0.9610023540972565, "recall@100": 0.996263668139926, "n": 1683}, "fallback": {"ndcg@10": 0.8613793145383178, "recall@2": 0.798949125149527, "recall@10": 0.9449076965170812, "recall@100": 0.9936228478188016, "n": 8317}, "exact_share": 0.1683, "nothing_named": 0, "violations": 0}, "ties": {"queries_with_exact_set": 1683, "ties": 349, "tie_rate": 0.2073677956030897, "mean_group": 15.18624641833811, "median_group": 3.0, "best_attr_splits_group": 331, "one_extra_attr_resolves": 149, "one_extra_attr_resolves_share": 0.4269340974212034, "mean_larger_side_share": 0.5838776796734796}, "ORACLE_one_answer": {"label": "ORACLE (gold-simulated answer; not a main score)", "ndcg@10": 0.8686962199862486, "recall@2": 0.8072587571761968, "recall@10": 0.9475830940544915, "recall@100": 0.9940339645455136, "n": 10000, "questions_asked": 235, "kept_side_single_doc": 127}, "latency_ms": {"median": 14.57363399094902, "p95": 25.075108016608283, "n": 10000, "includes": "door search (float32 dot over all docs) + rewrite + render + parse + execute; MiniLM query encoding excluded"}}
