@@ -1,0 +1,56 @@
+18:19:25 filter {'pairs_total': 404290, 'dropped_id': 52445, 'dropped_text_only': 164, 'kept': 351681, 'kept_duplicates': 107223, 'kept_non_duplicates': 244458, 'forbidden_ids': 38301, 'forbidden_texts': 38255, 'C1_overlap_ids': 0, 'C1_overlap_texts': 0, 'C1_pass': True, 'train_questions': 493388}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3064.18it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+/workspace/limit-dmp/code/run5_quora.py:97: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  opt.zero_grad(); loss.backward(); opt.step(); losses.append(float(loss))
+18:20:44 epoch 0 mean loss 0.5571998717111833
+18:20:46 epoch 1 mean loss 0.5107885064405687
+18:20:48 epoch 2 mean loss 0.49710181284178956
+18:21:20 toplist dense_test
+18:21:32 toplist dense_dev
+18:22:00 toplist denseT_test
+18:22:13 toplist denseT_dev
+18:23:02 dev tau 0.6 {'ndcg@10': 0.8552078869327886, 'resolved_share': 0.9996}
+18:23:07 dev tau 0.62 {'ndcg@10': 0.8554514963383133, 'resolved_share': 0.9992}
+18:23:12 dev tau 0.64 {'ndcg@10': 0.8558499890622079, 'resolved_share': 0.9982}
+18:23:17 dev tau 0.66 {'ndcg@10': 0.8560172419719106, 'resolved_share': 0.9968}
+18:23:22 dev tau 0.68 {'ndcg@10': 0.8564554126236607, 'resolved_share': 0.9956}
+18:23:27 dev tau 0.7 {'ndcg@10': 0.8571868372346296, 'resolved_share': 0.9924}
+18:23:31 dev tau 0.72 {'ndcg@10': 0.8589993251508459, 'resolved_share': 0.988}
+18:23:36 dev tau 0.74 {'ndcg@10': 0.8594828818555609, 'resolved_share': 0.978}
+18:23:39 dev tau 0.76 {'ndcg@10': 0.8608428379537443, 'resolved_share': 0.968}
+18:23:43 dev tau 0.78 {'ndcg@10': 0.8610285973280452, 'resolved_share': 0.951}
+18:23:45 dev tau 0.8 {'ndcg@10': 0.8623117154571526, 'resolved_share': 0.9292}
+18:23:47 dev tau 0.82 {'ndcg@10': 0.862338751578048, 'resolved_share': 0.9016}
+18:23:50 dev tau 0.84 {'ndcg@10': 0.8637228700727348, 'resolved_share': 0.8678}
+18:23:51 dev tau 0.86 {'ndcg@10': 0.8630979810507659, 'resolved_share': 0.8142}
+18:23:53 dev tau 0.88 {'ndcg@10': 0.8630117582804916, 'resolved_share': 0.754}
+18:23:54 dev tau 0.9 {'ndcg@10': 0.8629291124082649, 'resolved_share': 0.6784}
+18:23:55 dev tau 0.92 {'ndcg@10': 0.8597819379204708, 'resolved_share': 0.5848}
+18:23:56 dev tau 0.94 {'ndcg@10': 0.8573628004350335, 'resolved_share': 0.4652}
+18:23:57 dev tau 0.96 {'ndcg@10': 0.8537171700532111, 'resolved_share': 0.335}
+18:23:57 dev tau 0.98 {'ndcg@10': 0.8516722822684062, 'resolved_share': 0.1738}
+18:23:58 tau_T 0.84
+18:25:27 rq nn stage 0
+18:25:41 rq nn stage 1
+18:25:52 rq nn stage 2
+18:26:06 rq nn stage 3
+18:26:19 rq nn stage 4
+18:26:31 rq nn stage 5
+18:26:32 prefix {'before (run 4 chain)': {'pairs': {1: 0.7876874003189792, 2: 0.5015629984051037, 3: 0.2957575757575758}, 'random': {1: 0.004210526315789474, 2: 6.379585326953749e-05, 3: 0.0}}, 'after (trained chain)': {'pairs': {1: 0.7571929824561403, 2: 0.4193939393939394, 3: 0.21314194577352472}, 'random': {1: 0.004210526315789474, 2: 6.379585326953749e-05, 3: 6.379585326953749e-05}}, 'held_out_pairs': 15675} {'mean_length_test_queries': 3.1559, 'length_counts': {1: 691, 2: 2924, 3: 2824, 4: 1912, 5: 994, 6: 655}}
+18:28:51 Dense {"ndcg@10": 0.875485434105288, "recall@2": 0.8144818127317524, "recall@10": 0.9502895111051827, "recall@100": 0.9944006312121801}
+18:28:51 Dense-T {"ndcg@10": 0.8710962040793775, "recall@2": 0.8125718184613169, "recall@10": 0.9441041117119136, "recall@100": 0.9927783011480654}
+18:28:54 Q5T trained chain {"ndcg@10": 0.7194891906454021, "recall@2": 0.647387586464998, "recall@10": 0.8318896567782161, "recall@100": 0.9944796733779298}
+18:28:58 Q4T trained door, fallback Q3 {"ndcg@10": 0.8650564609903604, "recall@2": 0.8042422072045525, "recall@10": 0.94636761403106, "recall@100": 0.9945160958956403}
+18:29:01 Q6 door, fallback Dense {"ndcg@10": 0.8725419937879509, "recall@2": 0.8124470581142302, "recall@10": 0.9502895111051827, "recall@100": 0.9944006312121801}
+18:29:04 Q6T trained door, fallback Dense-T (primary) {"ndcg@10": 0.8639288270908031, "recall@2": 0.8042360922778127, "recall@10": 0.9440841117119136, "recall@100": 0.9927783011480654}
+18:29:04 bars {'C1': True, 'C2': False, 'C3': True, 'C4': False, 'C5': False}
+18:29:04 done
