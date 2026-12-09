@@ -1,0 +1,9 @@
+{
+ "arms_run2": 24,
+ "arms_run3": 24,
+ "recall_differences": [],
+ "e0_sha256_equal": true,
+ "stress_equal": true,
+ "registry_sha_equal": true,
+ "attack_passed_run3": 0
+}

@@ -1,0 +1,487 @@
+{
+ "dataset": "limit",
+ "n_docs": 50000,
+ "n_queries": 1000,
+ "python": "3.13.5",
+ "argv": [
+  "code/run_vetm_eval.py",
+  "--dataset",
+  "limit",
+  "--out",
+  "results/run3-limit.json",
+  "--threads",
+  "2"
+ ],
+ "arms": [
+  {
+   "arm": "A1 E0-constructive (grammar + vii_proposer)",
+   "gg": false,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A1 drop grammar (vii_proposer units only)",
+   "gg": false,
+   "recall@2": 0.954,
+   "recall@10": 0.954,
+   "recall@100": 0.954,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A1 drop vii_proposer (grammar units only)",
+   "gg": false,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A2 numeric hub (phase + vii_scorer + identity)",
+   "gg": false,
+   "recall@2": 0.9955,
+   "recall@10": 0.998,
+   "recall@100": 0.998,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A2 drop phase",
+   "gg": false,
+   "recall@2": 0.9985,
+   "recall@10": 0.999,
+   "recall@100": 0.999,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A2 drop vii_scorer",
+   "gg": false,
+   "recall@2": 0.971,
+   "recall@10": 0.9905,
+   "recall@100": 0.992,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A2 drop identity",
+   "gg": false,
+   "recall@2": 0.958,
+   "recall@10": 0.967,
+   "recall@100": 0.9715,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A3 full vETM (phase + vii_scorer + claims)",
+   "gg": false,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A3 drop phase",
+   "gg": false,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A3 drop vii_scorer",
+   "gg": false,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A3 drop claims",
+   "gg": false,
+   "recall@2": 0.958,
+   "recall@10": 0.967,
+   "recall@100": 0.9715,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "Re-run baseline: clause vectors r=64 alone (vii_scorer only)",
+   "gg": false,
+   "recall@2": 0.961,
+   "recall@10": 0.967,
+   "recall@100": 0.9695,
+   "seconds_per_query_all_spokes": 0.031970118045806885
+  },
+  {
+   "arm": "A1 E0-constructive (grammar + vii_proposer)",
+   "gg": true,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A1 drop grammar (vii_proposer units only)",
+   "gg": true,
+   "recall@2": 0.954,
+   "recall@10": 0.954,
+   "recall@100": 0.954,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A1 drop vii_proposer (grammar units only)",
+   "gg": true,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A2 numeric hub (phase + vii_scorer + identity)",
+   "gg": true,
+   "recall@2": 0.9955,
+   "recall@10": 0.998,
+   "recall@100": 0.998,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A2 drop phase",
+   "gg": true,
+   "recall@2": 0.998,
+   "recall@10": 0.999,
+   "recall@100": 0.999,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A2 drop vii_scorer",
+   "gg": true,
+   "recall@2": 0.9705,
+   "recall@10": 0.9905,
+   "recall@100": 0.992,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A2 drop identity",
+   "gg": true,
+   "recall@2": 0.956,
+   "recall@10": 0.9635,
+   "recall@100": 0.9665,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A3 full vETM (phase + vii_scorer + claims)",
+   "gg": true,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A3 drop phase",
+   "gg": true,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A3 drop vii_scorer",
+   "gg": true,
+   "recall@2": 1.0,
+   "recall@10": 1.0,
+   "recall@100": 1.0,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "A3 drop claims",
+   "gg": true,
+   "recall@2": 0.956,
+   "recall@10": 0.9635,
+   "recall@100": 0.9665,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  },
+  {
+   "arm": "Re-run baseline: clause vectors r=64 alone (vii_scorer only)",
+   "gg": true,
+   "recall@2": 0.9585,
+   "recall@10": 0.965,
+   "recall@100": 0.9665,
+   "seconds_per_query_all_spokes": 0.0407028443813324
+  }
+ ],
+ "integrity": {
+  "registry_hash_stable_on_rebuild": true,
+  "build_gg_off": {
+   "per_proposer": {
+    "grammar": {
+     "proposed": 2250000,
+     "pass_new": 2250000,
+     "pass_dup": 0,
+     "fail": 0,
+     "open": 0,
+     "reasons": {}
+    },
+    "vii_proposer": {
+     "proposed": 2202715,
+     "pass_new": 0,
+     "pass_dup": 2146074,
+     "fail": 56641,
+     "open": 0,
+     "reasons": {
+      "FAIL | item | span is not an item of the document grammar": 55430,
+      "FAIL | support | the quoted item is neither the label nor an alias of the attribute": 1211
+     }
+    }
+   },
+   "build_seconds": 41.809694051742554,
+   "conservation_asserted": true,
+   "grammar_open_regions": 0,
+   "docs_with_open_region": 0,
+   "open_region_reasons": {},
+   "e0_units": {
+    "full": 2250000,
+    "noP1": 2146074,
+    "noP2": 2250000
+   },
+   "e0_sha256": {
+    "full": "9c1b71727e33352610185b4de4ebe95d7d5615984670d6e9034c816bc5fbf5c6",
+    "noP1": "45ded913fdf285e12973ca05a2e600bf408f38e3e55fb9701e2fcd6ae9680896",
+    "noP2": "9c1b71727e33352610185b4de4ebe95d7d5615984670d6e9034c816bc5fbf5c6"
+   }
+  },
+  "build_gg_on": {
+   "per_proposer": {
+    "grammar": {
+     "proposed": 2250000,
+     "pass_new": 2250000,
+     "pass_dup": 0,
+     "fail": 0,
+     "open": 0,
+     "reasons": {}
+    },
+    "vii_proposer": {
+     "proposed": 2202715,
+     "pass_new": 0,
+     "pass_dup": 2146074,
+     "fail": 56641,
+     "open": 0,
+     "reasons": {
+      "FAIL | item | span is not an item of the document grammar": 55430,
+      "FAIL | support | the quoted item is neither the label nor an alias of the attribute": 1211
+     }
+    }
+   },
+   "build_seconds": 118.91160750389099,
+   "conservation_asserted": true,
+   "grammar_open_regions": 0,
+   "docs_with_open_region": 0,
+   "open_region_reasons": {},
+   "e0_units": {
+    "full": 2250000,
+    "noP1": 2146074,
+    "noP2": 2250000
+   },
+   "e0_sha256": {
+    "full": "9c1b71727e33352610185b4de4ebe95d7d5615984670d6e9034c816bc5fbf5c6",
+    "noP1": "45ded913fdf285e12973ca05a2e600bf408f38e3e55fb9701e2fcd6ae9680896",
+    "noP2": "9c1b71727e33352610185b4de4ebe95d7d5615984670d6e9034c816bc5fbf5c6"
+   }
+  },
+  "gg_parity_e0_identical": true,
+  "independent_recheck_violations": {
+   "full": 0,
+   "noP1": 0,
+   "noP2": 0
+  },
+  "judge_attack": {
+   "per_type": {
+    "span shifted by +1 byte": {
+     "FAIL": 2000
+    },
+    "attr replaced by another attr": {
+     "FAIL": 2000
+    },
+    "unknown attr ID": {
+     "FAIL": 2000
+    },
+    "span extended by 4 bytes": {
+     "FAIL": 2000
+    },
+    "attr deprecated in a registry copy": {
+     "OPEN": 2000
+    },
+    "json: duplicate key": {
+     "FAIL": 300
+    },
+    "json: extra free-text field": {
+     "FAIL": 300
+    },
+    "json: non-UTF-8 byte": {
+     "FAIL": 300
+    }
+   },
+   "passed_mutations": 0,
+   "unmutated_json_pass": 300,
+   "n_sampled_units": 2250000,
+   "seconds": 0.21765828132629395
+  }
+ },
+ "diagnostics": {
+  "compile_gg_off": {
+   "resolved_label": 1000
+  },
+  "a1_qrels_pairs": {
+   "pairs": 2000
+  },
+  "compile_gg_on": {
+   "resolved_label": 1000
+  },
+  "stress_S1a lower-case, hyphen as space": {
+   "A1": {
+    "recall@2": 0.999,
+    "recall@10": 0.999,
+    "recall@100": 0.999
+   },
+   "BM25": {
+    "recall@2": 0.9285,
+    "recall@10": 0.9455,
+    "recall@100": 0.9645
+   },
+   "clause vectors r=64": {
+    "recall@2": 0.9605,
+    "recall@10": 0.9665,
+    "recall@100": 0.969
+   },
+   "A1 compile": {
+    "resolved_alias": 999,
+    "open: alias maps to 2 IDs": 1
+   }
+  },
+  "stress_S1b S1a + drop trailing s": {
+   "A1": {
+    "recall@2": 0.995,
+    "recall@10": 0.995,
+    "recall@100": 0.995
+   },
+   "BM25": {
+    "recall@2": 0.549,
+    "recall@10": 0.595,
+    "recall@100": 0.615
+   },
+   "clause vectors r=64": {
+    "recall@2": 0.8815,
+    "recall@10": 0.9135,
+    "recall@100": 0.934
+   },
+   "A1 compile": {
+    "resolved_alias": 995,
+    "open: unresolved term": 4,
+    "open: alias maps to 2 IDs": 1
+   }
+  }
+ },
+ "registry": {
+  "registry_version": "limit-e0-1",
+  "grammar": "E0-LIMIT-1",
+  "entries": 51848,
+  "docs": 50000,
+  "attrs": 1848,
+  "by_status": {
+   "active": 51848
+  },
+  "alias_strings": 2920,
+  "alias_entries": 2921,
+  "ambiguous_alias_strings": 1,
+  "bytes": 4888492,
+  "sha256": "02f21e6cd19b829ade64365a4a48b7f9332fdccb46317180eab2b77ade5f9a5a",
+  "build_seconds": 1.7912135124206543
+ },
+ "vii": {
+  "doors_build": {
+   "grammar": {
+    "messages": {
+     "claim_code": 50000
+    },
+    "code_bytes": 33500221,
+    "units": 2250000,
+    "bytes_per_unit": 14.888987111111112,
+    "plain_int64_bytes_per_unit": 40
+   },
+   "vii_proposer": {
+    "messages": {
+     "claim_code": 50000
+    },
+    "code_bytes": 32778643,
+    "units": 2202715,
+    "bytes_per_unit": 14.881018651981758,
+    "plain_int64_bytes_per_unit": 40
+   }
+  },
+  "numeric_smelly_gg_off": {
+   "phase": {
+    "entries": 1848,
+    "smelly": 0,
+    "rate": 0.0
+   },
+   "vii_scorer": {
+    "entries": 1848,
+    "smelly": 0,
+    "rate": 0.0
+   }
+  },
+  "numeric_smelly_gg_on": {
+   "phase": {
+    "entries": 1848,
+    "smelly": 0,
+    "rate": 0.0
+   },
+   "vii_scorer": {
+    "entries": 1848,
+    "smelly": 0,
+    "rate": 0.0
+   }
+  },
+  "doors_query": {
+   "phase": {
+    "query_ids": 1000,
+    "gg_code": 1000,
+    "spoke_scores": 1000
+   },
+   "vii_scorer": {
+    "query_ids": 1000,
+    "gg_code": 1000,
+    "spoke_scores": 1000
+   },
+   "identity": {
+    "query_ids": 1000,
+    "spoke_scores": 1000
+   },
+   "claims": {
+    "query_ids": 1000,
+    "spoke_scores": 1000
+   },
+   "claims-noP1": {
+    "query_ids": 1000,
+    "spoke_scores": 1000
+   },
+   "claims-noP2": {
+    "query_ids": 1000,
+    "spoke_scores": 1000
+   }
+  }
+ },
+ "storage": {
+  "registry_bytes": 4888492,
+  "registry_numbers_per_doc": 24.44246,
+  "units_per_doc_A1": 45.0,
+  "A1_numbers_ids_only": 69.44246,
+  "A1_numbers_with_spans": 159.44246,
+  "A2_numbers_raw": 3431.91766,
+  "A2_numbers_gg": 3386.8633600000003,
+  "A3_numbers_raw": 3490.91766,
+  "A3_numbers_gg": 3445.8633600000003,
+  "budget": 3331
+ },
+ "baseline_bm25_rerun": {
+  "recall@2": 0.9285,
+  "recall@10": 0.9455,
+  "recall@100": 0.9645
+ }
+}
