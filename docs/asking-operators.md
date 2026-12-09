@@ -46,3 +46,34 @@ item    := "(" conj ")" | "." literal [ "!" ]
 literal := '"' label '"'          label: one or more characters, '"' and '\' escaped with '\'
 residue := words of [a-z0-9]+ separated by single spaces
 ```
+
+## Run 7: the meanings Steven gave (2026-12-09, t1226u / t1227u, relayed by Moin) — grammar E0-ASK-2
+
+Steven's words (relayed): "The comma is a commutative operator, so both sides can be added to make a bigger statement, but the order can
+pivot around the comma like with + in math" (t1226u); "In my head ":" relates full sentences, like A from there follows B, while ","
+let's you build up the structure in a sentence" (t1227u). This **replaces** run 6's reading of `:` ("a commutative property", D6
+R.12q) for run 7 onward; D6's own text still says what the table above quotes. E0-ASK-1 (`code/dmp_layered/ask.py`) is kept unchanged
+so run 6 stays reproducible; run 7 uses `code/dmp_layered/ask2.py`.
+
+| Op | Meaning from run 7 on | Use in E0-ASK-2 [I] |
+|---|---|---|
+| `.` | contains / inclusion (unchanged, D6) | `."label"`: the answer contains this label |
+| `!` | states / certified (unchanged, D6) | ends a **stated** sentence: every label in it is checked against E0's judge-verified units (or an exact code match) |
+| `?` | asks / posed (unchanged, D6) | ends a **posed** sentence: nothing in it is assumed |
+| `;` | decidability edge (unchanged, D6) | inside a sentence: left what E0 can decide (E0 labels), right the residue (words with no E0 unit anywhere) |
+| `:` | **relates full sentences: A, from there follows B** (Steven) | joins sentences, in order; `Q? : A?` = from the question follows the constructed answer. Order matters |
+| `,` | **commutative, builds structure inside one sentence; sides swap like + in math** (Steven) | joins terms inside one sentence; swapping sides never changes the meaning (tested) |
+| `()` | **still undefined** | grouping only, no meaning of its own: `(."a" , ."b") , ."c"` means the same as `."a" , ."b" , ."c"` |
+| `""` | the empty set (D6) | a sentence with no labels is written `""`, e.g. a candidate with no verified overlap is `""!`; `""` is never a label |
+
+Grammar E0-ASK-2:
+```
+text     := sentence { " : " sentence }
+sentence := group [ " ; " residue ] mark          mark := "?" | "!"
+group    := '""' | term { " , " term }
+term     := "(" group ")" | "." literal
+literal  := '"' label '"'                         label: one or more characters, '"' and '\' escaped with '\'
+residue  := [a-z0-9]+ words separated by single spaces
+```
+Meaning of a sentence = (mark, set of labels, residue words); of a text = the ordered tuple of its sentences' meanings.
+Still not defined, so not built: alternatives (OR), negation, and any meaning for `()` beyond grouping.
