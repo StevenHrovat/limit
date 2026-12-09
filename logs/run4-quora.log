@@ -1,0 +1,74 @@
+17:40:29 G1 {'python_roundtrip_violations': 0, 'term_lists_nonempty': 15000, 'term_lists': 15000, 'rust_roundtrip_violations': 0, 'rust_render_equals_python': 15000, 'lists_containing_and': 1634, 'pass': True}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1601.81it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+17:41:17 door test
+17:41:31 door dev
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3332.23it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+17:42:58 q3 test 0
+17:43:37 q3 test 1000
+17:44:14 q3 test 2000
+17:44:53 q3 test 3000
+17:45:32 q3 test 4000
+17:46:09 q3 test 5000
+17:46:48 q3 test 6000
+17:47:23 q3 test 7000
+17:48:01 q3 test 8000
+17:48:45 q3 test 9000
+17:49:35 q3 dev 0
+17:50:26 q3 dev 1000
+17:51:19 q3 dev 2000
+17:52:14 q3 dev 3000
+17:53:06 q3 dev 4000
+17:53:25 dev tau 0.6 {'ndcg@10': 0.8574511396950592, 'resolved_share': 0.9996}
+17:53:26 dev tau 0.62 {'ndcg@10': 0.8574241274312299, 'resolved_share': 0.9988}
+17:53:27 dev tau 0.64 {'ndcg@10': 0.8578956348173382, 'resolved_share': 0.9986}
+17:53:27 dev tau 0.66 {'ndcg@10': 0.8579475684314355, 'resolved_share': 0.9972}
+17:53:28 dev tau 0.68 {'ndcg@10': 0.8581046671096123, 'resolved_share': 0.9946}
+17:53:29 dev tau 0.7 {'ndcg@10': 0.8591592838594719, 'resolved_share': 0.9892}
+17:53:29 dev tau 0.72 {'ndcg@10': 0.8591951059493654, 'resolved_share': 0.9856}
+17:53:30 dev tau 0.74 {'ndcg@10': 0.8597864649322404, 'resolved_share': 0.9774}
+17:53:31 dev tau 0.76 {'ndcg@10': 0.8605866087178717, 'resolved_share': 0.9648}
+17:53:31 dev tau 0.78 {'ndcg@10': 0.8618944671303121, 'resolved_share': 0.9458}
+17:53:32 dev tau 0.8 {'ndcg@10': 0.8628641617934715, 'resolved_share': 0.921}
+17:53:33 dev tau 0.82 {'ndcg@10': 0.8623714442362976, 'resolved_share': 0.8894}
+17:53:33 dev tau 0.84 {'ndcg@10': 0.8626097205751777, 'resolved_share': 0.8538}
+17:53:34 dev tau 0.86 {'ndcg@10': 0.8632660841465356, 'resolved_share': 0.8044}
+17:53:34 dev tau 0.88 {'ndcg@10': 0.8636703812703126, 'resolved_share': 0.7472}
+17:53:35 dev tau 0.9 {'ndcg@10': 0.8617493175479267, 'resolved_share': 0.6668}
+17:53:35 dev tau 0.92 {'ndcg@10': 0.8590501898957283, 'resolved_share': 0.5636}
+17:53:36 dev tau 0.94 {'ndcg@10': 0.8566921234359451, 'resolved_share': 0.4512}
+17:53:36 dev tau 0.96 {'ndcg@10': 0.8526922765966399, 'resolved_share': 0.3202}
+17:53:36 dev tau 0.98 {'ndcg@10': 0.8511827574408195, 'resolved_share': 0.163}
+17:53:37 tau 0.88
+17:53:44 test {"Q3 numeric hub": 0.8506432208925077, "Q4 door encoder (primary)": 0.863205435860792, "Q4c door, cosine order": 0.8661488761781291, "Dense top-50 (check)": 0.875485434105288} resolved 0.7459
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4607.31it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+17:56:48 latency {'queries': 1000, 'minilm_encode_batch1': {'median_ms': 4.965699001331814, 'p95_ms': 6.587961752666159}, 'door_search_float32': {'median_ms': 16.986353512038477, 'p95_ms': 29.60853245749599}, 'door_search_int8': {'median_ms': 141.38623648614157, 'p95_ms': 223.10120788897615}, 'int8_same_R_share': 0.965, 'index_bytes_float32': 803222016, 'index_bytes_int8': 202897228}
+17:58:05 rq nn stage 0
+17:58:15 rq nn stage 1
+17:58:25 rq nn stage 2
+17:58:34 rq nn stage 3
+17:58:45 rq nn stage 4
+17:58:54 rq nn stage 5
+18:07:43 Q5 {"mean_chain_length_test_queries": 2.8817, "chain_length_counts": {"1": 906, "2": 3590, "3": 2745, "4": 1657, "5": 744, "6": 358}, "prefix_share_pairs": {"1": 0.7876874003189792, "2": 0.5015629984051037, "3": 0.2957575757575758}, "prefix_share_random": {"1": 0.004210526315789474, "2": 6.379585326953749e-05, "3": 0.0}, "resolved_share": 0.742, "test": {"all": {"ndcg@10": 0.6979369782431769, "recall@2": 0.6288619007493549, "recall@10": 0.8031268011103271, "recall@100": 0.9944597086375409}, "resolved": {"ndcg@10": 0.6428321163533205, "recall@2": 0.5695028101178983, "recall@10": 0.7538479487968355, "recall@100": 0.9946464171907009}}, "Q3_on_Q5_resolved": {"ndcg@10": 0.8486356778753299, "recall@2": 0.7827216078739085, "recall@10": 0.9387651940025119, "recall@100": 0.9946774871701702}, "held_out_pairs": 15675}
+18:07:43 done

@@ -463,3 +463,80 @@ python code/prep_quora_embeddings.py 4
 python code/run_quora_eval.py --out results/run3-quora.json
 python code/probe_quora_roundtrip.py
 ```
+
+## 10. Run 4: a Rust codec, the grammar fix, and an encoder at the GG door
+
+### Plain summary
+1. The packing code now runs in Rust and gives exactly the same bytes as the Python version, with no errors.
+2. It is still about 3 times slower than writing plain numbers, but its smaller size wins once the data has to travel over a normal network link.
+3. A new "door" step now matches a reworded question to known questions; it can answer for about three in four questions, up from one in six.
+4. That lifts the score from 0.851 to 0.863, but a plain text-meaning model still scores higher (0.875), so the real win bar is missed.
+5. The "chain" code that shortens itself keeps reworded pairs together often, but used for search it made results worse (0.698).
+
+### 10.1 Setup
+Pre-registration `docs/run4-preregistration.md` (commit `9b11260`), amendment 1 for the chain arm (commit `e05c92e`), both before any run 4
+measurement. Steer: Steven, pt1214u ("a custom, highly performant, language to embedding encoder ... custom c/rust tooling"). Everything concrete is my interpretation [I].
+Code: `rust/vii` (codec, plain-32/64 baselines, E0-TEXT-2 grammar; no external crates), `code/export_units_run4.py`, `code/run4_codec_bars.py`,
+`code/run4_quora.py` (resumable, cache in `cache/run4/`). Results: `results/run4-rust-codec*.json`, `results/run4-codec-bars.json`,
+`results/run4-quora.json`; logs in `logs/`.
+
+### 10.2 Part A: Rust codec (full LIMIT grammar units, 2,250,000 in 50,000 messages; release build, median of 7; shared 8-core box)
+| Version | Packed round trip, units/s | Plain-32 units/s | Ratio | Break-even link speed |
+|---|---|---|---|---|
+| v1 (first port) | 5.41 M | 42.5 M | 0.127 | 56 MB/s |
+| v2 (one-load bit reader) | 11.26 M | 50.4 M | 0.223 | 132 MB/s |
+| v3 (8-byte writer flush) | 14.45 M | 46.5 M | 0.311 | 191 MB/s |
+v2 and v3 were made **after seeing v1**; the bars below use v3, the v1 figures are reported here.
+Bytes per unit: packed 14.889, plain-32 24.0 (u32 x 4 + u64 qhash), plain-64 40.0. Python run 3 for reference: 0.091 M units/s (v3 is about 158x that).
+
+| Bar | Result |
+|---|---|
+| A1 zero round-trip violations; Rust bytes = Python bytes | **PASS** (0 violations; 50,000 of 50,000 messages byte-identical; every kept word starts with a 1) |
+| A2 bytes per unit 14.89 +- 0.01 | **PASS** (14.889) |
+| A3 within 2x of plain-32 | **FAIL** (0.311x; v1 0.127x) |
+| A4 packed beats plain-32 end to end at 1 Gbit/s | **PASS for v2 and v3** (v3: 0.424 s vs 0.480 s; break-even 191 MB/s); FAIL for v1 |
+| A5 measured file write + fsync + read + decode | **FAIL** (0.268 s vs 0.183 s; page cache, local disk) |
+
+### 10.3 Grammar fix E0-TEXT-2
+Question form is now a comma list only ("Which documents mention what, and, networking?"). **G1 PASS:** 15,000 term lists (test + dev),
+1,634 of them contain the token "and"; Python 0 violations, Rust 0 violations, Rust sentences equal to Python's in 15,000 of 15,000.
+
+### 10.4 Part B: the door encoder on Quora (test split, 10,000 queries; tau chosen on dev = 0.88)
+The door: MiniLM vector of the query; the nearest E0 documents (cosine >= tau, at most 10) that also hold a verified unit for one of the
+query's content terms; resolved -> these first (ordered by the numeric spokes), then Q3; otherwise OPEN -> Q3. The door never reads qrels;
+tau was the best of 20 values on the 5,000 dev queries (dev nDCG@10 0.864 vs dev Q3 0.851). Dev and test share no query.
+
+| Arm (nDCG@10) | All | Resolved (74.59 %) | Fallback (25.41 %) |
+|---|---|---|---|
+| Dense MiniLM (run 3 baseline) | **0.875** | 0.899 | 0.806 |
+| Q3 numeric hub | 0.851 | 0.874 | 0.781 |
+| **Q4 door encoder (primary)** | **0.863** | **0.891** | 0.781 |
+| Q4c door, cosine order (variant) | 0.866 | 0.895 | 0.781 |
+| Q5 residual chain (amendment 1) | 0.698 | 0.643 (its own 74.2 % resolved) | - |
+Q3 reproduces run 3 exactly (0.8506). Recall@100: Q4 0.9945, Q3 0.9945, Dense 0.9944 (run 3).
+
+| Bar | Result |
+|---|---|
+| B1 resolved share > 16.75 % | **PASS** (74.59 %) |
+| B2 resolved Q4 >= 0.852 | **PASS** (0.891; Q3 on the same queries 0.874) |
+| B3 overall Q4 >= Q3 0.851 | **PASS** (0.863) |
+| B4 overall Q4 > Dense 0.875 (the real win) | **FAIL** (0.863, -0.012) |
+
+* Where the gap to Dense comes from (interpretation): on fallback queries Q4 is Q3 (0.781) and Dense is 0.806; on resolved queries Q4 is
+  0.891 and Dense 0.899. The door helps the hub, but the hub's own numeric spokes stay below a single MiniLM vector.
+* Latency per query (1,000 test queries, 4 threads): MiniLM encode median 5.0 ms (p95 6.6); door search float32 17.0 ms (p95 29.6);
+  int8 index (numpy, converted in chunks) 141 ms (p95 223): 4x smaller (203 MB vs 803 MB) but **slower** in numpy; same resolved set as
+  float32 for 96.5 % of queries. A real int8 kernel (Rust / ONNX) was not built.
+* Leakage guard: tau from dev only, test run once; MiniLM's public training mix includes Quora duplicate data, which affects Dense and the door alike.
+
+### 10.5 Q5, the chain-like code (amendment 1; unsupervised, not contrastive)
+Six residual stages of 256 centroids fitted on 100,000 corpus vectors; a query's chain stops at the first length where one more stage no
+longer changes its nearest E0 document. Mean chain length 2.88 stages (counts 1: 906, 2: 3,590, 3: 2,745, 4: 1,657, 5: 744, 6: 358).
+Held-out pairs (the 15,675 test qrels pairs): the query and its duplicate share the first 1 / 2 / 3 stages in 78.8 % / 50.2 % / 29.6 %, against
+0.42 % / 0.006 % / 0 % for random pairs. As a door, Q5 nDCG@10 is 0.698 (Q3 on its resolved queries 0.849): sharing a prefix is too coarse
+to rank by. The contrastive version on a leak-free train set is pre-registered as run 5 (BEIR Quora has no train split).
+
+### 10.6 Is it viable?
+The DMP pieces work as engineering: exact codec, fixed grammar, a door that resolves three quarters of reworded questions and improves the
+hub. They do not yet beat a plain sentence-embedding model on paraphrase retrieval; the remaining gap sits in the numeric hub, not in E0.
+Next steps: a numeric spoke at least as strong as Dense (or Dense itself as a spoke), a contrastive chain (run 5), a real int8 kernel, the BM25 gap from run 3.
