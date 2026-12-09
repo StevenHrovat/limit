@@ -599,3 +599,83 @@ Prefix sharing on the 15,675 held-out test pairs (query and its duplicate share 
 * Prediction misses: I predicted C2 would pass and that training would help Dense-T; both were wrong.
 * Not done: a chain trained end to end (stages with a contrastive loss), and a stronger trained encoder (fine-tuning MiniLM itself).
   Both are larger than this run.
+
+## 12. Run 6: the asking mechanism in D6 operators
+
+### 12.1 Plain summary
+The asking mechanism works as a language: every question of the three benchmarks was rewritten into a D6-style sentence and read back
+without a single error (0 violations), and on LIMIT it gives the exact answer (Recall 1.000, like run 2). On Quora it scores 0.869,
+below the run-4 door (0.863 is the bar; it passes that one) and below plain Dense (0.875). On NFCorpus it scores 0.316, above our BM25
+(0.305) but not above Dense (0.317). After the test run I tried switching off the "posed" (soft) words that re-sort the exact matches:
+that raises Quora to 0.874 and NFCorpus to 0.320 (above Dense). This is a post-hoc check, not a pre-registered result.
+
+### 12.2 Operators (Step 1, docs/asking-operators.md, commit b9e43df)
+Source: gravity @ d0593d0, docs/paper/D6/draft/.
+
+| Op | D6 (quoted) | Source | Run-6 use [I] |
+|---|---|---|---|
+| `.` | "contains" / "(included)" / "IM's operator of inclusion (R.10a)" | 00-abstract-introduction.md:199, :126, :209; 15-appendix-e-explanation.md:53 | `."label"`: answer included in the E0 docs for that label |
+| `!` | "states" / "settled by a certificate anyone can check" | 00:199, :126-127, :373 | `."label"!` = hard: filters by verified E0 units only |
+| `?` | "asks" / "does it exist" / "posed, never assumed" | 00:199, :126, :372, :115 | ends the sentence; no `!` = posed, ranks only |
+| `;` | "a decidability edge" | 00:199-200, :363 | exact part left; unnamed residue right (fuzzy only) |
+| `:` | "a commutative property" | 00:200, :364 | joins constraints: hard ones intersected, soft ones counted |
+| `,` | **[undefined]** | only inside the literal `"{inf,2,3}!"?"R136a1"`, 00:196; :386 is about status marks | outside the grammar (OPEN) |
+| `()` | **[undefined]** | "SO()" once, d6full 13-appendix-r-readings.md:658 | grouping only |
+| `""` | "the empty set" | 00:200 | quotes labels; `""` alone rejected |
+
+Alternatives (OR) are not defined in D6, so they are not supported.
+
+### 12.3 Build (Step 2)
+* Parser and renderer for E0-ASK-1: `code/dmp_layered/ask.py`; unit tests `code/tests/test_ask.py` (3 ok: `,` -> OPEN, `""` rejected,
+  unknown label -> OPEN, no `?` -> OPEN, `()` changes nothing).
+* Rewriter: question words that are exact E0 TERM labels with df <= 0.5 N are named; the run-4 door's nearest document (cosine >= tau, chosen on
+  dev) makes its verified named words hard `."w"!`; other named words are posed; unnamed words go after `;`. LIMIT uses the run-2 exact
+  attribute lookup. Example: `."heme"! : ."iron"!?`
+* Execution: exact set H = intersection of the hard labels' E0 document sets; H first, ordered by posed count then MiniLM cosine of the
+  whole question; the rest from Dense. No hard label or empty H -> Dense.
+* Tie-break and a separately labelled gold ORACLE arm (below).
+
+### 12.4 Pre-registered results (docs/run6-preregistration.md, commit d6a3dd6; results commit 02672f9)
+| Bar | Result | Numbers |
+|---|---|---|
+| P1 parser round trip | **PASS** | 0 violations: LIMIT 1,000, Quora 45,000, NFCorpus 1,791 sentences; unit tests ok |
+| L1 LIMIT = A1 1.000 and > BM25 | **PASS** | Recall@2/10/100 1.000/1.000/1.000 = A1; BM25 0.9285/0.9455/0.9645 |
+| K1 Quora >= run-4 door 0.863 | **PASS** | asking 0.8686 |
+| K2 (win) Quora > Dense 0.875 | **FAIL** | 0.8686 vs 0.8755 |
+| N1 NFCorpus >= our BM25 | **PASS** | 0.3164 vs 0.3054 |
+| N2 (win) NFCorpus > our Dense | **FAIL** | 0.3164 vs 0.3167 |
+
+Details (test splits, run once):
+* **Quora** (tau 0.98 from dev): exact set for 16.83 % of queries (1,683). On those: asking 0.9044, Dense 0.9452. Fallback part
+  (8,317): 0.8614 = Dense. Residue-only fuzzy ablation: 0.8650.
+* **NFCorpus** (tau 0.80 from dev): exact set for 4 of 323 queries (1.24 %). On those 4: asking 0.5851, Dense 0.6045. 25 queries had
+  no named word. Pre-registered prediction "hard intersection often empty" held.
+* **LIMIT**: every query has an exact set of 2 documents (mean, max, min 2.0); E0 units 2,250,000, SHA-256 equal to run 2's.
+
+Ties (top group with equal posed count, more than one document):
+
+| | queries with exact set | ties | tie rate | one extra attribute resolves the tie | ORACLE (gold answer) |
+|---|---|---|---|---|---|
+| LIMIT | 1,000 | 1,000 | 100 % | 1,000 (100 %) | Recall@2 1.000; 1,000 asked, 1,000 kept sides single |
+| Quora | 1,683 | 349 | 20.7 % | 149 (42.7 %) | nDCG@10 0.8687 (main 0.8686); 235 asked, 127 kept sides single |
+| NFCorpus | 4 | 2 | 50 % | 0 | 0.3164 (unchanged); 1 asked |
+
+Latency per query (rewrite + parse + execute + door search; MiniLM encoding of the question excluded; median / p95):
+LIMIT 0.021 / 0.031 ms; Quora 14.6 / 25.1 ms; NFCorpus 8.0 / 8.2 ms (the NFCorpus number differs from Quora mainly by corpus size).
+
+### 12.5 POST-HOC diagnostic (not pre-registered; after seeing the test results; commit 653836a)
+Posed (soft) labels no longer re-sort H; H keeps the fuzzy order. tau re-chosen on each dev split.
+| | tau | nDCG@10 | Dense | run-4 door |
+|---|---|---|---|---|
+| Quora | 0.98 | 0.8738 | 0.8755 | 0.863 |
+| NFCorpus | 0.30 | 0.3200 (exact set for 239 of 323) | 0.3167 | - |
+[I] The posed-count ordering inside the exact set hurts: on Quora's exact queries it drops 0.9354 (posed off) to 0.9044.
+The post-hoc Quora number is still below Dense; the post-hoc NFCorpus number is above Dense and our BM25, but this is not a pre-registered
+bar and should not be read as a win.
+
+### 12.6 Limits and notes
+* LIMIT gives no new evidence: the asking sentence reduces to the run-2 exact lookup (`."X"! ; who likes?`), so L1 only checks the plumbing.
+* The rewriter has no stop-word list, so stop words become named, posed labels (e.g. `."which" : ."question" : ."should" : ."i" : ...`).
+  That is a likely cause of the posed-count harm [I], not tested.
+* Using the whole-question embedding as the fuzzy score, instead of the residue only, was stated in the pre-registration.
+* Our NFCorpus BM25 (0.305) is below BEIR's published 0.325; same pattern as the Quora BM25 gap, still open.
