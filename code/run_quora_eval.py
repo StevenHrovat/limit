@@ -166,7 +166,6 @@ def main():
             r_dn.append(top_excl(row, s0 + k, positive_only=False))
     record("Dense (MiniLM, 1 vector)", False, r_dn, (time.time() - t) / NQ)
     del dv, sc
-    q1 = [comp[i][2][:0] if comp[i][0] != "PASS" else None for i in range(NQ)]
     r_q1 = [np.zeros(0, np.int64) if comp[i][0] != "PASS" else np.sort(comp[i][2]).astype(np.int64)[:TOP] - 1 for i in range(NQ)]
     record("Q1 E0 alone", False, r_q1)
 
