@@ -1,0 +1,10 @@
+# CPU environment used for the DMP-layered experiment (Python 3.13.5). Install torch from the CPU index first:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r code/requirements-dmp.txt && pip uninstall -y kernels   # kernels 0.19.1 breaks transformers 5.3 imports
+numpy==2.5.5
+scipy==1.18.1
+sentence-transformers==5.3.0
+transformers==5.3.0
+huggingface_hub==1.33.0
+pylate==1.6.0
+pytrec_eval-terrier==0.5.11
