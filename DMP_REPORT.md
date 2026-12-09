@@ -540,3 +540,62 @@ to rank by. The contrastive version on a leak-free train set is pre-registered a
 The DMP pieces work as engineering: exact codec, fixed grammar, a door that resolves three quarters of reworded questions and improves the
 hub. They do not yet beat a plain sentence-embedding model on paraphrase retrieval; the remaining gap sits in the numeric hub, not in E0.
 Next steps: a numeric spoke at least as strong as Dense (or Dense itself as a spoke), a contrastive chain (run 5), a real int8 kernel, the BM25 gap from run 3.
+
+## 11. Run 5: the contrastive chain and the fallback fix
+
+### Plain summary
+1. We trained the encoder on about 107,000 pairs of same-meaning Quora questions, after removing every question that appears in the test or tuning sets.
+2. The training made the encoder slightly worse here (0.871 against 0.875), and its chains were less, not more, shared between same-meaning questions.
+3. The trained chain did search a little better than last time (0.719, up from 0.698), but it is still far below the plain model.
+4. Replacing the weak fallback with the plain model simply copies the plain model on those questions, and the result (0.873) is still a hair below it.
+5. So far nothing in the layered design beats a plain off-the-shelf sentence model on this test.
+
+### 11.1 Setup
+Pre-registration `docs/run5-preregistration.md` (commit `e0627e5`), before any run 5 measurement. Code `code/run5_quora.py` (resumable;
+reuses run 4's E0, Q3 lists and dev embeddings). Results `results/run5-quora.json`, log `logs/run5-quora.log`. Steer: Steven pt1215u / pt1216u.
+Design [I]: a linear contrastive adapter on frozen MiniLM vectors (InfoNCE, temperature 0.05, batch 512, 3 epochs, in-batch and non-duplicate
+hard negatives); the chain is run 4's residual quantiser (6 x 256, k-means) fitted on the trained vectors, with the same adaptive stop rule.
+
+### 11.2 Leak filter (original Quora pairs, 404,290; BEIR IDs are the release's qids)
+Forbidden: 38,301 IDs (all test and dev queries and all their relevant documents) and 38,255 normalised texts. Dropped 52,445 pairs by ID and
+164 more by text only; kept 351,681 pairs (107,223 duplicates, 244,458 non-duplicates; 493,388 questions). After filtering, 0 training
+questions match a forbidden ID or text. Training loss 0.598 (first step) -> 0.497 (last epoch mean). tau for the trained door chosen on dev: 0.84.
+
+### 11.3 Results (BEIR Quora test, 10,000 queries, run once; nDCG@10)
+| Arm | All | vs Dense 0.875 | Resolved share | Resolved (Dense on same) | Fallback (Dense on same) |
+|---|---|---|---|---|---|
+| Dense (MiniLM) | 0.875 | - | - | - | - |
+| Dense-T (trained vector) | 0.871 | -0.004 | - | - | - |
+| Q5T trained chain | 0.719 | -0.156 | 58.6 % | 0.626 (0.875) | 0.851 (0.877) |
+| Q4T trained door, fallback Q3 | 0.865 | -0.010 | 87.0 % | 0.879 (0.888) | 0.772 (0.789) |
+| Q6 door (run 4), fallback Dense | 0.873 | -0.003 | 74.6 % | 0.895 (0.899) | 0.806 (0.806) |
+| **Q6T trained door, fallback Dense-T (primary)** | **0.864** | -0.012 | 87.0 % | 0.880 (0.888) | 0.755 (0.789) |
+On dev, Dense-T is also below Dense (0.868 vs 0.876), so the drop is not a test-only accident.
+
+Chain (trained): mean length 3.16 stages over the test queries (1: 691, 2: 2,924, 3: 2,824, 4: 1,912, 5: 994, 6: 655); run 4: 2.88.
+
+Prefix sharing on the 15,675 held-out test pairs (query and its duplicate share the first k stages):
+| | 1 stage | 2 stages | 3 stages |
+|---|---|---|---|
+| Before (run 4, untrained) | 0.788 | 0.502 | 0.296 |
+| After (trained) | 0.757 | 0.419 | 0.213 |
+| Random pairs (after) | 0.004 | 0.0001 | 0.0001 |
+
+### 11.4 Bars
+| Bar | Result |
+|---|---|
+| C1 leak filter clean | **PASS** (0 ID and 0 text overlaps) |
+| C2 prefix sharing at 2 stages >= 0.502 + 0.05 | **FAIL** (0.419; training lowered it) |
+| C3 Q5T > 0.698 | **PASS** (0.719) |
+| C4 Q6 >= Dense 0.875 | **FAIL** (0.873) |
+| C5 Q6T > Dense 0.875 (the real win) | **FAIL** (0.864) |
+
+### 11.5 What this means (interpretation)
+* The fallback fix collapses into Dense, as pre-registered: on the fallback quarter Q6 **is** Dense (0.806 = 0.806). The small remaining loss
+  comes from the resolved queries, where putting the verified matches first and ordering them by the numeric spokes is slightly worse than
+  Dense's own order (0.895 vs 0.899).
+* The adapter did not help: all-MiniLM-L6-v2 was already trained on Quora duplicate data (its public training mix lists it), so a linear
+  adapter on top has little to add and here lost a little. This is a likely explanation, not a tested one.
+* Prediction misses: I predicted C2 would pass and that training would help Dense-T; both were wrong.
+* Not done: a chain trained end to end (stages with a contrastive loss), and a stronger trained encoder (fine-tuning MiniLM itself).
+  Both are larger than this run.
