@@ -16,7 +16,7 @@ clause matching with the same encoder?
 tests the single-vector capacity bound; R@2 is the only informative cut-off (random R@2 about 0.04; R@100 is 1 for every arm).
 
 ## What was seen before writing this (data only, no retrieval)
-* SHA-256 of the files: corpus `f1cdde42...44fe5a6`, queries `c7634000...d0bf0f`, qrels `75a4e997...e5a6`. Queries and qrels are, after JSON
+* SHA-256 of the files: corpus `f1cdde42fb08c66a5a0744438787f8feb5d403db73bee3e4223d4ceaf644e5a6`, queries `c763400083fc83377f93707a6c4e3b92ff1ad8bc61d95b201b904b95ed717b4d`, qrels `75a4e9978a52abfce43c263f9611bfcb29ec8461236d9bd6735df4561eb7bf0f` (amendment 1, before any measurement: the first commit had mistyped abbreviations of these hashes). Queries and qrels are, after JSON
   parsing, identical to `data/limit-small` (format differs only). Document IDs and order are the same.
 * Seven synonym documents appeared in a web-search snippet. An alignment of original and synonym documents (same item position) gives a
   one-to-one map: 1,066 original attributes -> 1,066 synonym strings, never the same string, never shared; 999 of the 1,000 query attributes
