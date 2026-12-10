@@ -757,3 +757,93 @@ Shared chain stages of the top document: mostly 0 or 1 (SciFact 0: 119, 1: 142 o
 * The Rust vII codec was not used: the chain codes are 6 bytes per document and need no packing.
 * Caches created by this run (`cache/run7/`, the SciFact zip) were deleted after the run; they rebuild from the runner. The unzipped
   SciFact data stays in `cache/beir/scifact/` (8 MB, not committed; licence not checked here).
+
+## 14. Run 8: answer-first storage (ingest-time sorting), FiQA and ArguAna
+
+Pre-registration: `docs/run8-preregistration.md` (commit `eb4c9d4`, before any measurement). Code: `code/run8_answer_first.py` (commit `5dac540`),
+post hoc arm `code/run8_posthoc_hybrid.py`. Results: `results/run8-{dev,config,fiqa,arguana,ingest-*}.json`, `results/run8-posthoc-hybrid-*.json`.
+
+### 14.1 Plain summary
+Idea (Steven, 2026-12-10): sort the facts once when a document comes in, instead of squeezing every question at query time (run 7's mistake).
+So every document is stored as an answer-first record in the D6 operator grammar: first a head that states its most telling labels, then
+`:` and one stated sentence per sentence of the text. A question then keeps all its words (no stop-word removal), Dense proposes 100 candidates,
+and each candidate is checked against its stored record; the check score is added to the Dense score with a weight chosen on dev data only.
+**Result: both pre-registered wins passed.** FiQA 0.4108 vs Dense 0.3687 (+0.042) and ArguAna 0.5193 vs Dense 0.5041 (+0.015), with 0 store
+violations. **But most of the gain comes from the check itself, not from the ingest-time sorting:** the same check done at query time with
+nothing but each document's word set (A3) scores 0.4161 on FiQA (R8 is 0.005 lower, not significant) and 0.5094 on ArguAna (R8 is 0.010 higher,
+significant). And a plain Dense + BM25 mix, added afterwards as a post hoc arm, lands in the same place (FiQA 0.4130, ArguAna 0.5117).
+Honest verdict: checking Dense's candidates against stored facts clearly helps, answer-first storage adds a small, set-dependent extra
+(about +0.01 on ArguAna, nothing on FiQA), and "answer-first beats a standard hybrid" is **not shown**.
+
+### 14.2 Results (test splits, run once; nDCG@10, same MiniLM, same evaluation code)
+| Arm | FiQA (648 q) | ArguAna (1,406 q) |
+|---|---|---|
+| BM25 | 0.2309 | 0.3275 |
+| Dense (MiniLM) | 0.3687 | 0.5041 |
+| A2 run-7 side arm (query-time, stop words removed, lexicographic) | 0.2972 | 0.3547 |
+| A3 query-time fusion (word-set check, question words kept) | **0.4161** | 0.5094 |
+| **R8 answer-first records (VHS, K=16, lambda 0.4)** | 0.4108 | **0.5193** |
+| *post hoc:* Dense + BM25 (lambda 0.2) | 0.4130 | 0.5117 |
+
+| Bar (pre-registered) | FiQA | ArguAna |
+|---|---|---|
+| R1 store/parser: 0 violations (K=8 and K=16 stores, every record; every question text) | **PASS** (0 of 57,638 x 2 records; 0 of 648 questions) | **PASS** (0 of 8,674 x 2; 0 of 1,406) |
+| R2 / R3 win: R8 > Dense | **PASS** (+0.0422, 95 % interval 0.029 to 0.055) | **PASS** (+0.0152, 0.010 to 0.020) |
+
+Reported, not bars (paired bootstrap, 10,000 resamples, seed 8; R8 minus the other arm, nDCG@10):
+| R8 minus | FiQA | ArguAna |
+|---|---|---|
+| Dense | +0.042 [0.029, 0.055] | +0.015 [0.010, 0.020] |
+| A2 run-7 side arm | +0.114 [0.094, 0.134] | +0.165 [0.146, 0.183] |
+| A3 query-time fusion | -0.005 [-0.013, 0.002] | +0.010 [0.007, 0.013] |
+| BM25 | +0.180 [0.157, 0.203] | +0.192 [0.174, 0.210] |
+| *post hoc* Dense + BM25 | -0.002 [-0.009, 0.005] | +0.008 [-0.0003, 0.016] |
+
+Verdict rule (fixed before running): "yes, answer-first storage helps" needs R2 and R3 and R8 > A3 and R8 > A2 on **both** sets. R8 > A3 fails on FiQA,
+so the verdict is **partly / not shown**: the win over Dense is real on both sets, the extra over a query-time check exists on ArguAna only.
+Recall@100 is Dense's by construction (FiQA 0.7061, ArguAna 0.9772); all gains are reordering inside Dense's top 100.
+
+### 14.3 Setup
+* **Data** (new to the project): FiQA-2018 (57,638 documents; test 648 questions; dev 500) and ArguAna (8,674 documents; test 1,406 questions, no dev).
+  The BEIR server was not reachable from this box (TLS error), so the files come from the Hugging Face hub (`mteb/fiqa`, `mteb/arguana`, `BeIR/*-qrels`);
+  counts match BEIR. Not committed (`cache/beir/`), licences not checked. SciDocs fallback not needed.
+* **Ingest** (once per document): E0 units as in runs 3 to 7 (FiQA 4,845,309 judge-verified "DOC mentions TERM" units). Sentences split at `.`, `!`, `?` plus
+  whitespace and at line breaks. Record: `HEAD! : S1! : S2! ...`; HEAD = the K labels of highest tf x idf (K = 8 or 16, ties by label);
+  Si = all distinct tokens of sentence i, stop words kept. Written to a gzip store; retrieval uses only what is **parsed back from the store file**.
+  Example (ArguAna document 1, start): `."meat" , ."vegetarian" , ."livestock" , ."animals" , ."eating" , ."eat" , ."sourced" , ."food"! : ."animals" , ."environment" , ...`.
+  The chain codes of run 7 are not stored (their shared-stage key barely mattered). Meta-facts here are the head and the sentence structure only.
+* **Asking**: question tokens with question words kept are the posed labels (residue after `;` = tokens absent from the corpus). Dense top-100 (MiniLM, exact);
+  V = idf-weighted share of the question's labels the document holds, H = the same for the head, S = the same for the best single stored sentence.
+  Score = cosine + lambda x (aV V + aH H + aS S). On ArguAna the query's own document is removed from every arm (BEIR's identical-id rule); FiQA has none.
+* **Rule selection on dev only**: grid of 6 mixes x lambda {0.02 .. 0.8} x K (54 configurations); mean gain over Dense on SciFact train, NFCorpus dev and FiQA dev
+  (dev Dense 0.6602 / 0.3024 / 0.3881). Chosen **VHS, K = 16, lambda = 0.4** (mean dev gain +0.0375); query-time-only A3: **V, lambda = 0.2** (+0.0350).
+  Both were committed in `results/run8-config.json` (commit `5dac540`) before the first test question; the test mode refuses to start otherwise.
+  ArguAna has no dev split, so its rule is transferred from the three other sets.
+* **Ablation at the chosen lambda and K** (test, not used for any choice): V only / H only / S only = FiQA 0.4138 / 0.3751 / 0.3960, ArguAna 0.5106 / 0.5210 / 0.5164.
+  On FiQA the word-set check carries nearly everything and the head alone adds almost nothing; on ArguAna the head alone is the best single part, but all three are within 0.011 of each other.
+* **Post hoc arm** (written after the test numbers were seen; lambda again chosen on the same dev sets only, 0.2, committed before its test run, commit `6640f91`):
+  Dense + BM25 where BM25 comes from the same Dense top-100, divided by its maximum. It is **not** a bar and was not pre-registered.
+
+### 14.4 Cost
+| | FiQA | ArguAna |
+|---|---|---|
+| Store, plain text per K | 80.6 MB (corpus text 47.0 MB) | 15.4 MB (9.7 MB) |
+| Store, gzip per K | 21.7 MB | 3.9 MB |
+| Record build | 9.2 s (E0 units 30 s) | not timed separately (store already built when the test ran) |
+| Parse-back + checks of the whole store, 6 processes | 4.3 s | 0.9 s |
+| Fusion step per question, median / p95 (incl. both stores) | 0.62 / 0.71 ms | 0.68 / 0.83 ms |
+MiniLM encoding and the Dense search are as in Dense and excluded. Two stores (K = 8 and 16) were built because K was a grid value; the chosen rule needs only K = 16 (and V and S come from either).
+
+### 14.5 What this means (interpretation [I])
+* The gain over Dense is real and comes from putting **exact word evidence back** next to a vector that cannot see exact words; run 7's side arm
+  already pointed there but threw it away by removing question words and by sorting on the check first, which on these sets is far worse than Dense
+  (A2: 0.297 and 0.355). Fusing the check with the Dense score, with question words kept, is what works.
+* What the ingest-time sorting adds beyond that is small: +0.010 on ArguAna (interval excludes 0), -0.005 on FiQA (does not). Against the plain Dense + BM25 mix
+  the difference is -0.002 and +0.008, both intervals include 0 (ArguAna just barely). So with this evidence the claim "answer-first storage helps" is **not established**;
+  the claim "a verified overlap check over Dense candidates helps" is.
+* The head is a keyword salience list (tf x idf), not a semantic answer; the sentence records are word sets. A richer answer-first record (checked
+  relations, not only word sets) was not tried and would need its own pre-registration. The record format itself works: 0 violations, 6 s to parse back 80 MB.
+* Predictions vs outcome: R1 pass: right. "R8 within +-0.01 of Dense on FiQA": wrong (+0.042). ArguAna "coin flip": passed. "R8 and A3 within 0.005": right on FiQA
+  (-0.005), wrong on ArguAna (+0.010). "A gain above +0.02 on both sets would surprise me": FiQA yes, ArguAna no. Dense numbers match public MiniLM-L6 values (FiQA 0.369, ArguAna 0.50).
+* Limits: two test sets, one model; ArguAna's rule was not tuned on ArguAna (a transfer); the grid was searched on three small dev sets; SciFact train and
+  NFCorpus dev were used before for other purposes in this project. Caches of this run (`cache/run8/`, about 0.5 GB) are rebuildable and not committed.
