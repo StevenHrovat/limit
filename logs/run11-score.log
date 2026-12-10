@@ -1,0 +1,123 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 9660.62it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+16:25:50 phase A: ALL PASS
+16:26:06 scored; wrote results/run11-results.json
+{
+ "primary": {
+  "n": 1000,
+  "diff_R1": 0.068,
+  "ci95_query": [
+   0.05,
+   0.087
+  ],
+  "ci95_cluster": [
+   0.05051520358221389,
+   0.08682634730538923
+  ],
+  "verdict": "beats",
+  "verdict_cluster": "beats"
+ },
+ "rank_changes": {
+  "RV-gate": {
+   "can_act": 347,
+   "ranking_changed_where_can_act": 337,
+   "top1_changed_where_can_act": 15,
+   "ranking_changed_all": 337,
+   "top1_changed_all": 15,
+   "top1_changed_by_stratum": {
+    "a_X_routed_Y_routed": {
+     "n": 98,
+     "top1_changed": 0
+    },
+    "b_X_not_routed_Y_routed": {
+     "n": 249,
+     "top1_changed": 15
+    },
+    "c_Y_not_routed": {
+     "n": 653,
+     "top1_changed": 0
+    }
+   }
+  },
+  "RV-phase0": {
+   "can_act": 347,
+   "ranking_changed_where_can_act": 347,
+   "top1_changed_where_can_act": 304,
+   "ranking_changed_all": 347,
+   "top1_changed_all": 304,
+   "top1_changed_by_stratum": {
+    "a_X_routed_Y_routed": {
+     "n": 98,
+     "top1_changed": 55
+    },
+    "b_X_not_routed_Y_routed": {
+     "n": 249,
+     "top1_changed": 249
+    },
+    "c_Y_not_routed": {
+     "n": 653,
+     "top1_changed": 0
+    }
+   }
+  },
+  "RV-noNot": {
+   "can_act": 347,
+   "ranking_changed_where_can_act": 338,
+   "top1_changed_where_can_act": 31,
+   "ranking_changed_all": 338,
+   "top1_changed_all": 31,
+   "top1_changed_by_stratum": {
+    "a_X_routed_Y_routed": {
+     "n": 98,
+     "top1_changed": 16
+    },
+    "b_X_not_routed_Y_routed": {
+     "n": 249,
+     "top1_changed": 15
+    },
+    "c_Y_not_routed": {
+     "n": 653,
+     "top1_changed": 0
+    }
+   }
+  },
+  "RV-flatDecay": {
+   "can_act": 566,
+   "ranking_changed_where_can_act": 332,
+   "top1_changed_where_can_act": 110,
+   "ranking_changed_all": 616,
+   "top1_changed_all": 211
+  },
+  "RV-noTick": {
+   "can_act": 523,
+   "ranking_changed_where_can_act": 65,
+   "top1_changed_where_can_act": 2,
+   "ranking_changed_all": 65,
+   "top1_changed_all": 2
+  },
+  "RV+X": {
+   "can_act": 1000,
+   "ranking_changed_where_can_act": 103,
+   "top1_changed_where_can_act": 47,
+   "ranking_changed_all": 103,
+   "top1_changed_all": 47
+  },
+  "RV+E": {
+   "can_act": 1000,
+   "ranking_changed_where_can_act": 435,
+   "top1_changed_where_can_act": 61,
+   "ranking_changed_all": 435,
+   "top1_changed_all": 61
+  },
+  "RV_vs_N0": {
+   "top1_changed_all": 165
+  }
+ }
+}
