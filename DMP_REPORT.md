@@ -14,6 +14,8 @@ operationalised them). At 2,819 floats per document it reaches 0.961 / 0.967 / 0
 
 **Update (2026-12-09, later): section 8** tests Steven's hub-and-spoke vETM (root E0, parallel spokes, .CLM) against the pre-registration in `docs/vETM-preregistration.md`. It removes the failure of the chained design. It also reaches 1.000 on both datasets with exact structure, which says little about DMP. See section 8 before quoting any number from it.
 
+**Update (2026-12-10): section 15** runs the decisive test O1 on the published synonym set (`orionweller/LIMIT-small-synonyms`). Exact arms collapse (BM25 0.992 -> 0.108 R@2); E0 + resolver keeps 0.303 but is identical to clause matching on every single-attribute question; the loss is the resolver (0.999 with the right label). Only "X but not Y" questions show a small gain for the stored sets.
+
 ## 1. What the paper says (checked against arXiv 2508.21038, HTML v2)
 
 Weller, Boratko, Naim, Lee, "On the Theoretical Limitations of Embedding-Based Retrieval". With one embedding vector of
@@ -249,7 +251,7 @@ Sanity checks against the paper (Table 4 and Table 5 of arXiv 2508.21038 v2):
 
 ## 6. Open steps
 
-* **O1** Run the LIMIT-small synonym variant (paper section 5.3). This needs its data, which is not in this repository and
+* **O1** (done 2026-12-10, section 15: the data is public as `orionweller/LIMIT-small-synonyms`) Run the LIMIT-small synonym variant (paper section 5.3). This needs its data, which is not in this repository and
   was not found on the authors' Hugging Face page in a quick search. It is the decisive test for the vBox identity check
   and for the clause layer.
 * **O2** Re-run BM25, ColBERT and the clause layer inside MTEB's pinned `w_limit` harness, to explain the BM25 gap and
@@ -847,3 +849,82 @@ MiniLM encoding and the Dense search are as in Dense and excluded. Two stores (K
   (-0.005), wrong on ArguAna (+0.010). "A gain above +0.02 on both sets would surprise me": FiQA yes, ArguAna no. Dense numbers match public MiniLM-L6 values (FiQA 0.369, ArguAna 0.50).
 * Limits: two test sets, one model; ArguAna's rule was not tuned on ArguAna (a transfer); the grid was searched on three small dev sets; SciFact train and
   NFCorpus dev were used before for other purposes in this project. Caches of this run (`cache/run8/`, about 0.4 GB) are rebuildable and not committed.
+
+## 15. Run 9: meaning under the LIMIT structure (LIMIT-small-synonyms), E0 + resolver
+
+Pre-registration: `docs/run9-preregistration.md` (commit `f360594`, amendment 1 `f09cdab`: full data hashes; both before any measurement). Runner
+`code/run9_synonyms.py` (commit `70b7cef`; selftest on a synthetic 4-document corpus only). Results `results/run9-synonyms.json`, log `logs/run9-synonyms.log`.
+Council round 4 (Moin, Claude Opus 5.5, Gemini 4 Neon) shaped the plan: `docs/council/2026-12-10-round4-limit.md`.
+
+### 15.1 Plain summary
+Open step O1 was the paper's synonym version of LIMIT-small, which we thought was not published. It is: Hugging Face
+`orionweller/LIMIT-small-synonyms` (revision `40a016fc`, cc-by-4.0): the same 46 people and the same 1,000 questions, but every liked thing
+in the documents is renamed ("Quokkas" becomes "Short-tailed wallabies"). As expected, exact matching collapses: BM25 falls from 0.992 to 0.108
+(R@2), the exact E0 lookup A1 from 1.000 to 0.045. The DMP design (find the stored label nearest to the question, then return the documents that
+verifiably hold that label) keeps 0.303, well above BM25 and above a single sentence vector (0.086). **But it is exactly clause matching**: the
+plain "best matching item per document" method gives the same ranking for every one of the 1,000 questions. The stored label sets are perfect
+(0.999 when the right label is given), so the whole loss is the encoder that has to know that "Chaturanga" is chess: it picks the right label for
+27 % of the questions. The one place the store helps is a question with "but not": the exact set difference beats the soft score difference by
+0.036 (interval excludes 0; replicated with a second encoder). This run tests meaning under LIMIT's structure; at 46 documents it says nothing
+about the single-vector capacity bound.
+
+### 15.2 Results (test, every set run once; Recall@2 on S, O, T; Recall@1 on C, one relevant document each)
+| Arm | S synonyms | O original | T reworded | C-and (R@1) | C-not (R@1) |
+|---|---|---|---|---|---|
+| BM25 | 0.108 | 0.992 | 0.091 | 0.096 | 0.030 |
+| Dense MiniLM (one vector each) | 0.086 | 0.162 | 0.088 | 0.048 | 0.028 |
+| Dense bge-small | 0.069 | 0.096 | 0.068 | 0.036 | 0.034 |
+| MaxSim MiniLM (clause matching; parsed sum / difference on C) | 0.303 | 0.999 | 0.305 | 0.302 | 0.168 |
+| MaxSim bge | 0.298 | 0.998 | 0.277 | 0.284 | 0.156 |
+| B5 MiniLM (BM25 + the resolver's label) | 0.301 | 0.991 | 0.283 | 0.198 | 0.102 |
+| A1 exact E0 lookup | 0.045 | 1.000 | - | - | - |
+| **D2 MiniLM (E0 + resolver)** | **0.303** | **0.999** | **0.305** | **0.302** | **0.204** |
+| D2 bge | 0.298 | 0.998 | 0.277 | 0.284 | 0.198 |
+| D2 oracle (perfect resolver; diagnostic) | 0.999 | 1.000 | 0.999 | 1.000 | 1.000 |
+| D2 shuffled (label sets permuted; sanity) | 0.050 | 0.070 | 0.050 | 0.280 | 0.014 |
+| MaxSim / D2 MiniLM, generic clauses (template-free) | 0.295 / 0.295 | 0.993 / 0.993 | 0.298 / 0.298 | 0.286 / 0.286 | 0.164 / 0.194 |
+
+Diagnostics (use qrels, no bar): resolver top-1 accuracy MiniLM S 27.3 %, T 27.2 %, O 99.9 % (bge 26.5 / 24.3 / 99.7 %); on C the exact set of the two
+resolved labels equals the relevant document for 8.2 % (and) and 8.6 % (not). D2 and MaxSim differ in the top 2 for 0 of 1,000 queries on S, O and T, 0 of 500 on C-and, 277 of 500 on C-not.
+The grammar read every synonym document (0 OPEN spans); the oracle could not resolve 1 query (attribute missing from the alignment map). Sets C
+are built from the original qrels with seed 9 (pair hashes `81e8dd97c245...` and `3ed793d0c8dd...` in the JSON). Run time about 2 min 15 s in total (shared box).
+
+| Bar (pre-registered; MiniLM; "beats" = higher and paired 95 % interval excludes 0) | Result | D2 minus the best other arm |
+|---|---|---|
+| M1 meaning survives synonyms: S, D2 > max(BM25, Dense) | **PASS** | +0.196 [0.168, 0.223] vs BM25 |
+| M2 E0 adds: S, D2 > max(MaxSim, B5) | **FAIL** | 0.000 [0, 0] vs MaxSim (identical); vs B5 +0.002 [-0.003, 0.007] |
+| M3 composition, C-and: D2 > max(MaxSim, B5, Dense, BM25) | **FAIL** | 0.000 [0, 0] vs MaxSim (identical) |
+| M3 composition, C-not | **PASS** | +0.036 [0.014, 0.058] vs MaxSim (bge: +0.042 [0.022, 0.064]) |
+| M4 query rewording, T: D2 > max(BM25, Dense) | **PASS** | +0.214 [0.188, 0.241] vs BM25 |
+| Sanity: A1 <= 0.05 on S and >= 0.99 on O | **PASS** | 0.045 / 1.000 |
+| Sanity: D2-shuffled at least 0.5 below D2 on S | **FAIL as written** | 0.253 below (83 % of D2's score). The threshold assumed D2 >= 0.55; D2 itself is 0.303 |
+
+### 15.3 What this means (interpretation [I])
+* **Synonyms break every exact arm, as the paper says.** BM25 loses 89.2 % of its R@2 (0.992 -> 0.108), in line with the paper's "drops more than 89%"
+  (we did not check which metric the paper used for that figure). A1 and the vBox identity idea go with it. Section 5's warning holds: their 1.000 was LIMIT's construction.
+* **The single-vector limit is visible even at 46 documents with the same encoder**: on the original set Dense MiniLM gets 0.162 and clause matching 0.999.
+  The escape comes from one vector per item, not from E0.
+* **On single-attribute questions E0 + resolver is clause MaxSim.** This was stated in advance as an identity (Neon) and holds for all 1,000 queries:
+  the documents holding the nearest label are exactly the documents whose best item has the highest score. B5 (the same label fed to BM25) also ties on S.
+  Failure rule from the pre-registration: "on single-attribute queries E0 reduces to clause MaxSim / to its resolver". It does.
+* **The bottleneck is the resolver, not the store.** With the right label the store gives 0.999; MiniLM and bge both find the right label for about a quarter
+  of the questions. A second encoder of the same size does not help (0.298).
+* **Negation is the one place the hard set helps** (C-not, our construction): exact set difference beats the score difference m(X) - m(Y) by 0.036 (MiniLM) and
+  0.042 (bge). Conjunction does not (identical, like the single case). Caveat: m(X) - m(Y) is the simplest soft baseline; a tuned soft rule might close
+  the gap, and that was not tried.
+* **The shuffled sanity bar failed as written**, but for a reason in the bar, not in the store: shuffling drops D2 from 0.303 to 0.050 (near random 0.04);
+  the 0.5 margin was set on a predicted D2 of 0.5-0.8. On C-and shuffling hardly matters (0.280 vs 0.302) because a shuffled intersection is almost always
+  empty, so D2 falls back to MaxSim.
+* Predictions: right: BM25 and A1 near 0, Dense below 0.3, M1 pass, M2 fail by the identity, C-and tie, D2-oracle near 1. Wrong: D2 0.5-0.8 (0.303),
+  "bge higher" (not), "M4 smaller margin than S" (slightly larger). C-not was 50/50 and passed.
+* **Not tested here**: the capacity bound together with meaning (needs a synonym map for all 1,848 attributes of full LIMIT; the published map covers 57.2 %
+  of the item slots), a stronger resolver (larger encoder, cross-encoder, or a frozen LLM label linker), natural (not template) paraphrases, a tuned soft
+  negation baseline.
+
+### 15.4 Open steps
+* **O9.1** Pre-register a stronger resolver on S (one larger open encoder and one cross-encoder over (question, label) pairs), keeping D2-oracle as the ceiling.
+  This is where the 0.70 gap sits.
+* **O9.2** A full-coverage synonym map for full LIMIT (frozen before any measurement, source named) to test capacity and meaning at 50,000 documents.
+* **O9.3** A stronger soft negation baseline before claiming the C-not gain for the store.
+* Reproduce: download the four files of `orionweller/LIMIT-small-synonyms` at revision `40a016fc90bda0006e608aee5ddd37bab0907d0a` into
+  `cache/limit-small-synonyms/`, then `python code/run9_synonyms.py selftest && python code/run9_synonyms.py test` (CPU environment of section 7).
