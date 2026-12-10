@@ -76,3 +76,18 @@ Row 45 said: "a vII is one stored identity vector per item (clause) of a documen
 * It does not claim that the route reading is implemented, or that it would beat any arm.
 * It does not decide any open parameter.
 * It does not change any earlier run result. Row 45 of DMP_REPORT is a pointer update only.
+
+## 8. Addendum v1.1 (2026-12-10): P6 decided by Steven
+Date 2026-12-10 (Europe/Berlin). This addendum records one author decision; everything above is unchanged.
+
+Moin asked (2026-12-10): "by 'direct link' for 'not', do you mean that 'not' should hook straight onto the label it excludes, as its own step in the chain?"
+Steven's answer, verbatim **[S]**:
+
+> "Yes! We try to map every meaning, not is an important part of that."
+
+Earlier the same day Steven had remarked that "the not direct link, and in general the organization, seems to still be lacking, since the recall does not seem particularly great..." (verbatim **[S]**).
+
+**P6 is therefore decided: "not" is a direct link.** It hooks straight onto the label it excludes, as its own step in the chain. Of the three options listed in section 5
+(phase shift of π, a separate label with a "not" tag, a set difference outside the rotation), Moin reads it **[I]** as closest to the second: a step *inside* the chain,
+tagged "not", whose target is the excluded label; it is neither a phase half-turn nor a set difference outside the rotation. How that step is turned into numbers in run 11 (its modulus, how it lowers a document's score) is Moin's choice, documented in
+`docs/run11-preregistration.md`, not Steven's. **P1–P5 and P7–P9 stay undecided by Steven**; run 11 fixes working values for P1–P5 and P9 on the tuning split only, labelled as Moin's.
