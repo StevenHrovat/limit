@@ -91,3 +91,20 @@ Earlier the same day Steven had remarked that "the not direct link, and in gener
 (phase shift of π, a separate label with a "not" tag, a set difference outside the rotation), Moin reads it **[I]** as closest to the second: a step *inside* the chain,
 tagged "not", whose target is the excluded label; it is neither a phase half-turn nor a set difference outside the rotation. How that step is turned into numbers in run 11 (its modulus, how it lowers a document's score) is Moin's choice, documented in
 `docs/run11-preregistration.md`, not Steven's. **P1–P5 and P7–P9 stay undecided by Steven**; run 11 fixes working values for P1–P5 and P9 on the tuning split only, labelled as Moin's.
+
+## 9. Addendum v1.2 (2026-12-10, 16:04): Steven's answers on the "why", the phase and the testbed
+Date 2026-12-10 (Europe/Berlin). Everything above is unchanged. Questions came from the council round 10 rethink (`docs/dmp-rethink-2026-12-10.md`). Steven's answers, verbatim **[S]**:
+
+* Q1 (does "not" also flip the phase?): "Two parts should always be linked through a why, so the count has meaning so sky and blue through i.e. color"
+* Q3 (can the phase depend on the step type?): "The phase should be yes/no to a relational why imo"
+* Q4 (testbed): "Both in parallel" (LIMIT and Adhara; the Adhara MCP is built separately).
+
+Q2 (may the public one-to-one property of the renaming be used?) was not put to Steven; Moin decided: **only as a separate, flagged arm** (not Steven's decision).
+
+**Moin's reading of these words [I], to be confirmed by Steven:**
+* Every link is a triple (label A, why-relation R, label B), e.g. (sky, color, blue).
+* The phase is binary per link: 0 = yes, the relation holds; π (a half-turn) = no, the relation explicitly does not hold. So "not" is a direct link through its why, answered no (phase π).
+* The phase is **not** a function of the step type (the ±α step-type phase from the rethink is dropped).
+* The modulus still decays per hop (transport and decay together); the count only has meaning through the why.
+* On LIMIT the why is in the data ("likes" in "Who likes X?"); OEWN relations name their why (hypernym = "is a kind of", synonym = "is the same as").
+* P6 (v1.1) and this reading together: "X but not Y" = the link (person, likes, X) answered yes and the direct link (person, likes, Y) answered no.
