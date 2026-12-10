@@ -1,0 +1,384 @@
+{
+ "head": "040b810b14fe434537c3dde2d1e73658ddf9122e",
+ "attempts": [
+  {
+   "key": "qwen2.5-1.5b",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "token_ids": {
+    "Yes": 9454,
+    "No": 2753
+   },
+   "prefix_tokens": 411,
+   "load_seconds": 7.864342212677002,
+   "seconds_per_call": 0.4138071636358897,
+   "correct": 19,
+   "n": 24,
+   "wilson95": [
+    0.5952954657887157,
+    0.9075517470563429
+   ],
+   "pass": false,
+   "items": [
+    {
+     "A": "Bicycles",
+     "B": "Bikes",
+     "answer": "Yes",
+     "p_yes": 0.9727641344070435,
+     "correct": true
+    },
+    {
+     "A": "Puppies",
+     "B": "Young dogs",
+     "answer": "Yes",
+     "p_yes": 0.9993792772293091,
+     "correct": true
+    },
+    {
+     "A": "Hot-air ballooning",
+     "B": "Ballooning in a hot-air balloon",
+     "answer": "Yes",
+     "p_yes": 0.7582194805145264,
+     "correct": true
+    },
+    {
+     "A": "Scallions",
+     "B": "Spring onions",
+     "answer": "Yes",
+     "p_yes": 0.9752228856086731,
+     "correct": true
+    },
+    {
+     "A": "Lobsters",
+     "B": "Homarus",
+     "answer": "Yes",
+     "p_yes": 0.9600335359573364,
+     "correct": true
+    },
+    {
+     "A": "Trousers",
+     "B": "Pants",
+     "answer": "Yes",
+     "p_yes": 0.9991716146469116,
+     "correct": true
+    },
+    {
+     "A": "Ice hockey",
+     "B": "Hockey on ice",
+     "answer": "Yes",
+     "p_yes": 0.9892287254333496,
+     "correct": true
+    },
+    {
+     "A": "Humpback whales",
+     "B": "Megaptera novaeangliae",
+     "answer": "Yes",
+     "p_yes": 0.9939690828323364,
+     "correct": true
+    },
+    {
+     "A": "Waffle irons",
+     "B": "Waffle makers",
+     "answer": "Yes",
+     "p_yes": 0.9616552591323853,
+     "correct": true
+    },
+    {
+     "A": "Sailing",
+     "B": "Yachting",
+     "answer": "Yes",
+     "p_yes": 0.32614609599113464,
+     "correct": false
+    },
+    {
+     "A": "Laptops",
+     "B": "Notebook computers",
+     "answer": "Yes",
+     "p_yes": 0.9936422109603882,
+     "correct": true
+    },
+    {
+     "A": "Dinghy sailing",
+     "B": "Sailing small boats",
+     "answer": "Yes",
+     "p_yes": 0.9855999946594238,
+     "correct": true
+    },
+    {
+     "A": "Ski jumping",
+     "B": "Bobsledding",
+     "answer": "No",
+     "p_yes": 0.006359510589390993,
+     "correct": true
+    },
+    {
+     "A": "Pianos",
+     "B": "Keyboard instruments",
+     "answer": "No",
+     "p_yes": 0.9352642893791199,
+     "correct": false
+    },
+    {
+     "A": "Wolves",
+     "B": "Foxes",
+     "answer": "No",
+     "p_yes": 0.018702536821365356,
+     "correct": true
+    },
+    {
+     "A": "Oranges",
+     "B": "Citrus fruits",
+     "answer": "No",
+     "p_yes": 0.832096517086029,
+     "correct": false
+    },
+    {
+     "A": "Tennis",
+     "B": "Racquet sports",
+     "answer": "No",
+     "p_yes": 0.5677797794342041,
+     "correct": false
+    },
+    {
+     "A": "Brooks",
+     "B": "Reservoirs",
+     "answer": "No",
+     "p_yes": 0.01345033198595047,
+     "correct": true
+    },
+    {
+     "A": "Butter",
+     "B": "Margarine",
+     "answer": "No",
+     "p_yes": 0.15023957192897797,
+     "correct": true
+    },
+    {
+     "A": "Cathedrals",
+     "B": "Churches",
+     "answer": "No",
+     "p_yes": 0.87763911485672,
+     "correct": false
+    },
+    {
+     "A": "Hollyhocks",
+     "B": "Delphiniums",
+     "answer": "No",
+     "p_yes": 0.03391939029097557,
+     "correct": true
+    },
+    {
+     "A": "Trains",
+     "B": "Buses",
+     "answer": "No",
+     "p_yes": 0.014249398373067379,
+     "correct": true
+    },
+    {
+     "A": "Pinochle",
+     "B": "Whist",
+     "answer": "No",
+     "p_yes": 0.05062152072787285,
+     "correct": true
+    },
+    {
+     "A": "Beer",
+     "B": "Wine",
+     "answer": "No",
+     "p_yes": 0.009780790656805038,
+     "correct": true
+    }
+   ]
+  },
+  {
+   "key": "smollm2-1.7b",
+   "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "revision": "31b70e2e869a7173562077fd711b654946d38674",
+   "token_ids": {
+    "Yes": 10539,
+    "No": 5230
+   },
+   "prefix_tokens": 421,
+   "load_seconds": 14.702694416046143,
+   "seconds_per_call": 0.5233601133028666,
+   "correct": 7,
+   "n": 24,
+   "wilson95": [
+    0.14914648116318616,
+    0.4916769382332006
+   ],
+   "pass": false,
+   "items": [
+    {
+     "A": "Bicycles",
+     "B": "Bikes",
+     "answer": "Yes",
+     "p_yes": 0.5699863433837891,
+     "correct": false
+    },
+    {
+     "A": "Puppies",
+     "B": "Young dogs",
+     "answer": "Yes",
+     "p_yes": 0.6240196824073792,
+     "correct": false
+    },
+    {
+     "A": "Hot-air ballooning",
+     "B": "Ballooning in a hot-air balloon",
+     "answer": "Yes",
+     "p_yes": 0.5886988639831543,
+     "correct": false
+    },
+    {
+     "A": "Scallions",
+     "B": "Spring onions",
+     "answer": "Yes",
+     "p_yes": 0.6382880806922913,
+     "correct": false
+    },
+    {
+     "A": "Lobsters",
+     "B": "Homarus",
+     "answer": "Yes",
+     "p_yes": 0.4932937026023865,
+     "correct": false
+    },
+    {
+     "A": "Trousers",
+     "B": "Pants",
+     "answer": "Yes",
+     "p_yes": 0.3676932752132416,
+     "correct": false
+    },
+    {
+     "A": "Ice hockey",
+     "B": "Hockey on ice",
+     "answer": "Yes",
+     "p_yes": 0.5006051063537598,
+     "correct": false
+    },
+    {
+     "A": "Humpback whales",
+     "B": "Megaptera novaeangliae",
+     "answer": "Yes",
+     "p_yes": 0.7519029974937439,
+     "correct": true
+    },
+    {
+     "A": "Waffle irons",
+     "B": "Waffle makers",
+     "answer": "Yes",
+     "p_yes": 0.4455983340740204,
+     "correct": false
+    },
+    {
+     "A": "Sailing",
+     "B": "Yachting",
+     "answer": "Yes",
+     "p_yes": 0.3265570402145386,
+     "correct": false
+    },
+    {
+     "A": "Laptops",
+     "B": "Notebook computers",
+     "answer": "Yes",
+     "p_yes": 0.44312262535095215,
+     "correct": false
+    },
+    {
+     "A": "Dinghy sailing",
+     "B": "Sailing small boats",
+     "answer": "Yes",
+     "p_yes": 0.4815800189971924,
+     "correct": false
+    },
+    {
+     "A": "Ski jumping",
+     "B": "Bobsledding",
+     "answer": "No",
+     "p_yes": 0.154114231467247,
+     "correct": true
+    },
+    {
+     "A": "Pianos",
+     "B": "Keyboard instruments",
+     "answer": "No",
+     "p_yes": 0.32288989424705505,
+     "correct": false
+    },
+    {
+     "A": "Wolves",
+     "B": "Foxes",
+     "answer": "No",
+     "p_yes": 0.4272118806838989,
+     "correct": false
+    },
+    {
+     "A": "Oranges",
+     "B": "Citrus fruits",
+     "answer": "No",
+     "p_yes": 0.5364181995391846,
+     "correct": false
+    },
+    {
+     "A": "Tennis",
+     "B": "Racquet sports",
+     "answer": "No",
+     "p_yes": 0.26583653688430786,
+     "correct": false
+    },
+    {
+     "A": "Brooks",
+     "B": "Reservoirs",
+     "answer": "No",
+     "p_yes": 0.20722411572933197,
+     "correct": true
+    },
+    {
+     "A": "Butter",
+     "B": "Margarine",
+     "answer": "No",
+     "p_yes": 0.24502961337566376,
+     "correct": true
+    },
+    {
+     "A": "Cathedrals",
+     "B": "Churches",
+     "answer": "No",
+     "p_yes": 0.2847861349582672,
+     "correct": false
+    },
+    {
+     "A": "Hollyhocks",
+     "B": "Delphiniums",
+     "answer": "No",
+     "p_yes": 0.3753173351287842,
+     "correct": false
+    },
+    {
+     "A": "Trains",
+     "B": "Buses",
+     "answer": "No",
+     "p_yes": 0.21286730468273163,
+     "correct": true
+    },
+    {
+     "A": "Pinochle",
+     "B": "Whist",
+     "answer": "No",
+     "p_yes": 0.07925624400377274,
+     "correct": true
+    },
+    {
+     "A": "Beer",
+     "B": "Wine",
+     "answer": "No",
+     "p_yes": 0.20334577560424805,
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "chosen": null
+}
