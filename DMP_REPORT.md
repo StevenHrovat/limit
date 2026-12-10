@@ -1001,3 +1001,71 @@ The judge code itself was checked before the self-check against a full uncached 
 * **R2** Replace the judge by a stronger one. Qwen2.5-7B-Instruct (Apache-2.0) needs about 15 GB in bf16, which does not fit this box's 15 GB RAM; a quantised run needs a new dependency and a new self-check. Not attempted.
 * **R3** Drop the judge and test OEWN neighbourhoods with abstain only (N0 in the pre-registration) against SN and XE-abs; the self-check shows the hard cases (near-misses) are where a small judge fails.
 * **R4** Leave LIMIT as it is. The answer from this step is "no usable cheap judge yet", which is itself informative; the "let it cook" pace stands.
+
+### 16.6 Judge-free arms of run 10 (frozen stop rule 2, after the Z1 judge failure), run once
+Note committed before this scoring: `6a74453` (above). Runner: the committed `code/run10_arms.py` (unchanged), driven through a runtime shim `code/run10_judgefree_shim.py`
+that only supplies "no judge exists" (a default-0 judge cache; a missing judge-cache file) and lets the code continue past the phase-A stop **only** when the failing entries are Z1 and the judge arm J0.
+Results: `results/run10-results.json`, `results/run10-perquery.json.gz`; post-hoc comparisons `results/run10-judgefree-comparisons.json` (script `code/run10_judgefree_compare.py`).
+The judge arms JN, JN-f, J0 stay **"not run"**. The runner computed them from the default-0 cache, so their numbers in the results file are artefacts and are not reported. No paper claim.
+
+**Sanity bars (phase A, checked before any arm result was read)**
+| Bar | Value | Result |
+|---|---|---|
+| Z1 judge self-check | 19/24 and 7/24 (bar 20) | failed earlier (judge arms not run) |
+| Z2 oracle R@1 on S eval | 1.000 (bar ≥ 0.99) | pass |
+| Z3 exact-string resolver R@1 on O | 1.000 (bar ≥ 0.99) | pass |
+| Z3 resolver X-part accuracy on O: N0 / XE / XE-abs | 1.000 / 1.000 / 1.000 (bar ≥ 0.95) | pass |
+| Z4a shuffled, random fallback, 20 permutations | mean 0.0216, max 0.033 (bar ≤ 0.06) | pass |
+| Z4b SN − SHUF (reported, not a defect trigger) | +0.196, 95 % [0.169, 0.223] | pass |
+
+**SN tuning (tune.jsonl only, S corpus):** the frozen setting is linear, λ = 0.25 (tune R@1 0.223; untuned λ = 1: 0.200). The gate family never beat 0.163.
+
+**R@1 on the eval set, synonym corpus S (1,000 queries; U = 276, L = 724)**
+| Arm | all | U | L |
+|---|---|---|---|
+| SN (tuned, λ = 0.25) | 0.226 | 0.156 | 0.253 |
+| SN-untuned (λ = 1) | 0.186 | 0.123 | 0.210 |
+| N0 (OEWN core hits only, else abstain) | 0.262 | 0.145 | 0.307 |
+| XE (cross-encoder, forced) | 0.168 | 0.130 | 0.182 |
+| XE-abs (cross-encoder, abstain < 0.75) | 0.225 | 0.156 | 0.251 |
+| ORACLE (published alignment) | 1.000 | 1.000 | 1.000 |
+| SHUF (permuted store, SN fallback) | 0.030 | 0.036 | 0.028 |
+
+On the original corpus O (control, no renaming), all of SN, N0, XE, XE-abs and ORACLE are at R@1 0.999–1.000 (SHUF 0.048): the pipeline is not the limit.
+
+**Comparisons of R@1 on S (paired bootstrap, 10,000 resamples, seed 10; 95 % intervals; cluster bootstrap by relevant document in brackets).** None of these is a pre-registered primary comparison:
+the primaries P1, P2a, P2b, P3 all involve a judge arm. They are therefore **post hoc**, reported with the pre-registration's 95 % bootstrap and its "beats / tie / not shown" rule.
+| Comparison | all (n = 1000) | U (n = 276) |
+|---|---|---|
+| N0 − SN | +0.036 [+0.020, +0.052], beats (cluster [+0.020, +0.051]) | −0.011 [−0.025, +0.000], tie |
+| XE-abs − SN | −0.001 [−0.005, +0.002], tie | 0.000 [0.000, 0.000], tie |
+| XE − SN | −0.058 [−0.084, −0.032], SN higher | −0.025 [−0.069, +0.014], not shown |
+| N0 − XE-abs | +0.037 [+0.021, +0.053], beats | −0.011 [−0.025, +0.000], tie |
+| XE-abs − XE | +0.057 [+0.031, +0.083], beats | +0.025 [−0.014, +0.069], not shown |
+| ORACLE − SN (context, pre-registered as a context comparison) | +0.774 [+0.748, +0.800], beats | +0.844 [+0.801, +0.888], beats |
+| SN − SHUF (Z4b) | +0.196 [+0.169, +0.223], beats | +0.120 [+0.072, +0.167], beats |
+| SN − SN-untuned | +0.040 [+0.025, +0.055], beats | +0.033 [+0.011, +0.058], beats |
+
+Judge comparisons **P1 (JN vs SN), P2a and P2b (judge vs cross-encoder), P3 (JN vs J0): not run** (Z1 failed).
+
+**Abstain rates (resolver on the distinct X attributes of eval, S corpus; XE never abstains)**
+| Arm | X part, all (n = 633) | X part, U (n = 222) | X part, L (n = 505) | Y part (n = 653) |
+|---|---|---|---|---|
+| N0 | 0.807 | 0.950 | 0.764 | 0.816 |
+| XE-abs | 0.943 | 0.977 | 0.933 | 0.936 |
+| XE | 0 | 0 | 0 | 0 |
+Resolver accuracy over all (X part): N0 0.122, XE 0.209, XE-abs 0.019. Among resolved: N0 0.631, XE-abs 0.333 (XE 0.209). On U, N0 and XE-abs have resolver accuracy 0.000 for the X part.
+(The single-attribute secondary set, seen data, is in `results/run10-results.json` under `secondary_single_S_seen`; not summarised here.)
+
+**Reading [I]**
+* On all 1,000 queries, the OEWN core-hit arm N0 beats the tuned soft-negation baseline SN by 0.036, but on U it is a tie (slightly lower). The gain sits in L, the stratum OEWN links: the leakage caveat applies.
+* **U-stratum caveat:** of the 276 eval queries in U only 10 have all four phrases found in OEWN (266 have a phrase OEWN lacks). On U an OEWN neighbourhood is almost silent by construction (N0 abstains on 95 % of the U X-parts), so U mostly measures the fallback order (SN), and the experiment cannot separate OEWN knowledge from knowledge shared with Gemini.
+* Abstaining helps the cross-encoder: XE-abs beats the forced XE on all queries (+0.057) and ties SN; the forced XE is below SN. The abstain rate of XE-abs is very high (0.94): it rarely resolves, and when it does not, the ranking is SN's.
+* The store with a perfect resolver (ORACLE) reaches 1.000, far above every arm: the loss is the resolver, as in run 9. Z4b passes: the shuffled store is clearly worse than SN, so the store does work when the labels are right.
+* Tuning SN on the tuning set helped (λ = 0.25 vs 1: +0.040).
+
+**Deviations and disclosures**
+1. The committed runner stops in phase A if Z1 failed. A runtime shim (not a change to `code/run10_arms.py`) let it continue because the failing entries were Z1 and Z3:J0, both judge-only. No judge-free bar failed.
+2. The runner was executed three times: the first two crashed before writing any result (missing judge cache file, then a missing-file hash); the third ran once to completion. The cross-encoder was also loaded once by the second crash. No arm was scored twice.
+3. The comparisons above are post hoc (see above); no primary judge comparison was computed as a result.
+4. No council was consulted in this step.
