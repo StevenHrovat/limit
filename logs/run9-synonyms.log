@@ -1,0 +1,26 @@
+07:48:59 set S 1000 queries
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+BertModel LOAD REPORT from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+BertModel LOAD REPORT from: BAAI/bge-small-en-v1.5
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+07:49:27 S {"BM25": 0.1075, "Dense-MiniLM": 0.0855, "MaxSim-MiniLM": 0.303, "D2-MiniLM": 0.303, "B5-MiniLM": 0.301, "D2-shuffled": 0.05, "D2-oracle": 0.999, "A1": 0.045, "MaxSim-MiniLM-generic": 0.2945, "D2-MiniLM-generic": 0.2945, "Dense-bge": 0.0685, "MaxSim-bge": 0.298, "D2-bge": 0.298, "B5-bge": 0.2955}
+07:49:27 set O 1000 queries
+07:49:58 O {"BM25": 0.9915, "Dense-MiniLM": 0.162, "MaxSim-MiniLM": 0.999, "D2-MiniLM": 0.999, "B5-MiniLM": 0.991, "D2-shuffled": 0.0695, "D2-oracle": 1.0, "A1": 1.0, "MaxSim-MiniLM-generic": 0.9925, "D2-MiniLM-generic": 0.9925, "Dense-bge": 0.0955, "MaxSim-bge": 0.9975, "D2-bge": 0.9975, "B5-bge": 0.9905}
+07:49:58 set T 1000 queries
+07:50:20 T {"BM25": 0.091, "Dense-MiniLM": 0.088, "MaxSim-MiniLM": 0.305, "D2-MiniLM": 0.305, "B5-MiniLM": 0.283, "D2-shuffled": 0.0495, "D2-oracle": 0.999, "MaxSim-MiniLM-generic": 0.298, "D2-MiniLM-generic": 0.298, "Dense-bge": 0.0675, "MaxSim-bge": 0.277, "D2-bge": 0.277, "B5-bge": 0.2565}
+07:50:20 set C-and 500 queries
+07:50:42 C-and {"BM25": 0.158, "Dense-MiniLM": 0.108, "MaxSim-MiniLM": 0.432, "D2-MiniLM": 0.432, "B5-MiniLM": 0.33, "D2-shuffled": 0.424, "D2-oracle": 1.0, "MaxSim-MiniLM-generic": 0.426, "D2-MiniLM-generic": 0.426, "Dense-bge": 0.086, "MaxSim-bge": 0.45, "D2-bge": 0.45, "B5-bge": 0.332}
+07:50:42 set C-not 500 queries
+07:51:02 C-not {"BM25": 0.084, "Dense-MiniLM": 0.058, "MaxSim-MiniLM": 0.254, "D2-MiniLM": 0.296, "B5-MiniLM": 0.286, "D2-shuffled": 0.052, "D2-oracle": 1.0, "MaxSim-MiniLM-generic": 0.26, "D2-MiniLM-generic": 0.298, "Dense-bge": 0.062, "MaxSim-bge": 0.256, "D2-bge": 0.284, "B5-bge": 0.268}
+07:51:14 bars {"M1": {"vs": "BM25", "diff_ci": [0.1955, 0.1675, 0.223], "pass": true}, "M2": {"vs": "MaxSim-MiniLM", "diff_ci": [0.0, 0.0, 0.0], "pass": false}, "M3_and": {"vs": "MaxSim-MiniLM", "diff_ci": [0.0, 0.0, 0.0], "pass": false}, "M3_not": {"vs": "MaxSim-MiniLM", "diff_ci": [0.036, 0.014, 0.058], "pass": true}, "M4": {"vs": "BM25", "diff_ci": [0.214, 0.188, 0.2405], "pass": true}, "sanity_A1": {"S": 0.045, "O": 1.0, "pass": true}, "sanity_shuffled": {"D2": 0.303, "shuffled": 0.05, "pass": false}}
