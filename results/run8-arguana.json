@@ -1,0 +1,167 @@
+{
+ "python": "3.13.5",
+ "argv": [
+  "code/run8_answer_first.py",
+  "test",
+  "arguana",
+  "--threads",
+  "6"
+ ],
+ "config": {
+  "R8": {
+   "mix": "VHS",
+   "K": 16,
+   "lambda": 0.4,
+   "mean_gain": 0.0375494925516312
+  },
+  "A3": {
+   "mix": "V",
+   "K": 8,
+   "lambda": 0.2,
+   "mean_gain": 0.03502380872247801
+  },
+  "selected_on": [
+   "scifact:train",
+   "nfcorpus:dev",
+   "fiqa:dev"
+  ]
+ },
+ "split": "test",
+ "n_docs": 8674,
+ "n_queries": 1406,
+ "ingest": {
+  "docs": 8674,
+  "ingest_seconds_K8": 1.61063814163208,
+  "K8": {
+   "violations": 0,
+   "detail": {
+    "label_not_verified_by_e0": 0
+   },
+   "stated_labels": 1362761,
+   "sentences_incl_head": 75020,
+   "store_bytes_gz": 3856959,
+   "store_bytes_plain": 15364000,
+   "parse_check_seconds": 0.9446649551391602
+  },
+  "ingest_seconds_K16": 1.6342501640319824,
+  "K16": {
+   "violations": 0,
+   "detail": {
+    "label_not_verified_by_e0": 0
+   },
+   "stated_labels": 1432140,
+   "sentences_incl_head": 75020,
+   "store_bytes_gz": 4063664,
+   "store_bytes_plain": 16281134,
+   "parse_check_seconds": 0.9793815612792969
+  },
+  "e0_units": 924435,
+  "e0_sha256": "eee91d5912e8ccaec6c8f9dd5a7d46294c500585eb3fda055b86ab71146e2cd3",
+  "n_terms": 34322
+ },
+ "record_examples": [
+  ".\"meat\" , .\"vegetarian\" , .\"livestock\" , .\"animals\" , .\"eating\" , .\"eat\" , .\"sourced\" , .\"food\"! : .\"animals\" , .\"environment\" , .\"general\" , .\"health\" , .\"weight\" , .\"philosophy\" , .\"ethics\" , .\"you\" , .\"don\" , .\"t\" , .\"have\" , .\"to\" , .\"be\" , .\"vegetarian\" , .\"green\"! : .\"many\" , .\"special\" , .\"environments\" , .\"have\" , .\"been\" , .\"created\" , .\"by\" , .\"livestock\" , .\"farming\" , .\"for\" , .\"example\" , .\"chalk\" , .\"down\" , .\"land\" , .\"in\" , .\"england\" , .\"and\" , .\"mountain\" , .\"pastures\" , .\"countries\"! : .\"ending\" , .\"livestock\" , .\"farming\" , .\"would\" , .\"see\" , .\"these\" , .\"areas\" , .\"go\" , ",
+  ".\"meat\" , .\"water\" , .\"liters\" , .\"farming\" , .\"deforestation\" , .\"production\" , .\"rivers\" , .\"kilogram\"! : .\"animals\" , .\"environment\" , .\"general\" , .\"health\" , .\"weight\" , .\"philosophy\" , .\"ethics\" , .\"being\" , .\"vegetarian\" , .\"helps\" , .\"the\" , .\"becoming\" , .\"a\" , .\"is\" , .\"an\" , .\"environmentally\" , .\"friendly\" , .\"thing\" , .\"to\" , .\"do\"! : .\"modern\" , .\"farming\" , .\"is\" , .\"one\" , .\"of\" , .\"the\" , .\"main\" , .\"sources\" , .\"pollution\" , .\"in\" , .\"our\" , .\"rivers\"! : .\"beef\" , .\"farming\" , .\"is\" , .\"one\" , .\"of\" , .\"the\" , .\"main\" , .\"causes\" , .\"deforestation\" , .\"and\" , .\"as\" , .\"long\" "
+ ],
+ "question_violations": 0,
+ "Dense": {
+  "ndcg@10": 0.5040631158034715,
+  "recall@2": 0.39473684210526316,
+  "recall@10": 0.7901849217638691,
+  "recall@100": 0.9772403982930299,
+  "n": 1406
+ },
+ "BM25": {
+  "ndcg@10": 0.32746909082383907,
+  "recall@2": 0.23897581792318634,
+  "recall@10": 0.5540540540540541,
+  "recall@100": 0.8143669985775249,
+  "n": 1406
+ },
+ "A2_run7_side_arm": {
+  "ndcg@10": 0.35469077451633374,
+  "recall@2": 0.24395448079658605,
+  "recall@10": 0.6251778093883357,
+  "recall@100": 0.9772403982930299,
+  "n": 1406
+ },
+ "R8": {
+  "ndcg@10": 0.5192993432105043,
+  "recall@2": 0.4174964438122333,
+  "recall@10": 0.8058321479374111,
+  "recall@100": 0.9772403982930299,
+  "n": 1406
+ },
+ "A3_query_time_fusion": {
+  "ndcg@10": 0.509387158431512,
+  "recall@2": 0.4039829302987198,
+  "recall@10": 0.8001422475106685,
+  "recall@100": 0.9772403982930299,
+  "n": 1406
+ },
+ "ablation_V_only": {
+  "ndcg@10": 0.5106267090338941,
+  "recall@2": 0.39260312944523473,
+  "recall@10": 0.8086770981507824,
+  "recall@100": 0.9772403982930299,
+  "n": 1406
+ },
+ "ablation_H_only": {
+  "ndcg@10": 0.5210095279906656,
+  "recall@2": 0.4096728307254623,
+  "recall@10": 0.8029871977240398,
+  "recall@100": 0.9772403982930299,
+  "n": 1406
+ },
+ "ablation_S_only": {
+  "ndcg@10": 0.5164337387512332,
+  "recall@2": 0.406827880512091,
+  "recall@10": 0.8029871977240398,
+  "recall@100": 0.9772403982930299,
+  "n": 1406
+ },
+ "latency_ms_fusion_step": {
+  "median": 0.6830900092609227,
+  "p95": 0.8290779951494187,
+  "n": 1406,
+  "includes": "question tokens, posed labels, V/H/S for the 100 candidates from both stores (K=8 and K=16); MiniLM encoding and the Dense search excluded"
+ },
+ "boot_R8_minus": {
+  "Dense": {
+   "mean": 0.015236227407032756,
+   "ci95": [
+    0.010166575971535297,
+    0.02033611657311578
+   ]
+  },
+  "A2_run7_side_arm": {
+   "mean": 0.1646085686941706,
+   "ci95": [
+    0.1463893342373128,
+    0.18265876214883053
+   ]
+  },
+  "A3_query_time_fusion": {
+   "mean": 0.009912184778992271,
+   "ci95": [
+    0.006847879819752238,
+    0.01315680742129374
+   ]
+  },
+  "BM25": {
+   "mean": 0.1918302523866652,
+   "ci95": [
+    0.17352760639436693,
+    0.2100469968960389
+   ]
+  }
+ },
+ "recall100_equals_dense": true,
+ "bars": {
+  "R1_store_violations": 0,
+  "R_win_vs_Dense": true,
+  "R8_gt_A2": true,
+  "R8_gt_A3": true,
+  "R8_gt_BM25": true
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "python": "3.13.5",
+ "argv": [
+  "code/run8_answer_first.py",
+  "test",
+  "fiqa",
+  "--threads",
+  "6"
+ ],
+ "config": {
+  "R8": {
+   "mix": "VHS",
+   "K": 16,
+   "lambda": 0.4,
+   "mean_gain": 0.0375494925516312
+  },
+  "A3": {
+   "mix": "V",
+   "K": 8,
+   "lambda": 0.2,
+   "mean_gain": 0.03502380872247801
+  },
+  "selected_on": [
+   "scifact:train",
+   "nfcorpus:dev",
+   "fiqa:dev"
+  ]
+ },
+ "split": "test",
+ "n_docs": 57638,
+ "n_queries": 648,
+ "ingest": {
+  "docs": 57638,
+  "K8": {
+   "violations": 0,
+   "detail": {
+    "label_not_verified_by_e0": 0
+   },
+   "stated_labels": 7558452,
+   "sentences_incl_head": 475309,
+   "store_bytes_gz": 21720060,
+   "store_bytes_plain": 80592331,
+   "parse_check_seconds": 4.241713523864746
+  },
+  "K16": {
+   "violations": 0,
+   "detail": {
+    "label_not_verified_by_e0": 0
+   },
+   "stated_labels": 8017291,
+   "sentences_incl_head": 475309,
+   "store_bytes_gz": 23069672,
+   "store_bytes_plain": 86232193,
+   "parse_check_seconds": 4.938884735107422
+  },
+  "e0_units": 4845309,
+  "e0_sha256": "97290b33df6f2ea1b6aef95db6e2cc1fff4c37e71a3df94b2a325f901b39fd48",
+  "n_terms": 75349
+ },
+ "record_examples": [
+  ".\"training\" , .\"marketable\" , .\"complaining\" , .\"educational\" , .\"job\" , .\"getting\" , .\"students\" , .\"qualified\"! : .\"i\" , .\"m\" , .\"not\" , .\"saying\" , .\"don\" , .\"t\" , .\"like\" , .\"the\" , .\"idea\" , .\"of\" , .\"on\" , .\"job\" , .\"training\" , .\"too\" , .\"but\" , .\"you\" , .\"can\" , .\"expect\" , .\"company\" , .\"to\" , .\"do\" , .\"that\"! : .\"training\" , .\"workers\" , .\"is\" , .\"not\" , .\"their\" , .\"job\" , .\"they\" , .\"re\" , .\"building\" , .\"software\"! : .\"perhaps\" , .\"educational\" , .\"systems\" , .\"in\" , .\"the\" , .\"u\" , .\"s\"! : .\"or\" , .\"their\" , .\"students\" , .\"should\" , .\"worry\" , .\"a\" , .\"little\" , .\"about\" , .\"get",
+  ".\"ratings\" , .\"institutions\" , .\"dfa\" , .\"cdo\" , .\"scrutiny\" , .\"leg\" , .\"diligence\" , .\"preventing\"! : .\"so\" , .\"nothing\" , .\"preventing\" , .\"false\" , .\"ratings\" , .\"besides\" , .\"additional\" , .\"scrutiny\" , .\"from\" , .\"the\" , .\"market\" , .\"investors\" , .\"but\" , .\"there\" , .\"are\" , .\"some\" , .\"newer\" , .\"controls\" , .\"in\" , .\"place\" , .\"to\" , .\"prevent\" , .\"institutions\" , .\"using\" , .\"them\"! : .\"under\" , .\"the\" , .\"dfa\" , .\"banks\" , .\"can\" , .\"no\" , .\"longer\" , .\"solely\" , .\"rely\" , .\"on\" , .\"credit\" , .\"ratings\" , .\"as\" , .\"due\" , .\"diligence\" , .\"to\" , .\"buy\" , .\"a\" , .\"financial\" , .\"instr"
+ ],
+ "question_violations": 0,
+ "Dense": {
+  "ndcg@10": 0.3686713698407158,
+  "recall@2": 0.2597896016877498,
+  "recall@10": 0.44130556086574607,
+  "recall@100": 0.7060569574458463,
+  "n": 648
+ },
+ "BM25": {
+  "ndcg@10": 0.23090693773282991,
+  "recall@2": 0.15401659383140864,
+  "recall@10": 0.2902912288328955,
+  "recall@100": 0.49069664046515893,
+  "n": 648
+ },
+ "A2_run7_side_arm": {
+  "ndcg@10": 0.29724837040607865,
+  "recall@2": 0.20174948936523013,
+  "recall@10": 0.3821155524859229,
+  "recall@100": 0.7060569574458463,
+  "n": 648
+ },
+ "R8": {
+  "ndcg@10": 0.4108354641954841,
+  "recall@2": 0.29390311334755775,
+  "recall@10": 0.47271511067807365,
+  "recall@100": 0.7060569574458463,
+  "n": 648
+ },
+ "A3_query_time_fusion": {
+  "ndcg@10": 0.4161077339031267,
+  "recall@2": 0.2930218915172619,
+  "recall@10": 0.48202697936494227,
+  "recall@100": 0.7060569574458463,
+  "n": 648
+ },
+ "ablation_V_only": {
+  "ndcg@10": 0.4137930176361767,
+  "recall@2": 0.2913139501102464,
+  "recall@10": 0.4772602697371215,
+  "recall@100": 0.7060569574458463,
+  "n": 648
+ },
+ "ablation_H_only": {
+  "ndcg@10": 0.37511004185617103,
+  "recall@2": 0.2645453826009382,
+  "recall@10": 0.4456520417168566,
+  "recall@100": 0.7060569574458463,
+  "n": 648
+ },
+ "ablation_S_only": {
+  "ndcg@10": 0.39599087477187683,
+  "recall@2": 0.2720335305983454,
+  "recall@10": 0.4726619830786497,
+  "recall@100": 0.7060569574458463,
+  "n": 648
+ },
+ "latency_ms_fusion_step": {
+  "median": 0.6239250069484115,
+  "p95": 0.7072789885569364,
+  "n": 648,
+  "includes": "question tokens, posed labels, V/H/S for the 100 candidates from both stores (K=8 and K=16); MiniLM encoding and the Dense search excluded"
+ },
+ "boot_R8_minus": {
+  "Dense": {
+   "mean": 0.04216409435476832,
+   "ci95": [
+    0.029312946118728592,
+    0.0554354463440963
+   ]
+  },
+  "A2_run7_side_arm": {
+   "mean": 0.1135870937894055,
+   "ci95": [
+    0.09415630906487187,
+    0.13359235652434603
+   ]
+  },
+  "A3_query_time_fusion": {
+   "mean": -0.005272269707642619,
+   "ci95": [
+    -0.012877424049604144,
+    0.0022092124517134343
+   ]
+  },
+  "BM25": {
+   "mean": 0.1799285264626542,
+   "ci95": [
+    0.1574016644916498,
+    0.20307621744948473
+   ]
+  }
+ },
+ "recall100_equals_dense": true,
+ "bars": {
+  "R1_store_violations": 0,
+  "R_win_vs_Dense": true,
+  "R8_gt_A2": true,
+  "R8_gt_A3": false,
+  "R8_gt_BM25": true
+ }
+}

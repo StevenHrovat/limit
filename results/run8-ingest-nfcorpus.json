@@ -1,6 +1,5 @@
 {
  "docs": 3633,
- "ingest_seconds_K8": 0.9333937168121338,
  "K8": {
   "violations": 0,
   "detail": {
@@ -10,13 +9,12 @@
   "sentences_incl_head": 43219,
   "store_bytes_gz": 2348086,
   "store_bytes_plain": 9458298,
-  "parse_check_seconds": 1.270402431488037
+  "parse_check_seconds": 1.2871592044830322
  },
  "examples": [
   ".\"statin\" , .\"breast\" , .\"diagnostic\" , .\"cancer\" , .\"statins\" , .\"users\" , .\"use\" , .\"finland\"! : .\"statin\" , .\"use\" , .\"and\" , .\"breast\" , .\"cancer\" , .\"survival\" , .\"a\" , .\"nationwide\" , .\"cohort\" , .\"study\" , .\"from\" , .\"finland\" , .\"recent\" , .\"studies\" , .\"have\" , .\"suggested\" , .\"that\" , .\"statins\" , .\"an\" , .\"established\" , .\"drug\" , .\"group\" , .\"in\" , .\"the\" , .\"prevention\" , .\"of\" , .\"cardiovascular\" , .\"mortality\" , .\"could\" , .\"delay\" , .\"or\" , .\"prevent\" , .\"recurrence\" , .\"but\" , .\"effect\" , .\"on\" , .\"disease\" , .\"specific\" , .\"remains\" , .\"unclear\"! : .\"we\" , .\"evaluated\" , .\"ri",
   ".\"breast\" , .\"cancer\" , .\"statin\" , .\"diagnosis\" , .\"simvastatin\" , .\"mortality\" , .\"cohort\" , .\"statins\"! : .\"statin\" , .\"use\" , .\"after\" , .\"diagnosis\" , .\"of\" , .\"breast\" , .\"cancer\" , .\"and\" , .\"survival\" , .\"a\" , .\"population\" , .\"based\" , .\"cohort\" , .\"study\"! : .\"background\" , .\"preclinical\" , .\"studies\" , .\"have\" , .\"shown\" , .\"that\" , .\"statins\" , .\"particularly\" , .\"simvastatin\" , .\"can\" , .\"prevent\" , .\"growth\" , .\"in\" , .\"breast\" , .\"cancer\" , .\"cell\" , .\"lines\" , .\"and\" , .\"animal\" , .\"models\"! : .\"we\" , .\"investigated\" , .\"whether\" , .\"statins\" , .\"used\" , .\"after\" , .\"breast\" , "
  ],
- "ingest_seconds_K16": 0.9779353141784668,
  "K16": {
   "violations": 0,
   "detail": {
@@ -26,7 +24,7 @@
   "sentences_incl_head": 43219,
   "store_bytes_gz": 2436136,
   "store_bytes_plain": 9844473,
-  "parse_check_seconds": 1.311680793762207
+  "parse_check_seconds": 1.3282835483551025
  },
  "e0_units": 478195,
  "e0_sha256": "3ad732a63ffd0aeb61798ae4d4bf05548f4b2dbb8d90f07dc8ff19ffb16eae06",

@@ -1,0 +1,37 @@
+06:10:50 arguana E0 built 924435 units in 5 s
+06:10:53 arguana store K=8 {"violations": 0, "detail": {"label_not_verified_by_e0": 0}, "stated_labels": 1362761, "sentences_incl_head": 75020, "store_bytes_gz": 3856959, "store_bytes_plain": 15364000, "parse_check_seconds": 0.9446649551391602}
+06:10:55 arguana store K=16 {"violations": 0, "detail": {"label_not_verified_by_e0": 0}, "stated_labels": 1432140, "sentences_incl_head": 75020, "store_bytes_gz": 4063664, "store_bytes_plain": 16281134, "parse_check_seconds": 0.9793815612792969}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14464.57it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13188.02it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14119.47it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+06:12:37 Dense 0.5041
+06:12:37 BM25 0.3275
+06:12:37 A2_run7_side_arm 0.3547
+06:12:37 R8 0.5193
+06:12:37 A3_query_time_fusion 0.5094
+06:12:38 ablation_V_only 0.5106
+06:12:38 ablation_H_only 0.521
+06:12:38 ablation_S_only 0.5164
+06:12:38 {"bars": {"R1_store_violations": 0, "R_win_vs_Dense": true, "R8_gt_A2": true, "R8_gt_A3": true, "R8_gt_BM25": true}, "config": {"R8": {"mix": "VHS", "K": 16, "lambda": 0.4, "mean_gain": 0.0375494925516312}, "A3": {"mix": "V", "K": 8, "lambda": 0.2, "mean_gain": 0.03502380872247801}, "selected_on": ["scifact:train", "nfcorpus:dev", "fiqa:dev"]}}
