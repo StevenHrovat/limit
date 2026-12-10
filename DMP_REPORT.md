@@ -18,6 +18,8 @@ operationalised them). At 2,819 floats per document it reaches 0.961 / 0.967 / 0
 
 **Update (2026-12-10): section 16** records run 10 (OEWN neighbourhoods, judge, abstain). Everything is built and pre-registered, but the run stopped at sanity bar Z1: the few-shot judge scored 19/24 (Qwen2.5-1.5B) and 7/24 (SmolLM2-1.7B) on its 24-item self-check, bar 20/24. No arm was scored.
 
+**Update (2026-12-10): section 17** records run 11, rotation-vII as a route of why-links (phase yes/no, modulus decay). Pre-registered (v3, frozen `cf5be78`), council-checked, run once: R@1 0.330 on all eval queries vs N0 0.262 (+0.068 [0.050, 0.087]) and SN 0.226; all of the gain is on L (OEWN-linked); on U it ties N0 (0.145). The signed no-link (phase π) changes rankings and adds +0.020; commitment ticks did no work.
+
 ## 1. What the paper says (checked against arXiv 2508.21038, HTML v2)
 
 Weller, Boratko, Naim, Lee, "On the Theoretical Limitations of Embedding-Based Retrieval". With one embedding vector of
@@ -1069,3 +1071,114 @@ Resolver accuracy over all (X part): N0 0.122, XE 0.209, XE-abs 0.019. Among res
 2. The runner was executed three times: the first two crashed before writing any result (missing judge cache file, then a missing-file hash); the third ran once to completion. The cross-encoder was also loaded once by the second crash. No arm was scored twice.
 3. The comparisons above are post hoc (see above); no primary judge comparison was computed as a result.
 4. No council was consulted in this step.
+
+## 17. Run 11: rotation-vII as a route of why-links (phase yes/no, modulus decay, "not" answered no)
+
+Pre-registration: `docs/run11-preregistration.md` v3, frozen by the merge of PR #6 (`cf5be78`; v1 `f263c18`, v2 `1e0889f`, v3 `257966a`, all before any scoring). Definition: `docs/vII-definition-v1.md`
+§8 (P6, Steven: "not" is a direct link) and §9 (Steven, 2026-12-10 16:04, verbatim: "Two parts should always be linked through a why, so the count has meaning so sky and blue through i.e. color";
+"The phase should be yes/no to a relational why imo"); **the why-link reading (link = (A, why, B), phase 0 = yes, π = no) is Moin's and awaits Steven's confirmation.**
+Runner `code/run11_arms.py`, committed as `8439ceb` after the freeze and before any tuning or scoring. Parameters frozen on `tune.jsonl` only: `data/run11-params.json` (`102fe33`).
+Results `results/run11-results.json`, `results/run11-perquery.json.gz`, `results/run11-tune.json`; logs `logs/run11-*.log`. Council: round 10 (v1 critique, DMP rethink; `docs/dmp-rethink-2026-12-10.md`)
+and round 12 (phase check of v2, Opus and Neon, two calls each; StevenHrovat/council `2026-12-10-round12-limit-run11-phase.md`). No paper claim.
+
+### 17.1 Plain summary
+Each meaning step is a why-link with a phase that answers yes (0) or no (π) and a modulus that shrinks per hop. OEWN supplies the whys ("is the same as", "is a kind of"); the query supplies its own
+why, "likes"; "but not Y" is the direct link (person, likes, Y) answered no. A document's amplitude is the sum of X's best yes-route and Y's best no-route into it, so a no-link subtracts from, and on
+the same document cancels, a yes-link. On the synonym corpus this reaches **R@1 0.330** on all 1,000 eval queries, against 0.262 for run 10's OEWN core-hit arm N0 and 0.226 for the tuned
+baseline SN. **The whole gain is on L**, the queries whose renamings OEWN links (0.401 vs N0 0.307); on U, where OEWN is blind, RV equals N0 (0.145) and its top label is never right.
+The phase does measurable work, but only as a sign: removing the no-link costs 0.020, answering it yes instead costs 0.106, and replacing the sum by a multiplicative gate costs 0.007. Decay does work
+(flat moduli cost 0.031). The commitment ticks did no work (2 rank-1 changes, −0.002).
+
+### 17.2 Sanity bars (phase A, checked before any comparison was computed): all passed
+| Bar | Value | Result |
+|---|---|---|
+| Z5t SN tuning on tune reproduces run 10 | λ = 0.25, tune R@1 0.2233, full table equal | pass |
+| Z2 ORACLE R@1 on S eval | 1.000 (bar ≥ 0.99) | pass |
+| Z3 RV on O: R@1 / top-label accuracy X, Y | 1.000 / 1.000, 1.000 (bars ≥ 0.99 / ≥ 0.95) | pass |
+| Z4a shuffled labels, random fallback (20 permutations) | mean 0.0216, max 0.033 (bar ≤ 0.06) | pass |
+| Z5 SN, N0, ORACLE, SHUF reproduce run 10 per query (S and O) | identical, all 8 | pass |
+| Z6 code check: each route's links incl. the final likes-link multiplied explicitly | 3,819 (S) / 6,524 (O) routes, max error 1.2e-16; score = Re Z exactly | pass (a code check, not evidence) |
+| Z4b SN − SHUF (reported) | +0.196 [+0.169, +0.224] | pass |
+
+### 17.3 Tuning (tune.jsonl only)
+Frozen: D = 1, θ = 0.3, r_hyp = 0.5, r_not = 0.99, τ_c = 0.4 (r_syn = 0.95 fixed); RV+E r_emb = 0.5. Tune R@1 0.303 (MRR 0.417) vs SN 0.223. **Plateau:** 18 of 108 settings share the best R@1,
+12 share R@1 and MRR: D ∈ {1, 2}, r_not ∈ {0.9, 0.99} and all three τ_c are indistinguishable on tune, so D, r_not's last digit and τ_c were set by the pre-registered tie order, not by data.
+(With θ = 0.3 and r_hyp = 0.5 every route with more than one hop or head step has modulus ≤ 0.25 and is cut, so D = 2 cannot act.)
+
+### 17.4 R@1 on eval, synonym corpus S (1,000 queries; U = 276, L = 724)
+| Arm | all | U | L | MRR (all) |
+|---|---|---|---|---|
+| **RV (primary)** | **0.330** | 0.145 | **0.401** | 0.450 |
+| RV-gate (multiplicative gate, no phase sum) | 0.323 | 0.145 | 0.391 | 0.446 |
+| RV-phase0 (not-link answered yes; wiring check) | 0.224 | 0.127 | 0.261 | 0.375 |
+| RV-noNot (no not-link) | 0.310 | 0.145 | 0.373 | 0.439 |
+| RV-flatDecay (hop moduli 1) | 0.299 | 0.101 | 0.374 | 0.423 |
+| RV-noTick (no commitment) | 0.332 | 0.145 | 0.403 | 0.451 |
+| RV+X (flagged: one-to-one renaming, aliases, file order) | 0.331 | 0.152 | 0.399 | 0.447 |
+| RV+E (flagged: adds a MiniLM link with no named why) | 0.344 | 0.159 | 0.414 | 0.457 |
+| SN (run 10, reproduced) | 0.226 | 0.156 | 0.253 | 0.341 |
+| N0 (run 10, reproduced) | 0.262 | 0.145 | 0.307 | 0.384 |
+| ORACLE | 1.000 | 1.000 | 1.000 | 1.000 |
+| SHUF | 0.030 | 0.036 | 0.028 | 0.186 |
+RV's 95 % interval: all [0.301, 0.360], U [0.105, 0.188], L [0.365, 0.436]. RV+X over three stream orders: 0.331 (file), 0.337 and 0.331 (shuffles 1, 2).
+On the original corpus O every arm is at 0.98–1.000 except SHUF (0.048) and RV-phase0 (0.000: a document holding both X and Y then comes first, as the wiring check expects).
+
+### 17.5 Comparisons (paired bootstrap, 10,000 resamples, seed 11, 95 %; cluster bootstrap by relevant document in brackets)
+**Primary: RV − N0 on all 1,000 queries: +0.068 [+0.050, +0.087], beats** (cluster [+0.051, +0.087], beats). Context: L +0.094 [+0.069, +0.119] beats; U 0.000 [−0.011, +0.011] tie; Uc, Um ties.
+| Secondary | all | U | L |
+|---|---|---|---|
+| RV − SN | +0.104 [+0.082, +0.126] beats | −0.011 [−0.025, +0.000] tie | +0.148 [+0.119, +0.177] beats |
+| RV-noNot − N0 (routes alone) | +0.048 [+0.031, +0.066] beats | 0.000 tie | +0.066 [+0.043, +0.090] beats |
+| RV − RV-noNot (signed no-link vs none) | +0.020 [+0.011, +0.030] beats | 0.000 tie | +0.028 [+0.015, +0.041] beats |
+| RV − RV-gate (phase sum vs gate) | +0.007 [+0.001, +0.013] beats (cluster [+0.001, +0.014]) | 0.000 tie | +0.010 [+0.003, +0.018] beats |
+| RV − RV-phase0 (wiring) | +0.106 [+0.087, +0.126] beats | +0.018 [+0.004, +0.036] beats | +0.140 [+0.115, +0.166] beats |
+| RV − RV-flatDecay (decay) | +0.031 [+0.014, +0.049] beats | +0.043 [+0.022, +0.069] beats | +0.026 [+0.004, +0.048] beats |
+| RV − RV-noTick (ticks) | −0.002 [−0.005, +0.000] tie | 0.000 tie | −0.003 [−0.007, +0.000] tie |
+| RV-flatDecay − RV-noTick | −0.033 [−0.050, −0.016], RV-noTick higher | −0.043, RV-noTick higher | −0.029, RV-noTick higher |
+| RV+X − RV (flagged) | +0.001 [−0.009, +0.011] tie | +0.007 [0.000, +0.018] tie | −0.001 tie |
+| RV+E − RV (flagged) | +0.014 [+0.006, +0.023] beats | +0.014 [+0.004, +0.029] beats | +0.014 [+0.004, +0.025] beats |
+| RV+E − SN | +0.118 [+0.095, +0.141] beats | +0.004 [−0.014, +0.022] tie | +0.162 beats |
+| ORACLE − RV (remaining gap) | +0.670 | +0.855 | +0.599 |
+Control on O: RV − SN +0.001 (tie), RV − N0 0.000 (tie).
+
+### 17.6 Does each part change rankings where it can act? (Lesson 4; eval S, 1,000 queries)
+| Ablation | can act on | ranking changed (there) | rank 1 changed (there) |
+|---|---|---|---|
+| RV-gate | 347 (Y has a route) | 337 | 15: all in "X not routed, Y routed" (249 queries); 0 of 98 with both routed; 0 of 653 without a Y route |
+| RV-noNot | 347 | 338 | 31: 16 of 98 (both routed), 15 of 249 (only Y routed), 0 of 653 |
+| RV-phase0 | 347 | 347 | 304 (55 of 98; 249 of 249; 0 of 653) |
+| RV-flatDecay | 566 (X or Y has a route) | 332 (616 overall) | 110 (211 overall) |
+| RV-noTick | 523 (RV committed a phrase) | 65 | **2** |
+| RV+X | 1,000 | 103 | 47 |
+| RV+E | 1,000 | 435 | 61 |
+RV and N0 differ at rank 1 on 165 queries. **RV − RV-noNot split by Y's resolution (post hoc, alignment used after scoring):** +0.085 on the 248 queries where RV's top label for Y is right, −0.001 on the other 752:
+as round 12 predicted, the not-link pays off exactly when Y resolves (the builder put Y in the other X-holder in every query, `code/run10_make_set.py` l. 34, 50).
+
+### 17.7 Resolver diagnostics (eval S)
+RV abstains on 68.3 % of X phrases (U 85.9 %, L 61.6 %) and 65.3 % of Y phrases. Top-label accuracy over all X phrases 0.222 (U **0.000**), among resolved 0.700 (Wilson 95 % [0.648, 0.748]); Y 0.248.
+Commit rate X 0.291, Y 0.313. RV-flatDecay abstains far less (X 0.397) but is right less often when it resolves (0.506). RV+E: X abstain 0.362, accuracy over all 0.362 (U 0.109), among resolved 0.567.
+No route holds two no-links (count 0 by design): phase composition (no·no = yes) was outside this run.
+
+### 17.8 What this means [I]
+* The pre-registered primary holds: why-link routes with decay and a no-answered not-link beat run 10's core-hit arm by +0.068 on all queries (cluster interval also excludes 0).
+  **This is OEWN knowledge that Gemini's renaming shares**, not meaning in general: the entire gain is on L; on U RV ties N0, ties SN, and never picks the right label.
+* Most of the gain over N0 is the routes (one hypernym/head step at modulus 0.5, synonyms at 0.95; RV-noNot − N0 = +0.048). Decay does real work: without it, many more weak routes pass and
+  precision falls (0.700 → 0.506 among resolved), costing 0.031 overall and 0.043 on U.
+* The phase changes outputs, and the change helps: the signed no-link adds +0.020 over no not-link, and the additive sum beats the multiplicative gate by +0.007, all of it where X has no route but Y does
+  (the no-link pushes Y's documents below the neutral ones). On the reals this phase is a sign (D6 II.0g); composition along a chain was not tested. The not-link test is bounded by Y's resolution.
+* The commitment ticks, as implemented (hard top-1 selection; count not read), did no work. RV+X (one-to-one renaming, aliases) did not help either; RV+E (an encoder link without a named why) helps a
+  little everywhere, including U (+0.014), but it is not a why-link.
+* The ORACLE gap (0.67) remains the resolver, as in runs 9 and 10.
+
+### 17.9 Deviations and disclosures
+1. Launches (`logs/run11-launches.log`): tune once (16:23:58 CET, exit 0); a crash-only dry run of the score stage on **tune** (pre-registered, stop rule 1; Z5 compared against run 10's eval vectors is not
+   applicable on tune and was bypassed in the dry run only; output discarded; exit 0); eval scored once (16:25:20 CET, HEAD `102fe33`, exit 0). No crash; nothing re-run.
+2. The "RV-flatDecay − RV-noTick" row reads "not shown" in the results file's verdict field because the verdict rule only names a positive winner; the interval lies wholly below 0, so RV-noTick is higher.
+3. D, τ_c and r_not (0.9 vs 0.99) sat on the tune plateau and were set by the tie order (17.3); D = 2 cannot act at the frozen θ and r_hyp.
+4. Earlier, before the freeze: synthetic self-tests and mechanics/timing calls on tune that read no relevance (declared in the pre-registration). The v1 draft runner (branch `run11-code-draft`) was never used for scoring.
+5. The why-link reading is Moin's; Steven has not confirmed it yet. Q2 (one-to-one renaming only as a flagged arm) was Moin's decision.
+
+### 17.10 Open steps
+* Steven: confirm or correct the why-link reading (§9 of the vII definition), and say whether a test where a no-link can sit *inside* a route (so that no·no = yes composes) is wanted, and with which why.
+* U is untouched: with OEWN blind there, only a better E0 meaning embedding can move it (round 10's diagnosis). RV+E's small U gain (+0.014) is the only signal, and it uses a link without a named why.
+* Ticks need something that reads the count (cross-query state) to be tested; as built they are inert.

@@ -1,0 +1,50 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10283.83it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+16:24:16 Z5t {'setting': ['lin', 0.25], 'tune_R1': 0.22333333333333333, 'pass': True}
+{
+ "Z5t_SN_reproduction_tune": {
+  "setting": [
+   "lin",
+   0.25
+  ],
+  "tune_R1": 0.22333333333333333,
+  "pass": true
+ },
+ "RV_best": {
+  "D": 1,
+  "theta": 0.3,
+  "r_hyp": 0.5,
+  "r_not": 0.99,
+  "tau_c": 0.4,
+  "R1": 0.30333333333333334,
+  "MRR": 0.41683770716065466
+ },
+ "plateau_same_R1": 18,
+ "plateau_same_R1_MRR": 12,
+ "RVE_best": {
+  "r_emb": 0.5,
+  "R1": 0.3,
+  "MRR": 0.4108479084961596
+ },
+ "SN_tune": {
+  "R1": 0.22333333333333333,
+  "MRR": 0.34736892744980663
+ },
+ "ablations_tune_R1": {
+  "RV": 0.30333333333333334,
+  "RV-gate": 0.2966666666666667,
+  "RV-phase0": 0.19666666666666666,
+  "RV-noNot": 0.29,
+  "RV-flatDecay": 0.26666666666666666,
+  "RV-noTick": 0.3,
+  "RV+X": 0.31333333333333335,
+  "RV+E": 0.3
+ }
+}
