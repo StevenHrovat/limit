@@ -16,6 +16,8 @@ operationalised them). At 2,819 floats per document it reaches 0.961 / 0.967 / 0
 
 **Update (2026-12-10): section 15** runs the decisive test O1 on the published synonym set (`orionweller/LIMIT-small-synonyms`). Exact arms collapse (BM25 0.992 -> 0.108 R@2); E0 + resolver keeps 0.303 but is identical to clause matching on every single-attribute question; the loss is the resolver (0.999 with the right label). Only "X but not Y" questions show a small gain for the stored sets.
 
+**Update (2026-12-10): section 16** records run 10 (OEWN neighbourhoods, judge, abstain). Everything is built and pre-registered, but the run stopped at sanity bar Z1: the few-shot judge scored 19/24 (Qwen2.5-1.5B) and 7/24 (SmolLM2-1.7B) on its 24-item self-check, bar 20/24. No arm was scored.
+
 ## 1. What the paper says (checked against arXiv 2508.21038, HTML v2)
 
 Weller, Boratko, Naim, Lee, "On the Theoretical Limitations of Embedding-Based Retrieval". With one embedding vector of
@@ -928,3 +930,70 @@ are built from the original qrels with seed 9 (pair hashes `81e8dd97c245...` and
 * **O9.3** A stronger soft negation baseline before claiming the C-not gain for the store.
 * Reproduce: download the four files of `orionweller/LIMIT-small-synonyms` at revision `40a016fc90bda0006e608aee5ddd37bab0907d0a` into
   `cache/limit-small-synonyms/`, then `python code/run9_synonyms.py selftest && python code/run9_synonyms.py test` (CPU environment of section 7).
+
+
+## 16. Run 10: OEWN meaning neighbourhoods, judge, abstain: stopped at sanity bar Z1 (judge self-check failed); no arm was scored
+
+Pre-registration: `docs/run10-preregistration.md` (v2, merged in PR #2, commit `c05234a`; v1 `738a2e6`). Runner `code/run10_arms.py` (commit `040b810`, committed before the judge self-check and before any scoring).
+Results: `results/run10-selfcheck.json`. Leakage: `results/run10-leakage.json`. Council round 8 (critique of the plan): `docs/council/2026-12-10-round8-limit-run10-prereg.md`. No council review of a result (there is none).
+
+### 16.1 Plain summary
+Everything for run 10 is built and frozen, but the run **stops at its first sanity bar and no arm has a number**. The few-shot judge had to answer 20 of 24 hand-written
+"same thing?" questions with confidence (answer-yes at 0.75 or more, answer-no at 0.25 or less). The first judge, Qwen2.5-1.5B-Instruct, got **19 of 24** (Wilson 95 % interval 0.60 to 0.91).
+The second and last judge in the pre-registered ladder, SmolLM2-1.7B-Instruct, got **7 of 24** (0.15 to 0.49). By the pre-registration, the judge arms (JN, JN-f, J0) stop here; by the instruction for this
+step (any failed bar stops the run, no fixes), nothing else was scored either: no judge cache, no soft-negation tuning, no cross-encoder arm, no intervals. This is a result about the judge, not about the idea.
+
+### 16.2 What was measured before the stop (no retrieval, no qrels)
+* **Method of the synonyms:** Gemini 2.5 Pro (arXiv 2508.21038, section 5.2: scientific names, similar meanings, hypernyms if necessary; footnote 9: lexical overlap not fully removed). Prompt not stated; no code or data in `google-deepmind/limit`; not on the HF card.
+* **Leakage of OEWN 2025 into LIMIT's renamings (1,066 distinct pairs):** strict: synonym 10.8 %, direct hypernym/hyponym 12.2 %, other direct 0.5 %; **synonym or direct 23.5 %**; with 2-step links **27.4 %**. Relaxed (head-word fallback): 30.8 % and 38.7 %. Shuffled null about 0.1 % (strict).
+* **The U-stratum caveat (still applies if the run is resumed):** of the 276 eval queries in the unlinked stratum U only 10 have all four phrases found in OEWN; 266 contain a phrase OEWN lacks. On U an OEWN neighbourhood is therefore almost silent by construction, so P1, P2a and P2b on U are mostly a test of judge + resolver without OEWN, and the experiment cannot separate OEWN knowledge from knowledge shared with Gemini (pre-registration, leakage point 3).
+* **Design numbers computed without any judge call (no qrels):** 1,000 distinct attributes; OEWN core hits for 184 of them on S (18.4 %) and for all 1,000 on the original corpus O (verbatim labels); the judge arms would need 23,411 distinct (attribute, label) calls; at the self-check speed of 0.41 s per call that is about 2.7 h, inside the 8 h budget.
+
+### 16.3 Z1: judge self-check (24 pairs written by hand, none from LIMIT; correct = p_yes >= 0.75 for Yes items, <= 0.25 for No items)
+| Judge | Correct | Wilson 95 % | Pass (>= 20) | s per call |
+|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct (rev `989aa79`) | 19 / 24 | 0.60 to 0.91 | **no** | 0.41 |
+| SmolLM2-1.7B-Instruct (rev `31b70e2`) | 7 / 24 | 0.15 to 0.49 | **no** | 0.52 |
+
+Qwen2.5-1.5B item by item (the five misses are the point):
+| A | B | gold | p_yes | |
+|---|---|---|---|---|
+| Bicycles | Bikes | Yes | 0.973 | ok |
+| Puppies | Young dogs | Yes | 0.999 | ok |
+| Hot-air ballooning | Ballooning in a hot-air balloon | Yes | 0.758 | ok |
+| Scallions | Spring onions | Yes | 0.975 | ok |
+| Lobsters | Homarus | Yes | 0.960 | ok |
+| Trousers | Pants | Yes | 0.999 | ok |
+| Ice hockey | Hockey on ice | Yes | 0.989 | ok |
+| Humpback whales | Megaptera novaeangliae | Yes | 0.994 | ok |
+| Waffle irons | Waffle makers | Yes | 0.962 | ok |
+| Sailing | Yachting | Yes | 0.326 | **wrong** |
+| Laptops | Notebook computers | Yes | 0.994 | ok |
+| Dinghy sailing | Sailing small boats | Yes | 0.986 | ok |
+| Ski jumping | Bobsledding | No | 0.006 | ok |
+| Pianos | Keyboard instruments | No | 0.935 | **wrong** |
+| Wolves | Foxes | No | 0.019 | ok |
+| Oranges | Citrus fruits | No | 0.832 | **wrong** |
+| Tennis | Racquet sports | No | 0.568 | **wrong** |
+| Brooks | Reservoirs | No | 0.013 | ok |
+| Butter | Margarine | No | 0.150 | ok |
+| Cathedrals | Churches | No | 0.878 | **wrong** |
+| Hollyhocks | Delphiniums | No | 0.034 | ok |
+| Trains | Buses | No | 0.014 | ok |
+| Pinochle | Whist | No | 0.051 | ok |
+| Beer | Wine | No | 0.010 | ok |
+
+Reading [I]: Qwen's errors are the ones the pre-registration worried about: it says "Yes" to broader/narrower pairs (Pianos / Keyboard instruments 0.94, Cathedrals / Churches 0.88, Oranges / Citrus fruits 0.83, Tennis / Racquet sports 0.57, the last in the abstain zone, so wrong under the rule) and it misses one true synonym (Sailing / Yachting 0.33).
+It is exactly the near-miss class the neighbourhood idea needs a judge for. SmolLM2 put almost every pair between 0.3 and 0.6, which looks like no usable signal at these thresholds; I did **not** investigate why (a prompt/format mismatch is possible), because the rule is no fixes after a failed bar.
+The judge code itself was checked before the self-check against a full uncached forward pass on made-up pairs that are not self-check items (`judgetest`: cached and full-forward p_yes agree to 1e-5; cross-encoder scores lie in [0, 1]).
+
+### 16.4 Deviations from the pre-registration and additions (all declared)
+* Added a code-correctness stage `judgetest` (made-up pairs, no LIMIT data) before the self-check. It scores nothing.
+* **Stricter than the pre-registration:** the pre-registration's stop rule 2 stops "the arms that depend on" a failed bar (the judge arms); I stopped everything because this step's instruction was "if any bar fails, stop". The judge-free arms (SN tuned soft negation, XE, XE-abs, N0, ORACLE, SHUF) do not depend on Z1 and are not run.
+* No other deviation. Nothing was tuned, re-run or changed after the failure. No council call was made in this step.
+
+### 16.5 Open steps (decisions for Steven; each would need an amendment committed before any scoring, and the run would then be labelled exploratory)
+* **R1** Run only the judge-free arms (SN, XE, XE-abs, N0, ORACLE, SHUF) as the pre-registration's own rule 2 allows. This answers "does a tuned soft-negation baseline already match the stored-set difference" and "which cross-encoder variant resolves best", but not the neighbourhood idea.
+* **R2** Replace the judge by a stronger one. Qwen2.5-7B-Instruct (Apache-2.0) needs about 15 GB in bf16, which does not fit this box's 15 GB RAM; a quantised run needs a new dependency and a new self-check. Not attempted.
+* **R3** Drop the judge and test OEWN neighbourhoods with abstain only (N0 in the pre-registration) against SN and XE-abs; the self-check shows the hard cases (near-misses) are where a small judge fails.
+* **R4** Leave LIMIT as it is. The answer from this step is "no usable cheap judge yet", which is itself informative; the "let it cook" pace stands.
