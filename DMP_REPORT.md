@@ -937,6 +937,10 @@ are built from the original qrels with seed 9 (pair hashes `81e8dd97c245...` and
 Pre-registration: `docs/run10-preregistration.md` (v2, merged in PR #2, commit `c05234a`; v1 `738a2e6`). Runner `code/run10_arms.py` (commit `040b810`, committed before the judge self-check and before any scoring).
 Results: `results/run10-selfcheck.json`. Leakage: `results/run10-leakage.json`. Council round 8 (critique of the plan): `docs/council/2026-12-10-round8-limit-run10-prereg.md`. No council review of a result (there is none).
 
+> **Note added before any judge-free scoring (2026-12-10):** after the Z1 judge failure the run is resumed for the **judge-free arms only** (SN, XE, XE-abs, N0, ORACLE, SHUF), exactly as the frozen
+> pre-registration's stop rule 2 allows ("the first violated sanity bar stops the arms that depend on it"; the judge arms JN, JN-f, J0 depend on Z1 and stay "not run"). This note is the only change made before
+> that scoring. Sanity bars Z2-Z4 are checked first; if one fails, stop. No tuning beyond SN on `tune.jsonl`. No paper claim.
+
 ### 16.1 Plain summary
 Everything for run 10 is built and frozen, but the run **stops at its first sanity bar and no arm has a number**. The few-shot judge had to answer 20 of 24 hand-written
 "same thing?" questions with confidence (answer-yes at 0.75 or more, answer-no at 0.25 or less). The first judge, Qwen2.5-1.5B-Instruct, got **19 of 24** (Wilson 95 % interval 0.60 to 0.91).
