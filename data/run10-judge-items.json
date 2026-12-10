@@ -1,0 +1,167 @@
+{
+ "note": "Hand-written by Moin on 2026-12-10 for the run 10 judge arms. Neither the few-shot items nor the self-check items come from LIMIT, LIMIT-small-synonyms, or OEWN lookups; a build check confirms none of these strings occurs among LIMIT-small attributes or LIMIT-small-synonyms items. A = phrase from the question, B = stored label. Answer to the judge question 'Do A and B name the same thing, or nearly the same thing (synonym, scientific name, translation, paraphrase)?'",
+ "fewshot": [
+  {
+   "A": "Sofas",
+   "B": "Couches",
+   "answer": "Yes"
+  },
+  {
+   "A": "Sea bass",
+   "B": "Dicentrarchus labrax",
+   "answer": "Yes"
+  },
+  {
+   "A": "Football (soccer)",
+   "B": "Association football",
+   "answer": "Yes"
+  },
+  {
+   "A": "Hillwalking",
+   "B": "Rambling",
+   "answer": "Yes"
+  },
+  {
+   "A": "Tea",
+   "B": "Coffee",
+   "answer": "No"
+  },
+  {
+   "A": "Violins",
+   "B": "Stringed instruments",
+   "answer": "No"
+  },
+  {
+   "A": "Cheddar",
+   "B": "Dairy products",
+   "answer": "No"
+  },
+  {
+   "A": "Lighthouses",
+   "B": "Windmills",
+   "answer": "No"
+  }
+ ],
+ "selfcheck": [
+  {
+   "A": "Bicycles",
+   "B": "Bikes",
+   "answer": "Yes"
+  },
+  {
+   "A": "Puppies",
+   "B": "Young dogs",
+   "answer": "Yes"
+  },
+  {
+   "A": "Hot-air ballooning",
+   "B": "Ballooning in a hot-air balloon",
+   "answer": "Yes"
+  },
+  {
+   "A": "Scallions",
+   "B": "Spring onions",
+   "answer": "Yes"
+  },
+  {
+   "A": "Lobsters",
+   "B": "Homarus",
+   "answer": "Yes"
+  },
+  {
+   "A": "Trousers",
+   "B": "Pants",
+   "answer": "Yes"
+  },
+  {
+   "A": "Ice hockey",
+   "B": "Hockey on ice",
+   "answer": "Yes"
+  },
+  {
+   "A": "Humpback whales",
+   "B": "Megaptera novaeangliae",
+   "answer": "Yes"
+  },
+  {
+   "A": "Waffle irons",
+   "B": "Waffle makers",
+   "answer": "Yes"
+  },
+  {
+   "A": "Sailing",
+   "B": "Yachting",
+   "answer": "Yes"
+  },
+  {
+   "A": "Laptops",
+   "B": "Notebook computers",
+   "answer": "Yes"
+  },
+  {
+   "A": "Dinghy sailing",
+   "B": "Sailing small boats",
+   "answer": "Yes"
+  },
+  {
+   "A": "Ski jumping",
+   "B": "Bobsledding",
+   "answer": "No"
+  },
+  {
+   "A": "Pianos",
+   "B": "Keyboard instruments",
+   "answer": "No"
+  },
+  {
+   "A": "Wolves",
+   "B": "Foxes",
+   "answer": "No"
+  },
+  {
+   "A": "Oranges",
+   "B": "Citrus fruits",
+   "answer": "No"
+  },
+  {
+   "A": "Tennis",
+   "B": "Racquet sports",
+   "answer": "No"
+  },
+  {
+   "A": "Brooks",
+   "B": "Reservoirs",
+   "answer": "No"
+  },
+  {
+   "A": "Butter",
+   "B": "Margarine",
+   "answer": "No"
+  },
+  {
+   "A": "Cathedrals",
+   "B": "Churches",
+   "answer": "No"
+  },
+  {
+   "A": "Hollyhocks",
+   "B": "Delphiniums",
+   "answer": "No"
+  },
+  {
+   "A": "Trains",
+   "B": "Buses",
+   "answer": "No"
+  },
+  {
+   "A": "Pinochle",
+   "B": "Whist",
+   "answer": "No"
+  },
+  {
+   "A": "Beer",
+   "B": "Wine",
+   "answer": "No"
+  }
+ ]
+}

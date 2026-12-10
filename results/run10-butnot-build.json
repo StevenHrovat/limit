@@ -1,0 +1,39 @@
+{
+ "run": 10,
+ "seed": 10,
+ "pool_size": 84220,
+ "run9_pairs_excluded": 1000,
+ "tune": {
+  "n": 300,
+  "sha256": "3753808eebf1381611867e639fc3b443b609bfcba32c4a6c34d8b00faf190e33",
+  "U": 68,
+  "L": 232,
+  "Uc": 3,
+  "Um": 65,
+  "oracle_ceiling": 1.0,
+  "oracle_ceiling_U": 1.0,
+  "distinct_X": 261,
+  "distinct_Y": 253
+ },
+ "eval": {
+  "n": 1000,
+  "sha256": "d76760663786d44ffdf4d12298fbd3279076b46bd95eed484dd9dd821ec3bc4c",
+  "U": 276,
+  "L": 724,
+  "Uc": 10,
+  "Um": 266,
+  "oracle_ceiling": 1.0,
+  "oracle_ceiling_U": 1.0,
+  "distinct_X": 633,
+  "distinct_Y": 653
+ },
+ "attribute_relaxed_tier_counts": {
+  "hyper1": 174,
+  "lexical_head": 88,
+  "near2": 80,
+  "not_linked": 525,
+  "other_direct": 8,
+  "synonym": 124
+ },
+ "attributes_without_alignment": 0
+}

@@ -1,0 +1,1067 @@
+original,synonym,strict_tier,strict_relation_types
+3D Modeling,CGI,not_linked,
+A cappella music,Vocal music,not_linked,
+Abacuses,Counting frames,not_linked,
+Abstract Expressionism,Action painting,synonym,same_synset
+Acacia Trees,Wattle trees,not_linked,
+Accordions,Squeezeboxes,not_linked,
+Accountants,Auditors,hyper1,hyponym
+Acrylic Painting,Polymer painting,not_linked,
+Actors,Thespians,synonym,same_synset
+Adventure Movies,Swashbucklers,not_linked,
+Adventure Video Games,Quest-based games,not_linked,
+Affection,Fondness,synonym,same_synset
+Agave Nectar,Agave syrup,not_linked,
+Air Compressors,Pneumatic pumps,not_linked,
+Alligators,Gators,synonym,same_synset
+Aloe Vera,Healing plant,not_linked,
+Alpacas,New World camelids,not_linked,
+Alternative Rock,Alt-rock,not_linked,
+Amaranth,Pigweed,hyper1,hyponym
+Ambient Music,Atmospheric music,not_linked,
+Amethyst,Violet quartz,not_linked,
+Amplifiers,Boosters,hyper1,hyponym
+Amusement,Enjoyment,not_linked,
+Anacondas,Water boas,not_linked,
+Anchovies,Engraulidae,not_linked,
+Ancient Egypt,Kemet,not_linked,
+Ancient Greece,Hellas,not_linked,
+Angel Food Cakes,Sponge desserts,not_linked,
+Animated Movies,Cartoons,not_linked,
+Animators,Illustrators,not_linked,
+Apple Cider,Hard cider,not_linked,
+Apple Slices,Fruit wedges,not_linked,
+Apples to Apples,Comparison card game,not_linked,
+Apricots,Armenian plums,not_linked,
+Aquamarine,Beryl,hyper1,hypernym
+Archaeology,Paleology,hyper1,hyponym
+Archery,Toxophily,not_linked,
+Architects,Designers,synonym,same_synset
+Architecture,Building design,not_linked,
+Arctic Foxes,Snow foxes,not_linked,
+Armadillos,Dasypodidae,not_linked,
+Art Nouveau,Jugendstil,not_linked,
+Artichokes,Cynara,not_linked,
+Asafoetida,Hing,not_linked,
+Ash Trees,Fraxinus,not_linked,
+Asteroids,Planetoids,hyper1,hypernym
+Astronomy,Stargazing,not_linked,
+Astrophotography,Celestial imaging,not_linked,
+Asymmetry,Imbalance,not_linked,
+Atlas Moths,Attacus atlas,not_linked,
+Autonomy,Independence,hyper1,hypernym
+Avocados,Alligator pears,synonym,same_synset
+Axes,Hatchets,hyper1,hyponym
+Axolotls,Mexican walking fish,not_linked,
+Backgammon,Tric-trac,not_linked,
+Backpacking,Hiking,not_linked,
+Backpacks,Rucksacks,synonym,same_synset
+Bagpipes,Pipes,not_linked,
+Baking Powder,Leavening agent,not_linked,
+Baking Soda,Sodium bicarbonate,synonym,same_synset
+Baklava,Phyllo pastry,not_linked,
+Balconies,Terraces,not_linked,
+Bamboo,Poaceae,not_linked,
+Bammy,Cassava bread,not_linked,
+Baobab Trees,Adansonia,not_linked,
+Barbers,Haircutters,not_linked,
+Barbershop quartets,Close harmony,not_linked,
+Barley,Hordeum vulgare,hyper1,hyponym
+Baroque Art,Late Renaissance art,not_linked,
+Barre,Ballet-based fitness,not_linked,
+Basins,Washbowls,synonym,same_synset
+Basketball,Hoops,synonym,same_synset
+Bass Guitars,Electric bass,not_linked,
+Bassoons,Woodwinds,not_linked,
+Bat Flowers,Tacca chantrieri,not_linked,
+Bath Mats,Rug-mats,not_linked,
+Beachcombing,Seashell hunting,not_linked,
+Beaches,Shores,other_direct,holo_part
+Beanies,Caps,near2,ancestor2
+Bearded Dragon Lizards,Pogona,not_linked,
+Beavers,Castoridae,not_linked,
+Bedroom Curtains,Drapes,not_linked,
+Beds,Cots,hyper1,hyponym
+Bee-eaters,Meropidae,not_linked,
+Beef Ribs,Prime ribs,not_linked,
+Begonias,Tuberous plants,not_linked,
+Beignets,Fritters,near2,sibling
+Beluga Whales,White whales,not_linked,
+Bigfin Reef Squids,Sepioteuthis lessoniana,not_linked,
+Billiards,Pool,near2,sibling
+Binoculars,Field glasses,synonym,same_synset
+Binturongs,Bearcats,synonym,same_synset
+Biographies,Life stories,synonym,same_synset
+Biomedical Engineering,Bioengineering,not_linked,
+Birch Trees,Betula,not_linked,
+Biscotti,Cantuccini,not_linked,
+Bison,Buffalo,hyper1,hyponym
+Black Beans,Turtle beans,synonym,same_synset
+Black Bears,Ursus americanus,synonym,same_synset
+Black Eye Galaxy,Messier 64,not_linked,
+Black Forest Cakes,Schwarzwälder Kirschtorte,not_linked,
+Black Garden Ants,Lasius niger,not_linked,
+Black Holes,Gravitational singularities,not_linked,
+Black Scoters,Melanitta americana,not_linked,
+Black Tea,Fermented tea,not_linked,
+Black-eyed Susans,Rudbeckia hirta,synonym,same_synset
+Blackberries,Brambles,near2,ancestor2
+Blankets,Afghans,hyper1,hyponym
+Bleeding Hearts,Lamprocapnos,not_linked,
+Block Printing,Xylography,not_linked,
+Blogging,Weblogging,not_linked,
+Blue Swedish Ducks,Anas platyrhynchos,not_linked,
+Blue-ringed Octopus,Hapalochlaena,not_linked,
+Blues Music,Delta blues,not_linked,
+Boa Constrictors,Red-tailed boas,not_linked,
+Bongos,Small drums,not_linked,
+Bonsai Trees,Miniature trees,not_linked,
+Boots,Footwear,hyper1,hypernym
+Botany,Phytology,synonym,same_synset
+Bow Ties,Cravats,not_linked,
+Bowling,Ten-pins,not_linked,
+Boxing,Pugilism,synonym,same_synset
+Bracelets,Bangles,synonym,same_synset
+Bread Puddings,Pudding,not_linked,
+Bridge,Contract bridge,hyper1,hyponym
+Brie,Soft-ripened cheese,not_linked,
+Brioche,Sweet bread,not_linked,
+Bubble Tea,Boba,not_linked,
+Buckets,Pails,synonym,same_synset
+Buckwheat,Sarrasin,not_linked,
+Building Snowmen,Snow sculpting,not_linked,
+Bumblebees,Humblebees,synonym,same_synset
+Bushcraft,Woodcraft,not_linked,
+Butchers,Meatsmiths,not_linked,
+Butternut Squash,Winter squash,hyper1,hypernym
+Calmness,Serenity,hyper1,hyponym
+Camembert,Normandy cheese,not_linked,
+Canaries,Serinus canaria,hyper1,hyponym
+Candle Making,Chandlery,not_linked,
+Cannoli,Sicilian pastries,not_linked,
+Canoeing,Paddling,not_linked,
+Canola Oil,Rapeseed oil,not_linked,
+Capybaras,Water hogs,not_linked,
+Caracals,Desert lynx,synonym,same_synset
+Caramel Candies,Taffy,not_linked,
+Caramel Sauce,Toffee sauce,not_linked,
+Caramel deLites,Samoas,not_linked,
+Caraway,Meridian fennel,not_linked,
+Carcassonne,Tile-laying game,not_linked,
+Card Making,Handmade cards,not_linked,
+Cardamom,Elettaria,not_linked,
+Cards Against Humanity,Humor card game,not_linked,
+Carpenter Ants,Wood ants,near2,sibling
+Carrot Cakes,Spiced cakes,not_linked,
+Cartography,Mapmaking,synonym,same_synset
+Cassette Players,Tape decks,near2,sibling
+Catan,Settlers game,not_linked,
+Catfish,Siluriformes,not_linked,
+Cauliflower,Colewort,near2,sibling
+Caves,Caverns,hyper1,hyponym
+Cedar Trees,Cedrus,not_linked,
+Celery with peanut butter,Ants on a log,not_linked,
+Cellos,Violoncellos,synonym,same_synset
+Centipedes,Chilopoda,not_linked,
+Chainsaws,Power saws,hyper1,hypernym
+Chairs,Seats,not_linked,
+Challah,Twist bread,not_linked,
+Checkers,Draughts,synonym,same_synset
+Cheerios,Oat cereal,not_linked,
+Cheesecake,Curd cake,not_linked,
+Chemistry,Chemical science,synonym,same_synset
+Chemists,Apothecaries,synonym,same_synset
+Cherries,Drupes,hyper1,hypernym
+Cherry Blossom Trees,Sakura,not_linked,
+Chess,Chaturanga,not_linked,
+Chia Seed Puddings,Chia dessert,not_linked,
+Chili,Chili con carne,synonym,same_synset
+Chimpanzees,Chimps,synonym,same_synset
+Chinchillas,Rodentia,not_linked,
+Chipmunks,Ground squirrels,near2,sibling
+Chips Ahoy!,Chocolate chip cookies,not_linked,
+Chives,Scythes,not_linked,
+Chrysanthemums,Mums,hyper1,hyponym
+Ciabatta,Slipper bread,not_linked,
+Cinnamon Rolls,Sticky buns,near2,sibling
+Clafoutis,Batter cake,not_linked,
+Clamps,Vises,near2,sibling
+Clams,Bivalves,not_linked,
+Classics,Greco-Roman antiquity,not_linked,
+Cleaners,Cleaning staff,not_linked,
+Cliffs,Precipices,hyper1,hyponym
+Closure,Ending,hyper1,hypernym
+Cloud Watching,Nephelococcygia,not_linked,
+Cloves,Syzygium aromaticum,synonym,same_synset
+Clue,Cluedo,not_linked,
+Coaches,Trainers,hyper1,hypernym
+Coasters,Bev-mats,not_linked,
+Cobblers,Fruit desserts,not_linked,
+Cobras,Najas,not_linked,
+Cocoa Powder,Cacao,not_linked,
+Coconut Flour,Coconut powder,not_linked,
+Coconut Macaroons,Coconut morsels,not_linked,
+Coconut Milk,Nariyal,not_linked,
+Codenames,Party word game,not_linked,
+Coffee Cakes,Kaffeekuchen,not_linked,
+Cognitive Science,Mind studies,not_linked,
+Coleslaw,Slaw,synonym,same_synset
+Collaboration,Partnership,not_linked,
+Comedy Literature,Humorous writing,not_linked,
+Community,Fellowship,not_linked,
+Compasses,Direction-finders,not_linked,
+Compassion,Kind-heartedness,near2,sibling
+Composing Music,Musical composition,not_linked,
+Composting,Humus-making,not_linked,
+Coneflowers,Echinacea,not_linked,
+Conga Drums,Tumbadoras,not_linked,
+Contentment,Gratification,not_linked,
+Continental Shelves,Submarine platforms,not_linked,
+Cool Breezes,Gentle winds,not_linked,
+Coriander,Cilantro,synonym,same_synset
+Corn Flakes,Breakfast cereal,not_linked,
+Cornbread,Johnnycake,hyper1,hyponym
+Cornmeal,Maize flour,not_linked,
+Cosmic Brownies,Fudge brownies,not_linked,
+Cosplay,Costume play,not_linked,
+Cottage Cheese,Curds and whey,not_linked,
+Cotton Candy,Fairy floss,not_linked,
+Country Music,Hillbilly music,hyper1,hyponym
+Courage,Bravery,synonym,same_synset
+Couscous,Semolina,not_linked,
+Cranberries,Vaccinium,not_linked,
+Crayfish,Crawfish,synonym,same_synset
+Creativity,Ingenuity,hyper1,hyponym
+Creme Brulee,Burnt cream,not_linked,
+Crepes,Pancakes,hyper1,hypernym
+Cribbage,Pegging game,not_linked,
+Cricket,Wicket game,not_linked,
+Criminology,Penology,hyper1,hyponym
+Crocheting,Yarn craft,not_linked,
+Crocodiles,Crocs,not_linked,
+Croquet,Lawn game,not_linked,
+Cross-country Skiing,Nordic skiing,not_linked,
+Cross-stitching,Needlepoint,not_linked,
+CrossFit,High-intensity workout,not_linked,
+Crows,Corvids,not_linked,
+Crumbles,Fruit crumbles,not_linked,
+Cucumbers,Gherkins,hyper1,hyponym
+Curries,Spiced stews,not_linked,
+Cuttlefish,Sepia,not_linked,
+Cymbals,Percussion plates,not_linked,
+Dahlias,Georginas,not_linked,
+Damselflies,Zygoptera,not_linked,
+Dandelions,Blowballs,synonym,same_synset
+Deep Dish Pizza,Chicago-style pizza,not_linked,
+Desks,Workstations,not_linked,
+Deviled Eggs,Stuffed eggs,synonym,same_synset
+Digital Art,New media art,not_linked,
+Dining Tables,Supper tables,not_linked,
+Disc Golf,Frolf,not_linked,
+Disco Music,Dance-floor music,not_linked,
+Documentary Series,Docuseries,not_linked,
+Dominoes,Bones,not_linked,
+Donuts,Crullers,near2,sibling
+Doors,Portals,near2,sibling
+Double Basses,Contrabasses,synonym,same_synset
+Dragon Fruits,Pitaya,not_linked,
+Dragon's Blood Trees,Dracaena cinnabari,not_linked,
+Dragonflies,Mosquitohawks,not_linked,
+Drama Literature,Plays,not_linked,
+Drama Movies,Dramatic films,not_linked,
+Dresses,Frocks,synonym,same_synset
+Drills,Borers,hyper1,hyponym
+Drivers,Chauffeurs,hyper1,hyponym
+Drum Kits,Trap sets,not_linked,
+Dryers,Tumblers,not_linked,
+Duct Tape,Gaffer tape,not_linked,
+Dumplings,Dough balls,not_linked,
+Dunes,Sandhills,not_linked,
+Dungeons & Dragons,Tabletop RPG,not_linked,
+Duvets,Bed coverings,not_linked,
+Eagles,Birds of prey,not_linked,
+Early Modern Period,Post-medieval era,not_linked,
+Earrings,Studs,not_linked,
+Ears of Corn,Maize cobs,not_linked,
+Earth,Terra,not_linked,
+Economics,Fiscal science,not_linked,
+Economists,Financial analysts,not_linked,
+Edamame,Soybean pods,not_linked,
+Editors,Redactors,hyper1,hyponym
+Education,Pedagogy,synonym,same_synset
+Egg Noodles,Yolk pasta,not_linked,
+Electric Guitars,Six-strings,not_linked,
+Electrical Engineering,Power engineering,not_linked,
+Electricians,Linemen,not_linked,
+Electronic Keyboards,Electronic synths,not_linked,
+Elevators,Lifts,synonym,same_synset
+Elm Trees,Ulmus,not_linked,
+Empathy,Empathic concern,not_linked,
+Energy Balls,Protein bites,not_linked,
+English Muffins,Toaster muffins,not_linked,
+Enthusiasm,Eagerness,hyper1,hyponym
+Envelopes,Wrappers,other_direct,sense:derivation;sense:other
+Environmental Engineering,Eco-engineering,not_linked,
+Environmental Science,Ecology,synonym,same_synset
+Epiphanies,Realizations,not_linked,
+Escape Rooms,Puzzle games,not_linked,
+Essays,Discourses,not_linked,
+Etching,Intaglio,not_linked,
+Ethics,Moral philosophy,synonym,same_synset
+Euphoria,Ecstasy,not_linked,
+Excitement,Exhilaration,synonym,same_synset
+Extension Cords,Power cables,not_linked,
+Eyeglasses,Spectacles,synonym,same_synset
+Fables,Parables,synonym,same_synset
+Falafel,Chickpea balls,not_linked,
+Family Movies,All-ages films,not_linked,
+Fantasy Movies,Mythic films,not_linked,
+Fennec Foxes,Desert foxes,not_linked,
+Fennel,Foeniculum,not_linked,
+Fenugreek,Trigonella,not_linked,
+Ferns,Pteridophytes,hyper1,hypernym
+Fiddle Leaf Figs,Ficus lyrata,not_linked,
+Filmmaking,Cinematography,not_linked,
+Financiers,Almond cakes,not_linked,
+Finches,Seed-eaters,not_linked,
+Fir Trees,Abies,not_linked,
+Fire Ants,Solenopsis,not_linked,
+Fire Extinguishers,Quenchers,not_linked,
+Fishing,Angling,hyper1,hyponym
+Fjords,Inlets,hyper1,hypernym
+Flan,Custard tart,not_linked,
+Flashlights,Torches,synonym,same_synset
+Flemish Giants,Large rabbits,not_linked,
+Flour Tortillas,Wraps,not_linked,
+Fluffy Clouds,Cumulus,not_linked,
+Flying Drones,UAV operation,not_linked,
+Focaccia,Flatbread,not_linked,
+Focus,Concentration,hyper1,hypernym
+Folders,Binders,not_linked,
+Folklore,Mythos,not_linked,
+Food Coloring,Edible dye,not_linked,
+Foraging,Gathering,not_linked,
+Forests,Woods,synonym,same_synset
+Forgiveness,Absolution,not_linked,
+French Fries,Pommes frites,not_linked,
+Friendship,Companionship,hyper1,hyponym
+Frilled Sharks,Chlamydoselachus,not_linked,
+Frisson,Shiver,synonym,same_synset
+Frosting,Icing,synonym,same_synset
+Fruit Snacks,Gummy snacks,not_linked,
+Fugues,Counterpoint music,not_linked,
+Funk Music,Soul music,not_linked,
+Futurism,Avant-garde art,not_linked,
+Game Design,Ludology,not_linked,
+Game Shows,Quiz shows,not_linked,
+Garam Masala,Spice blend,not_linked,
+Garden Hoses,Water pipes,not_linked,
+Gardenias,Cape jasmine,hyper1,hyponym
+Garlic,Stinking rose,not_linked,
+Gecko Lizards,Wall-climbers,not_linked,
+Geese,Ganders,not_linked,
+Gelato,Italian ice cream,not_linked,
+Genealogy,Ancestry,hyper1,hyponym
+Geography,Earth science,hyper1,hypernym
+Geraniums,Cranesbills,hyper1,hyponym
+Gerbils,Jirds,hyper1,hyponym
+Gerenuks,Giraffe gazelles,not_linked,
+Geysers,Erupting springs,not_linked,
+Ghee,Clarified butter,hyper1,hypernym
+Giant Isopods,Bathynomus giganteus,not_linked,
+Ginger Ale Soda,Ginger beer,not_linked,
+Gingerbread,Spice bread,not_linked,
+Ginkgo Trees,Maidenhair trees,not_linked,
+Giraffes,Camelopards,synonym,same_synset
+Glaciers,Ice sheets,not_linked,
+Gladiolus,Sword lilies,synonym,same_synset
+Glassblowing,Lampworking,not_linked,
+Glasswing Butterflies,Greta oto,not_linked,
+Glistening Dewdrops,Morning dew,not_linked,
+Go,Weiqi,not_linked,
+Goat Cheese,Chèvre,not_linked,
+Goliath Beetles,Goliathus,not_linked,
+Gorges,Canyons,near2,sibling
+Gouda,Stolwijk cheese,not_linked,
+Goulash,Meat stew,not_linked,
+Graffiti Art,Street art,not_linked,
+Graham Crackers,Digestive biscuits,not_linked,
+Granola Bars,Cereal bars,not_linked,
+Grape Soda,Purple soda,not_linked,
+Grapefruits,Shaddocks,near2,sibling
+Graphic Design,Visual communication,hyper1,hypernym
+Grease Ants,Thief ants,not_linked,
+Green Beans,String beans,hyper1,hyponym
+Green Bell Peppers,Sweet peppers,not_linked,
+Grizzly Bears,Silvertip bears,not_linked,
+Ground Beef,Minced meat,not_linked,
+Habaneros,Hot chili,not_linked,
+Haddock,Melanogrammus,not_linked,
+Halibut,Flatfish,hyper1,hypernym
+Halloumi,Grilling cheese,not_linked,
+Halva,Sesame candy,not_linked,
+Ham,Cured pork,not_linked,
+Hamburgers,Burgers,synonym,same_synset
+Hammerhead Sharks,Sphyrnidae,not_linked,
+Hammers,Mallets,synonym,same_synset
+Handbags,Purses,synonym,same_synset
+Handball,Team sport,not_linked,
+Hangers,Clothes-hangers,hyper1,hyponym
+Harmonicas,Mouth organs,synonym,same_synset
+Harps,Lyres,hyper1,hyponym
+Havarti,Danish cheese,not_linked,
+Hawaiian Pizzas,Pineapple pizza,not_linked,
+Hazelnut Flavor,Filbert,not_linked,
+Heavy Metal Music,Metal music,not_linked,
+Hedgehogs,Urchins,not_linked,
+Hematite,Iron ore,hyper1,hypernym
+Herbal Tea,Tisanes,hyper1,hyponym
+Herbalism,Herbology,not_linked,
+Hercules Beetles,Dynastes,not_linked,
+Hermit Crabs,Paguroidea,not_linked,
+Hibiscus,Rose mallow,hyper1,hyponym
+Highlighters,Markers,hyper1,hypernym
+Hip Hop Dancing,Street dance,not_linked,
+Hip Hop Music,Rap music,not_linked,
+Historical Fiction,Period fiction,not_linked,
+Holly Trees,Ilex,not_linked,
+Homebrewing,Zymurgy,not_linked,
+Homesteading,Self-sufficiency,not_linked,
+Honesty,Truthfulness,hyper1,hyponym
+Honey,Nectar,not_linked,
+Honey Bees,Apis,not_linked,
+Honeydew Melons,Green melons,not_linked,
+Hoodies,Hooded sweatshirts,not_linked,
+Hoopoes,Upupidae,not_linked,
+Horchata,Tiger nut milk,not_linked,
+Hornbills,Bucerotidae,not_linked,
+Horror Literature,Gothic fiction,not_linked,
+Horses,Steeds,not_linked,
+Horseshoe Bats,Rhinolophidae,not_linked,
+Horseshoe Crabs,Limulidae,not_linked,
+Hot Chocolate,Hot cocoa,not_linked,
+Hot Dogs,Wieners,synonym,same_synset
+Hot Fudge,Chocolate syrup,not_linked,
+Hot Springs,Thermal springs,synonym,same_synset
+House Music,Electronic dance,not_linked,
+Hummus,Chickpea dip,not_linked,
+Humor,Wittiness,synonym,same_synset
+Hydrangeas,Hortensias,hyper1,hyponym
+Hygge,Coziness,not_linked,
+Ice Cream Cones,Cornets,not_linked,
+Ice Cream Sundaes,Parfaits,not_linked,
+Iced Tea,Sweet tea,not_linked,
+Iguanas,Lizards,near2,ancestor2
+Imagination,Fancy,hyper1,hyponym
+Immunology,Immune science,not_linked,
+Impressionism,Light painting,not_linked,
+Indie Music,Independent music,not_linked,
+Injera,Sourdough flatbread,not_linked,
+Inline Skating,Rollerblading,not_linked,
+Integrity,Principled,not_linked,
+Interior Design,Decorating,not_linked,
+International Relations,Global politics,not_linked,
+Irises,Fleur-de-lis,synonym,same_synset
+Ironing Boards,Pressing boards,not_linked,
+Islands,Isles,hyper1,hyponym
+Italian Ice,Water ice,not_linked,
+Jacaranda Trees,Blue trumpet trees,not_linked,
+Jade,Nephrite,not_linked,
+Jalapenos,Hot peppers,near2,ancestor2;sibling
+Janitors,Custodians,hyper1,hypernym
+Jasmine,Jessamine,hyper1,hyponym
+Jeans,Denim,synonym,same_synset
+Jello,Gelatin,near2,ancestor2
+Jelly,Preserves,hyper1,hypernym
+Jelly Beans,Sugar candies,near2,sibling
+Jigsaw Puzzles,Dissection puzzles,not_linked,
+Joshua Trees,Yucca brevifolia,synonym,same_synset
+Journalists,Reporters,not_linked,
+Judo,Gentle way,not_linked,
+Juggling,Object manipulation,not_linked,
+Jumpsuits,Coveralls,not_linked,
+Juniper Trees,Juniperus,not_linked,
+Jupiter,Gas giant,not_linked,
+Kale,Borecole,synonym,same_synset
+Kangaroos,Marsupials,hyper1,hypernym
+Karate,Empty hand,not_linked,
+Kayaking,Boating,not_linked,
+Ketchup,Catsup,synonym,same_synset
+Key Lime Pies,Citrus tarts,not_linked,
+Kickboxing,Muay Thai,not_linked,
+Kindness,Benevolence,hyper1,hyponym
+Kingfishers,Alcedinidae,not_linked,
+Kitesurfing,Kiteboarding,not_linked,
+Knitting,Needlework,hyper1,hypernym
+Knot Tying,Splicing,not_linked,
+Koalas,Pouched bears,not_linked,
+Kombucha,Tea fungus,not_linked,
+LARPing,Live action role-play,not_linked,
+Lacrosse,Baggataway,not_linked,
+Lagoons,Estuaries,not_linked,
+Lakes,Ponds,hyper1,hyponym
+Lantanas,Shrub verbenas,not_linked,
+Lap Swimming,Pool swimming,not_linked,
+Lapis Lazuli,Lazurite,not_linked,
+Lard,Shortening,near2,sibling
+Lasagna,Pasta casserole,not_linked,
+Late Antiquity,Post-classical era,not_linked,
+Lavender,Elfleaf,not_linked,
+Law,Jurisprudence,synonym,same_synset
+Lawyers,Attorneys,synonym,same_synset
+Layer Cakes,Multi-layer,not_linked,
+Leaf Peeping,Foliage viewing,not_linked,
+Learning a New Language,Polyglottery,not_linked,
+Leatherworking,Tanning,not_linked,
+Legal Dramas,Courtroom dramas,not_linked,
+Legends,Myths,near2,sibling
+Lemonade,Lemon drink,not_linked,
+Lemurs,Strepsirrhines,not_linked,
+Lentils,Pulses,near2,sibling
+Levels,Spirit levels,synonym,same_synset
+Librarians,Curators,not_linked,
+Licorice,Sweetroot,not_linked,
+Lifeguards,Pool guards,not_linked,
+Lilies,Liliaceae,not_linked,
+Limeade,Lime drink,not_linked,
+Limes,Key limes,hyper1,hyponym
+Linguists,Polyglots,synonym,same_synset
+Linzer Tortes,Almond tarts,not_linked,
+Llamas,Lama glama,not_linked,
+Lo-fi music,Low-fidelity music,not_linked,
+Lollipops,Suckers,synonym,same_synset
+Longboarding,Land surfing,not_linked,
+Lotus Flowers,Nelumbo,not_linked,
+Love,Adoration,hyper1,hyponym
+Loyalty,Fidelity,hyper1,hypernym
+Lunar Eclipses,Blood moons,not_linked,
+Lychees,Litchi,synonym,same_synset
+Lyrebirds,Menura,not_linked,
+Macaws,Parrots,hyper1,hypernym
+Mace,Myristica aril,not_linked,
+Machinists,Millwrights,not_linked,
+Mackerel,Scomber,not_linked,
+Macro Photography,Close-up photos,not_linked,
+Madeleines,Shell cakes,not_linked,
+Magic: The Gathering,Collectible card game,not_linked,
+Mail Carriers,Postmen,not_linked,
+Making Snow Angels,Snow imprints,not_linked,
+Malachite,Copper carbonate,not_linked,
+Mallards,Wild ducks,near2,sibling
+Malts,Malted barley,not_linked,
+Manatees,Sea cows,hyper1,hypernym
+Manchego,Spanish cheese,not_linked,
+Mandolins,Lutes,near2,sibling
+Maned Wolves,Chrysocyon,not_linked,
+Mangoes,Mangiferas,not_linked,
+Mangrove Forests,Tidal forests,not_linked,
+Manta Rays,Devilfish,synonym,same_synset
+Mantis Shrimp,Stomatopods,hyper1,hypernym
+Maple Trees,Acer,not_linked,
+Marathon Running,Long-distance running,not_linked,
+Marine Biology,Oceanography,not_linked,
+Marjoram,Origanum majorana,near2,sibling
+Marshmallows,Mallows,not_linked,
+Mascarpone,Cream cheese,hyper1,hypernym
+Mashed Potatoes,Smashed spuds,not_linked,
+Mason Bees,Osmia,not_linked,
+Mastery,Expertise,near2,sibling
+Matcha Lattes,Green tea lattes,not_linked,
+Meatloaf,Ground meat_dish,not_linked,
+Mechanics,Technicians,not_linked,
+Meditation,Contemplation,hyper1,hypernym
+Mentoring,Coaching,not_linked,
+Mesas,Tablelands,hyper1,hypernym
+Metalworking,Smithing,not_linked,
+Meteors,Shooting stars,synonym,same_synset
+Metronomes,Timekeepers,not_linked,
+Milanos,Oval cookies,not_linked,
+Milk Chocolate,Cream chocolate,not_linked,
+Milkshakes,Frappes,hyper1,hyponym
+Milky Quartz,White quartz,not_linked,
+Millipedes,Diplopoda,not_linked,
+Mimas,Saturn I,not_linked,
+Mindfulness,Awareness,not_linked,
+Minimalism,Simplicity,not_linked,
+Mixology,Bartending,not_linked,
+Mochas,Cafe mochas,not_linked,
+Monarch Butterflies,Milkweed butterflies,synonym,same_synset
+Monstera,Swiss cheese plant,not_linked,
+Moon Pies,Marshmallow pies,not_linked,
+Mops,Floor cleaners,not_linked,
+Mosaic,Tessellation,not_linked,
+Moss,Bryophytes,hyper1,hypernym
+Mountain Biking,All-terrain biking,not_linked,
+Mountains,Peaks,not_linked,
+Mousse,Whipped dessert,not_linked,
+Muenster,Alsatian cheese,not_linked,
+Mules,Donkeys,not_linked,
+Multigrain Bread,7-grain bread,not_linked,
+Mural Painting,Wall art,not_linked,
+Mushroom Hunting,Fungus foraging,not_linked,
+Music Theory,Harmonics,not_linked,
+Musicals,Broadway shows,not_linked,
+Musicians,Instrumentalists,synonym,same_synset
+Mussels,Bivalve mollusks,not_linked,
+Mustard Seed,Brassica,not_linked,
+Mythology,Folktales,not_linked,
+Naan Bread,Indian flatbread,not_linked,
+Nail Art,Manicures,not_linked,
+Napkins,Serviettes,synonym,same_synset
+Natural Arches,Stone arches,not_linked,
+Nautiluses,Cephalopods,hyper1,hypernym
+Nebulae,Star clouds,not_linked,
+Necklaces,Chokers,hyper1,hyponym
+Nectarines,Fuzzless peaches,not_linked,
+Neoclassicism,Classical revival,not_linked,
+Neptune,Ice giant,not_linked,
+Neuroscience,Brain science,hyper1,hyponym
+Newts,Efts,hyper1,hyponym
+Nostalgia,Reminiscence,not_linked,
+Nougat,Torrone,not_linked,
+Nurses,Caregivers,hyper1,hypernym
+Nutmeg,Myristica,not_linked,
+Nutter Butters,Peanut butter cookies,not_linked,
+Nutty Buddies,Wafer bars,not_linked,
+Oak Trees,Hardwoods,not_linked,
+Oat Milk,Oat drink,not_linked,
+Oatmeal Creme Pies,Sandwich cookies,not_linked,
+Oboes,Shawms,hyper1,hyponym
+Obsidian,Volcanic glass,hyper1,hypernym
+Ocean Sunfish,Mola mola,not_linked,
+Oceanic Trenches,Hadal zones,not_linked,
+Oil Painting,Canvas painting,not_linked,
+Okapi,Forest giraffes,not_linked,
+Okra,Lady's fingers,not_linked,
+Old World Fruit Bats,Megabats,not_linked,
+Olive Oil,Sweet oil,near2,sibling
+Olives,Olea,not_linked,
+Onion Rings,Fried onions,not_linked,
+Opals,Hydrated silica,not_linked,
+Opera,Musical drama,hyper1,hyponym
+Optimism,Hopefulness,near2,sibling
+Orange Soda,Fanta,not_linked,
+Orchid Mantises,Hymenopus,not_linked,
+Oregano,Wild marjoram,synonym,same_synset
+Oreos,Cream-filled cookies,not_linked,
+Organization,Arrangement,synonym,same_synset
+Origami,Paper folding,not_linked,
+Ostriches,Ratites,hyper1,hypernym
+Ovens,Kilns,not_linked,
+Pad Thai,Stir-fried noodles,not_linked,
+Paint Rollers,Cylinders,near2,ancestor2
+Paintbrushes,Applicators,hyper1,hypernym
+Pajamas,Nightwear,hyper1,hypernym
+Paleontologists,Fossil hunters,not_linked,
+Paleontology,Fossilology,synonym,same_synset
+Palm Trees,Arecaceae,not_linked,
+Panda Bears,Giant pandas,synonym,same_synset
+Pandemic,Widespread epidemic,not_linked,
+Paneer,Farmer cheese,not_linked,
+Pangolins,Scaly anteaters,synonym,same_synset
+Panna Cotta,Cooked cream,not_linked,
+Pansies,Garden violas,not_linked,
+Paper,Stationery,near2,ancestor2
+Paper Clips,Fasteners,near2,ancestor2
+Parakeets,Budgies,hyper1,hyponym
+Paralegals,Legal assistants,synonym,same_synset
+Paramedics,EMTs,not_linked,
+Parsley,Petroselinum,not_linked,
+Passion Fruits,Passiflora,not_linked,
+Patience,Forbearance,synonym,same_synset
+Patios,Outdoor terraces,not_linked,
+Patterns,Designs,synonym,same_synset
+Pavements Ants,Tetramorium,not_linked,
+Peaches,Persian apples,not_linked,
+Peacocks,Peafowl,hyper1,hypernym
+Pencils,Graphite sticks,not_linked,
+Peninsulas,Headlands,not_linked,
+Penne,Quills,not_linked,
+Pens,Writing instruments,not_linked,
+Peonies,Paeonia,not_linked,
+Pepperoni Pizzas,Salami pies,not_linked,
+Performing Arts Studies,Dramaturgy,not_linked,
+Pesto,Basil sauce,not_linked,
+Petunias,Solanaceae,not_linked,
+Phase 10,Card rummy game,not_linked,
+Pheasant,Phasianus,not_linked,
+Philosophy,Metaphysics,hyper1,hyponym
+Photorealism,Hyperrealism,not_linked,
+Physics,Natural science,hyper1,hypernym
+Picture Frames,Borders,other_direct,mero_part
+Pillows,Cushions,hyper1,hypernym
+Pilots,Aviators,hyper1,hypernym
+Pinball,Flipper game,not_linked,
+Pine Trees,Conifers,hyper1,hypernym
+Pineapple Juice,Ananas juice,not_linked,
+Pipefish,Syngnathinae,not_linked,
+Pita Bread,Pocket bread,not_linked,
+Pitcher Plants,Sarracenia,not_linked,
+Placemats,Table mats,not_linked,
+Plateaus,High plains,not_linked,
+Platypuses,Duckmoles,not_linked,
+Playwriting,Scripting,not_linked,
+Pliers,Pincers,near2,sibling
+Plumbers,Pipefitters,not_linked,
+Poached Eggs,Cod-dled eggs,not_linked,
+Poblano Peppers,Ancho chili,not_linked,
+Pocket Watches,Fob watches,not_linked,
+Poetry Slams,Spoken word,not_linked,
+Poetry Writing,Verse,not_linked,
+Pointillism,Stippling,not_linked,
+Polar Bears,Ice bears,synonym,same_synset
+Political Science,Poly-sci,not_linked,
+Polo Shirts,Tennis shirts,not_linked,
+Pop Art,Neo-Dadaism,not_linked,
+Popcorn,Parched corn,not_linked,
+Poplar Trees,Populus,not_linked,
+Poppies,Papaver,not_linked,
+Poppy Seed,Papaver somniferum,other_direct,holo_part
+Popsicles,Ice lollies,synonym,same_synset
+Pork Chops,Cutlets,not_linked,
+Post-War Boom,Mid-century era,not_linked,
+Potato Bread,Tater bread,not_linked,
+Potato Salads,Side-dish,not_linked,
+Pothos,Epipremnum,not_linked,
+Potter Wasps,Eumeninae,not_linked,
+Powdered Sugar,Confectioner's sugar,not_linked,
+Power Walking,Speed walking,not_linked,
+Praying Mantises,Mantids,hyper1,hypernym
+Prehistory,Before written history,not_linked,
+Prepared Mustard,Condiment,not_linked,
+Pretzels,Breztels,not_linked,
+Pride,Dignity,hyper1,hyponym
+Printers,Imprinters,not_linked,
+Protea Flowers,Sugarbushes,not_linked,
+Provolone,Stretched-curd cheese,not_linked,
+Psychology,Mind science,not_linked,
+Public Health,Community health,not_linked,
+Pulled Pork,Smoked pork,not_linked,
+Purpose,Intention,synonym,same_synset
+Putty Knives,Scrapers,not_linked,
+Puzzle Video Games,Brain-teasers,not_linked,
+Pyrite,Fool's gold,synonym,same_synset
+Quail Meat,Coturnix,not_linked,
+Quasars,Quasi-stellar objects,not_linked,
+Quiches,Savory tarts,not_linked,
+Quilts,Comforters,synonym,same_synset
+Quokkas,Short-tailed wallabies,not_linked,
+Raccoons,Wash-bears,not_linked,
+Racing Video Games,Driving sims,not_linked,
+Radishes,Root vegetables,hyper1,hypernym
+Rafflesia Flowers,Rafflesia arnoldii,not_linked,
+Rakes,Garden claws,not_linked,
+Raspberries,Berry brambles,not_linked,
+Rats,Rodents,hyper1,hypernym
+Red Bell Peppers,Capsicums,not_linked,
+Red Foxes,Vixens,near2,sibling
+Red Onions,Purple onions,synonym,same_synset
+Red Pandas,Lesser pandas,synonym,same_synset
+Red Velvet Cakes,Cocoa-cakes,not_linked,
+Red Wine Vinegar,Vinaigre,not_linked,
+Red Wolves,Canis rufus,not_linked,
+Redwood Trees,Sequoia,not_linked,
+Refrigerators,Fridges,hyper1,hyponym
+Relief,Respite,synonym,same_synset
+Remote Controls,Zappers,not_linked,
+Renaissance Art,Quattrocento,not_linked,
+Reverence,Awe,synonym,same_synset
+Rhinoceroses,Rhinos,synonym,same_synset
+Rice Cakes,Mochi,not_linked,
+Rice Puddings,Kheer,not_linked,
+Ricotta,Whey cheese,not_linked,
+Riddles,Conundrums,synonym,same_synset
+Rings,Bands,not_linked,
+Risk,Strategy board game,not_linked,
+River Deltas,Embankments,not_linked,
+River Otters,Water otters,not_linked,
+Road Cycling,Bicycling,not_linked,
+Roast Beef,Sunday roast,not_linked,
+Roasted Vegetables,Baked veggies,not_linked,
+Robes,Gowns,not_linked,
+Rococo Art,Late Baroque,not_linked,
+Romantic Music,Romanticism,not_linked,
+Root Beer Floats,Ice cream floats,not_linked,
+Root Beer Soda,Sarsaparilla,not_linked,
+Roses,Rosa,not_linked,
+Rosy Maple Moths,Dryocampa,not_linked,
+Rowing,Sculling,hyper1,hyponym
+Rubies,Red corundum,not_linked,
+Rubik's Cubes,Twist puzzles,not_linked,
+Rugby,Rugger,synonym,same_synset
+Rye Bread,Black bread,hyper1,hyponym
+Safety Goggles,Eye protection,not_linked,
+Saiga Antelopes,Saiga tatarica,not_linked,
+Salsa Dancing,Cuban dance,not_linked,
+Sand Dollars,Sea biscuits,not_linked,
+Sandals,Thongs,hyper1,hyponym
+Sapphires,Blue corundum,not_linked,
+Satire,Lampoon,other_direct,sense:derivation
+Satisfaction,Fulfillment,hyper1,hyponym
+Sausages,Bangers,near2,ancestor2
+Saxophones,Saxes,synonym,same_synset
+Scallops,Pectinidae,not_linked,
+Science Fiction Literature,Sci-fi,not_linked,
+Scissors,Shears,hyper1,hyponym
+Scones,Biscuits,near2,sibling
+Scootering,Gliding,not_linked,
+Scrapbooking,Keepsake craft,not_linked,
+Screen Printing,Silkscreening,not_linked,
+Screenwriting,Scriptwriting,not_linked,
+Scuba Diving,Underwater diving,not_linked,
+Sculpting,Carving,not_linked,
+Sea Anemones,Actin-iaria,not_linked,
+Sea Cucumbers,Holothuroidea,not_linked,
+Sea Lions,Pinnipeds,not_linked,
+Sea shanties,Work songs,not_linked,
+Seahorses,Hippocampus,not_linked,
+Seaweed Snacks,Nori,not_linked,
+Secretarybirds,Sagittarius,not_linked,
+Sesame Oil,Gingelly oil,not_linked,
+Shasta Daisies,Leucanthemum,not_linked,
+Shaved Ice,Snow cones,not_linked,
+Sheep,Ewes,not_linked,
+Sheet Cakes,Slab cakes,not_linked,
+Shepherd's Pies,Cottage pies,not_linked,
+Shortbread,Butter cookies,hyper1,hypernym
+Shower Curtains,Liners,not_linked,
+Shuffleboard,Shovel-board,not_linked,
+Sichuan Peppercorns,Prickly ash,not_linked,
+Singing,Vocalizing,synonym,same_synset
+Skimboarding,Sand-surfing,not_linked,
+Skip-Bo,Sequencing card game,not_linked,
+Skunks,Polecats,synonym,same_synset
+Slide Rules,Slipsticks,synonym,same_synset
+Slugs,Shell-less snails,not_linked,
+Slushies,Icees,not_linked,
+Smartphones,Mobile phones,hyper1,hypernym
+Smoked Paprika,Pimenton,not_linked,
+Smoothies,Fruit shakes,not_linked,
+Snails,Gastropods,hyper1,hypernym
+Snapdragons,Antirrhinum,not_linked,
+Sneakers,Training shoes,not_linked,
+Snow Leopards,Ounces,synonym,same_synset
+Snowboarding,Boarding,not_linked,
+Soap Making,Saponification,not_linked,
+Soccer,Football,hyper1,hypernym
+Social Work,Social services,hyper1,hypernym
+Sociology,Social science,hyper1,hypernym
+Socks,Hosiery,hyper1,hypernym
+Softball,Kitten ball,not_linked,
+Software Developers,Programmers,not_linked,
+Sonatas,Instrumental solos,not_linked,
+Songwriting,Lyricism,not_linked,
+Sorbet,Sherbet,not_linked,
+Souffles,Egg puffs,not_linked,
+Soy Milk,Soya drink,not_linked,
+Soy Sauce,Shoyu,not_linked,
+Spades,Shovels,near2,ancestor2;sibling
+Spaghetti Bolognese,Ragu,not_linked,
+Sparkling Water,Seltzer,synonym,same_synset
+Sparrows,Passeridae,not_linked,
+Speakers,Loudspeakers,synonym,same_synset
+Speed Skating,Ice racing,not_linked,
+Spinach,Leafy green,not_linked,
+Sponges,Scourers,not_linked,
+Spontaneity,Impulsiveness,not_linked,
+Sprinkles,Jimmies,synonym,same_synset
+Stag Beetles,Lucanidae,not_linked,
+Stained Glass,Leaded glass,not_linked,
+Stair Climbing,Step aerobics,not_linked,
+Stairs,Staircase,hyper1,hypernym
+Stalagmites,Cave formations,not_linked,
+Stand-up Comedy,Monologues,not_linked,
+Stand-up Paddleboarding,SUP,not_linked,
+Staplers,Fastening tools,not_linked,
+Star Anise,Illicium,not_linked,
+Star Clusters,Stellar groups,not_linked,
+Star Fruits,Carambola,synonym,same_synset
+Starfish,Sea stars,synonym,same_synset
+Statistics,Data analysis,not_linked,
+Steak,Beefsteak,hyper1,hyponym
+Steamed Vegetables,Blanched veggies,not_linked,
+Stir-fries,Wok cooking,not_linked,
+Strategy Video Games,RTS,not_linked,
+Strawberries,Berries,hyper1,hypernym
+Street Photography,Candid photos,not_linked,
+Sudoku Puzzles,Number puzzles,not_linked,
+Sugar Cookies,Jumbles,not_linked,
+Sugar Gliders,Petaurus,not_linked,
+Sumac,Tanner's sumac,not_linked,
+Sunbathing,Sun tanning,not_linked,
+Sunrise,Dawn,synonym,same_synset
+Swamps,Marshes,near2,sibling
+Swans,Cygnet,hyper1,hyponym
+Sweaters,Pullovers,hyper1,hyponym
+Sweet Muffins,Cupcakes,not_linked,
+Swimsuits,Bathing suits,synonym,same_synset
+Swing Dancing,Jitterbug,not_linked,
+Symphonies,Orchestral pieces,not_linked,
+Synchronicity,Meaningful coincidence,not_linked,
+Synchronized Swimming,Artistic swimming,not_linked,
+Synthesizers,Keyboards,not_linked,
+Tablets,Slates,not_linked,
+Tacos,Tortilla shells,not_linked,
+Taiga,Boreal forest,not_linked,
+Tailors,Seamstresses,near2,sibling
+Tambourines,Jingles,not_linked,
+Tango Dancing,Argentine dance,not_linked,
+Tape Dispensers,Scotch holders,not_linked,
+Tapirs,Jungle hogs,not_linked,
+Tasmanian Devils,Sarcophilus,not_linked,
+Teachers,Educators,hyper1,hypernym
+Teamwork,Cooperation,hyper1,hypernym
+Techno Music,EDM,not_linked,
+Tectonic Plates,Lithospheric plates,not_linked,
+Teff,Eragrostis,not_linked,
+Telescopes,Spyglasses,not_linked,
+Telestrations,Drawing telephone game,not_linked,
+Televisions,TVs,synonym,same_synset
+Tempeh,Fermented soy,not_linked,
+The Age of Enlightenment,Age of Reason,not_linked,
+The Andromeda Galaxy,Messier 31,not_linked,
+The Aztec Empire,Mexica Empire,not_linked,
+The Big Dipper,Ursa Major,not_linked,
+The Digital Age,Computer era,not_linked,
+The Feeling of Cool Water,Refreshing dip,not_linked,
+The Feeling of Warm Sand,Hot sand,not_linked,
+The Game of Life,Milton Bradley classic,not_linked,
+The Gilded Age,Late 19th C. America,not_linked,
+The Golden Age of Piracy,Buccaneer era,not_linked,
+The Industrial Revolution,Machine Age,not_linked,
+The Information Age,Data era,not_linked,
+The Iron Age,Pre-Roman era,not_linked,
+The Mayan Civilization,Mesoamerican culture,not_linked,
+The Milky Way Galaxy,Our galaxy,not_linked,
+The Regency Era,British history,not_linked,
+The Roaring Twenties,Jazz Age,not_linked,
+The Scent of Baking Bread,Yeast aroma,not_linked,
+The Scent of Flowers,Fragrance,not_linked,
+The Scent of a Campfire,Woodsmoke,not_linked,
+The Sound of Ocean Waves,Surf sounds,not_linked,
+The Stone Age,Paleolithic,not_linked,
+The Viking Age,Norse era,not_linked,
+The Wild West,American Frontier,not_linked,
+Theology,Religious studies,not_linked,
+Thin Mints,Mint cookies,not_linked,
+Thrifting,Second-hand shopping,not_linked,
+Thriller Movies,Suspense films,not_linked,
+Thyme,Garden thyme,not_linked,
+Tights,Leggings,not_linked,
+Timor Pythons,Pythons,not_linked,
+Tiramisu,Pick-me-up,not_linked,
+Titan Arums,Amorphophallus titanum,synonym,same_synset
+Toffee,Hard crack,not_linked,
+Tomato Juice,Lycopene drink,not_linked,
+Toolboxes,Chests,hyper1,hypernym
+Toothbrushes,Bristle brushes,near2,sibling
+Topaz,Precious stone,not_linked,
+Tourmaline,Schorl,hyper1,hyponym
+Towels,Cloths,near2,ancestor2
+Trail Mix,Gorp,not_linked,
+Trampolining,Rebounding,not_linked,
+Traveling,Journeying,hyper1,hyponym
+Triathlons,Multi-sport,not_linked,
+Trifles,Custard desserts,not_linked,
+Trivia,Factoids,not_linked,
+Trombones,Horns,near2,sibling
+True Crime,Non-fiction crime,not_linked,
+Truffles,Fungi,not_linked,
+Trumpets,Cornet horns,not_linked,
+Tubas,Bass horns,synonym,same_synset
+Tulips,Gesneriana,not_linked,
+Tumbling,Acrobatics,synonym,same_synset
+Tundra,Arctic biome,not_linked,
+Turmeric,Indian saffron,not_linked,
+Turnovers,Hand pies,not_linked,
+Turntablism,DJing,not_linked,
+Turquoise,Phosphate mineral,not_linked,
+Twinkies,Sponge cakes,hyper1,hypernym
+Twister,Physical skill game,not_linked,
+Ukuleles,Ukes,synonym,same_synset
+Umbrellas,Brollies,hyper1,hyponym
+Uno,Matching card game,not_linked,
+Upside-Down Cakes,Inverted cakes,not_linked,
+Utility Knives,Box cutters,not_linked,
+Vacuum Cleaners,Hoovers,hyper1,hyponym
+Valleys,Dales,not_linked,
+Vanilla,Orchid extract,not_linked,
+Vaporwave,Microgenre,not_linked,
+Vegan Cheese Pizza,Dairy-free pizza,not_linked,
+Vegetable Oil,Cooking oil,hyper1,hyponym
+Veggie Straws,Vegetable sticks,not_linked,
+Venison,Deer meat,not_linked,
+Venus,Morning star,not_linked,
+Venus Flytraps,Dionaea,not_linked,
+Vests,Waistcoats,synonym,same_synset
+Videography,Video production,not_linked,
+Violas,Tenor violins,not_linked,
+Visiting Aquariums,Marine life viewing,not_linked,
+Visiting Zoos,Animal parks,not_linked,
+Volcanoes,Magma vents,not_linked,
+Volleyball,Net sport,not_linked,
+Volunteering,Service,not_linked,
+Wabi-sabi,Imperfect beauty,not_linked,
+Waffles,Gridle cakes,not_linked,
+Walking Leaves,Phylliidae,not_linked,
+Wallets,Billfolds,synonym,same_synset
+Walnuts,Jove's nuts,not_linked,
+Walruses,Tuskers,not_linked,
+Wardrobes,Armoires,hyper1,hyponym
+Watches,Timepieces,hyper1,hypernym
+Watercolor Painting,Aquarelle,not_linked,
+Waterfalls,Cascades,hyper1,hyponym
+Watering Cans,Sprinklers,not_linked,
+Watermelons,Citrullus,not_linked,
+Weightlifting,Powerlifting,not_linked,
+Welders,Metal-joiners,not_linked,
+Welwitschia Mirabilis,Living fossil,not_linked,
+Werewolf,Mafia game,not_linked,
+Western Calligraphy,Penmanship,not_linked,
+Western Movies,Cowboy films,not_linked,
+White Chocolate Brownies,Blondies,not_linked,
+White Pepper,Piper album,not_linked,
+White Vinegar,Distilled vinegar,not_linked,
+White-tailed Deer,Odocoileus,not_linked,
+Wild Rice,Zizania,not_linked,
+Wisdom,Sagacity,hyper1,hyponym
+Wolverines,Skunk bears,synonym,same_synset
+Wombats,Vombatidae,not_linked,
+Wood Burning,Pyrography,not_linked,
+Woodpeckers,Tree-borers,not_linked,
+Worcestershire Sauce,Perrins,not_linked,
+Word Searches,Find-a-words,not_linked,
+Work Gloves,Gauntlets,not_linked,
+World music,Global music,not_linked,
+Wrenches,Spanners,synonym,same_synset
+Xylophones,Glockenspiels,near2,sibling
+Yahtzee,Dice game,not_linked,
+Yeti Crabs,Kiwaida,not_linked,
+Yo-yos,Toys,hyper1,hypernym
+Young Adult Fiction,YA lit,not_linked,
+Za'atar,Hyssop blend,not_linked,
+Zebras,Striped horses,not_linked,
+Zinnias,Asteraceae,not_linked,
+Zip Ties,Cable ties,not_linked,
+Zoology,Animal science,not_linked,
+the Arizona Cardinals,AZ NFL team,not_linked,
+the Atlanta Braves,ATL baseball team,not_linked,
+the Boston Red Sox,Fenway team,not_linked,
+the Carolina Panthers,CAR NFL team,not_linked,
+the Chicago Cubs,Wrigley team,not_linked,
+the Chicago White Sox,South Side team,not_linked,
+the Detroit Tigers,Motor City team,not_linked,
+the Green Bay Packers,Lambeau team,not_linked,
+the Houston Astros,Minute Maid team,not_linked,
+the Kansas City Chiefs,Arrowhead team,not_linked,
+the Kansas City Royals,Kauffman team,not_linked,
+the Los Angeles Angels,Anaheim team,not_linked,
+the Los Angeles Rams,SoFi team,not_linked,
+the Miami Marlins,FL baseball team,not_linked,
+the Minnesota Twins,Target Field team,not_linked,
+the New York Jets,MetLife team,not_linked,
+the New York Mets,Queens team,not_linked,
+the Pittsburgh Pirates,PNC team,not_linked,
+the San Diego Padres,Petco team,not_linked,
+the San Francisco Giants,Oracle Park team,not_linked,
+the Tampa Bay Rays,Tropicana team,not_linked,

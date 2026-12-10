@@ -1,0 +1,287 @@
+{
+ "run": 10,
+ "oewn_release": "2025-edition (english-wordnet-2025.xml.gz)",
+ "n_pairs_total_slots": 1980,
+ "n_pairs_unique": 1066,
+ "alignment_map_size": 1066,
+ "originals_with_two_different_synonyms": 0,
+ "pairs_with_identical_strings": 0,
+ "pairs_with_shared_token": 133,
+ "strict": {
+  "n": 1066,
+  "coverage": {
+   "both_in_oewn": 386,
+   "orig_in_oewn": 707,
+   "syn_in_oewn": 470
+  },
+  "tier_counts": {
+   "not_linked": 774,
+   "synonym": 115,
+   "hyper1": 130,
+   "other_direct": 5,
+   "near2": 42
+  },
+  "linked_any": 292,
+  "linked_strict_meaning (synonym+hyper1+other_direct)": 250,
+  "relation_type_counts_at_best_tier": {
+   "synonym": {
+    "same_synset": 115
+   },
+   "hyper1": {
+    "hyponym": 70,
+    "hypernym": 60
+   },
+   "other_direct": {
+    "holo_part": 2,
+    "sense:other": 1,
+    "sense:derivation": 2,
+    "mero_part": 1
+   },
+   "near2": {
+    "ancestor2": 11,
+    "sibling": 33
+   }
+  },
+  "relation_types_any": {
+   "same_synset": 115,
+   "hyponym": 70,
+   "hypernym": 60,
+   "holo_part": 2,
+   "ancestor2": 11,
+   "sibling": 33,
+   "sense:other": 1,
+   "sense:derivation": 2,
+   "mero_part": 1
+  },
+  "null_shuffled_200": {
+   "synonym": {
+    "mean": 0.135,
+    "min": 0,
+    "max": 2
+   },
+   "hyper1": {
+    "mean": 0.155,
+    "min": 0,
+    "max": 2
+   },
+   "other_direct": {
+    "mean": 0.05,
+    "min": 0,
+    "max": 1
+   },
+   "near2": {
+    "mean": 0.765,
+    "min": 0,
+    "max": 4
+   },
+   "linked_any": {
+    "mean": 1.105,
+    "min": 0,
+    "max": 5
+   }
+  }
+ },
+ "examples_strict": {
+  "synonym": [
+   [
+    "Abstract Expressionism",
+    "Action painting"
+   ],
+   [
+    "Actors",
+    "Thespians"
+   ],
+   [
+    "Affection",
+    "Fondness"
+   ],
+   [
+    "Alligators",
+    "Gators"
+   ],
+   [
+    "Architects",
+    "Designers"
+   ],
+   [
+    "Avocados",
+    "Alligator pears"
+   ],
+   [
+    "Backpacks",
+    "Rucksacks"
+   ],
+   [
+    "Baking Soda",
+    "Sodium bicarbonate"
+   ]
+  ],
+  "hyper1": [
+   [
+    "Accountants",
+    "Auditors"
+   ],
+   [
+    "Amaranth",
+    "Pigweed"
+   ],
+   [
+    "Amplifiers",
+    "Boosters"
+   ],
+   [
+    "Aquamarine",
+    "Beryl"
+   ],
+   [
+    "Archaeology",
+    "Paleology"
+   ],
+   [
+    "Asteroids",
+    "Planetoids"
+   ],
+   [
+    "Autonomy",
+    "Independence"
+   ],
+   [
+    "Axes",
+    "Hatchets"
+   ]
+  ],
+  "other_direct": [
+   [
+    "Beaches",
+    "Shores"
+   ],
+   [
+    "Envelopes",
+    "Wrappers"
+   ],
+   [
+    "Picture Frames",
+    "Borders"
+   ],
+   [
+    "Poppy Seed",
+    "Papaver somniferum"
+   ],
+   [
+    "Satire",
+    "Lampoon"
+   ]
+  ],
+  "near2": [
+   [
+    "Beanies",
+    "Caps"
+   ],
+   [
+    "Beignets",
+    "Fritters"
+   ],
+   [
+    "Billiards",
+    "Pool"
+   ],
+   [
+    "Blackberries",
+    "Brambles"
+   ],
+   [
+    "Carpenter Ants",
+    "Wood ants"
+   ],
+   [
+    "Cassette Players",
+    "Tape decks"
+   ],
+   [
+    "Cauliflower",
+    "Colewort"
+   ],
+   [
+    "Chipmunks",
+    "Ground squirrels"
+   ]
+  ]
+ },
+ "relaxed": {
+  "n": 1066,
+  "coverage": {
+   "both_in_oewn": 800,
+   "orig_in_oewn": 971,
+   "syn_in_oewn": 877
+  },
+  "tier_counts": {
+   "not_linked": 559,
+   "lexical_head": 94,
+   "synonym": 133,
+   "hyper1": 186,
+   "near2": 85,
+   "other_direct": 9
+  },
+  "linked_any": 413,
+  "linked_strict_meaning (synonym+hyper1+other_direct)": 328,
+  "relation_type_counts_at_best_tier": {
+   "synonym": {
+    "same_synset": 133
+   },
+   "hyper1": {
+    "hyponym": 81,
+    "hypernym": 105
+   },
+   "near2": {
+    "ancestor2": 33,
+    "sibling": 54
+   },
+   "other_direct": {
+    "holo_part": 3,
+    "sense:other": 1,
+    "sense:derivation": 4,
+    "mero_part": 1,
+    "domain_topic": 1
+   }
+  },
+  "relation_types_any": {
+   "same_synset": 133,
+   "hyponym": 81,
+   "hypernym": 105,
+   "ancestor2": 33,
+   "sibling": 54,
+   "holo_part": 3,
+   "sense:other": 1,
+   "sense:derivation": 4,
+   "mero_part": 1,
+   "domain_topic": 1
+  },
+  "null_shuffled_200": {
+   "synonym": {
+    "mean": 0.275,
+    "min": 0,
+    "max": 3
+   },
+   "hyper1": {
+    "mean": 1.245,
+    "min": 0,
+    "max": 6
+   },
+   "other_direct": {
+    "mean": 0.56,
+    "min": 0,
+    "max": 3
+   },
+   "near2": {
+    "mean": 4.915,
+    "min": 1,
+    "max": 12
+   },
+   "linked_any": {
+    "mean": 6.995,
+    "min": 1,
+    "max": 15
+   }
+  }
+ }
+}
