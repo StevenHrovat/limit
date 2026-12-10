@@ -846,4 +846,4 @@ MiniLM encoding and the Dense search are as in Dense and excluded. Two stores (K
 * Predictions vs outcome: R1 pass: right. "R8 within +-0.01 of Dense on FiQA": wrong (+0.042). ArguAna "coin flip": passed. "R8 and A3 within 0.005": right on FiQA
   (-0.005), wrong on ArguAna (+0.010). "A gain above +0.02 on both sets would surprise me": FiQA yes, ArguAna no. Dense numbers match public MiniLM-L6 values (FiQA 0.369, ArguAna 0.50).
 * Limits: two test sets, one model; ArguAna's rule was not tuned on ArguAna (a transfer); the grid was searched on three small dev sets; SciFact train and
-  NFCorpus dev were used before for other purposes in this project. Caches of this run (`cache/run8/`, about 0.5 GB) are rebuildable and not committed.
+  NFCorpus dev were used before for other purposes in this project. Caches of this run (`cache/run8/`, about 0.4 GB) are rebuildable and not committed.
