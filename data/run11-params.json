@@ -1,0 +1,23 @@
+{
+ "frozen_on": "tune.jsonl only (S corpus): R@1, ties by MRR, then the listed grid order; chosen by Moin's pre-registered rule, not by Steven",
+ "RV": {
+  "D": 1,
+  "theta": 0.3,
+  "r_hyp": 0.5,
+  "r_not": 0.99,
+  "tau_c": 0.4
+ },
+ "RV+E": {
+  "D": 1,
+  "theta": 0.3,
+  "r_hyp": 0.5,
+  "r_not": 0.99,
+  "tau_c": 0.4,
+  "r_emb": 0.5
+ },
+ "r_syn_fixed": 0.95,
+ "SN": [
+  "lin",
+  0.25
+ ]
+}
