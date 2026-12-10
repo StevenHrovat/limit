@@ -1,0 +1,62 @@
+05:53:30 scifact E0 built 633514 units in 4 s
+05:53:33 scifact store K=8 {"violations": 0, "detail": {"label_not_verified_by_e0": 0}, "stated_labels": 1070164, "sentences_incl_head": 54398, "store_bytes_gz": 3327978, "store_bytes_plain": 12684189, "parse_check_seconds": 1.2016139030456543}
+05:53:36 scifact store K=16 {"violations": 0, "detail": {"label_not_verified_by_e0": 0}, "stated_labels": 1111628, "sentences_incl_head": 54398, "store_bytes_gz": 3456563, "store_bytes_plain": 13248126, "parse_check_seconds": 1.525787115097046}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2194.01it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11495.52it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+05:54:51 scifact train Dense 0.6602 best 0.7291935069359741
+05:54:54 nfcorpus E0 built 478195 units in 3 s
+05:54:57 nfcorpus store K=8 {"violations": 0, "detail": {"label_not_verified_by_e0": 0}, "stated_labels": 811080, "sentences_incl_head": 43219, "store_bytes_gz": 2348086, "store_bytes_plain": 9458298, "parse_check_seconds": 1.270402431488037}
+05:54:59 nfcorpus store K=16 {"violations": 0, "detail": {"label_not_verified_by_e0": 0}, "stated_labels": 840139, "sentences_incl_head": 43219, "store_bytes_gz": 2436136, "store_bytes_plain": 9844473, "parse_check_seconds": 1.311680793762207}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12811.02it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12345.71it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+05:55:44 nfcorpus dev Dense 0.3024 best 0.32590103442849244
+05:56:16 fiqa E0 built 4845309 units in 30 s
+05:56:34 fiqa store K=8 {"violations": 0, "detail": {"label_not_verified_by_e0": 0}, "stated_labels": 7558452, "sentences_incl_head": 475309, "store_bytes_gz": 21720060, "store_bytes_plain": 80592331, "parse_check_seconds": 4.293093204498291}
+05:56:49 fiqa store K=16 {"violations": 0, "detail": {"label_not_verified_by_e0": 0}, "stated_labels": 8017291, "sentences_incl_head": 475309, "store_bytes_gz": 23069672, "store_bytes_plain": 86232193, "parse_check_seconds": 4.480863809585571}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13172.74it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12059.33it/s]
+[1mBertModel LOAD REPORT[0m from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+06:03:42 fiqa dev Dense 0.3881 best 0.4241782884315619
+06:03:42 chosen {'mix': 'VHS', 'K': 16, 'lambda': 0.4, 'mean_gain': 0.0375494925516312} A3 {'mix': 'V', 'K': 8, 'lambda': 0.2, 'mean_gain': 0.03502380872247801}

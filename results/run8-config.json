@@ -1,0 +1,19 @@
+{
+ "R8": {
+  "mix": "VHS",
+  "K": 16,
+  "lambda": 0.4,
+  "mean_gain": 0.0375494925516312
+ },
+ "A3": {
+  "mix": "V",
+  "K": 8,
+  "lambda": 0.2,
+  "mean_gain": 0.03502380872247801
+ },
+ "selected_on": [
+  "scifact:train",
+  "nfcorpus:dev",
+  "fiqa:dev"
+ ]
+}
