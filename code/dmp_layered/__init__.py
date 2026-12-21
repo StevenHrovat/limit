@@ -16,4 +16,8 @@ Modules:
   e0          (vETM) label registry and the controlled-English grammar E0-LIMIT-1; see docs/vETM-E0-CLM-design.md
   judge       (vETM) the PASS / FAIL / OPEN judge for claim units, adapted from raredx-check
   vetm        (vETM) .CLM loader, proposers, E0.claims, spokes, hub; limit.clm is the example
+  fork        (vETM) all-or-nothing snapshot forks for branching an E0 state into N isolated proposer branches
+  probe       (vETM) read-only probe paths for GG messages, Judge, E0Claims, and Hub (no wake / no mutation)
+  contracts   (vETM) machine-checkable 'Owns / Calls / Must not do' component contracts and verifiers
+  negotiation (vETM) strict version/capability negotiation and unknown-field rejection at the GG / vII / CLM boundary
 """
